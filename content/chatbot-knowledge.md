@@ -9,7 +9,7 @@ Facts for the Maison Vivienne guest chatbot. These must stay consistent with roo
 - Opened as a hotel: 2019
 - Location: Saint-Pierre quarter, Bordeaux old town, between Place de la Bourse and Place du Parlement
 - Address: 27 Rue Saint-Aurèle, 33000 Bordeaux, France
-- Phone: +33 5 99 00 27 27
+- Phone: +33 5 00 00 00 00
 - Email: hello@maisonvivienne.example
 - Rooms: 18 in total across four floors, served by a lift
   - 6 Atelier Rooms: 18 m², sleeps 2, double bed (160 cm), from €165 per night
