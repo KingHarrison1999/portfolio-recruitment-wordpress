@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.sublime-*
+
+# Dependencies and build output
+node_modules/
+vendor/
+dist/
+
+# Logs and env
+*.log
+.env
+.env.*
+
+# Static export output
+static-export/
