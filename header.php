@@ -2,7 +2,7 @@
 /**
  * Site header.
  *
- * @package Affinity
+ * @package Affinity_Talent
  */
 ?><!doctype html>
 <html <?php language_attributes(); ?>>

@@ -2,7 +2,7 @@
 /**
  * Site footer.
  *
- * @package Affinity
+ * @package Affinity_Talent
  */
 ?>
 <?php wp_footer(); ?>

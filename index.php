@@ -2,7 +2,7 @@
 /**
  * Fallback template.
  *
- * @package Affinity
+ * @package Affinity_Talent
  */
 
 get_header();

@@ -1,6 +1,6 @@
-# Affinity
+# Affinity Talent
 
-Custom WordPress theme for Affinity, a fictional London recruitment agency specialising in marketing, creative and digital roles. Built from scratch as a portfolio project.
+Custom WordPress theme for Affinity Talent, a fictional London recruitment agency specialising in marketing, creative and digital roles. Built from scratch as a portfolio project.
 
 - No page builders, starter themes, CSS frameworks or job board plugins
 - Job custom post type with taxonomies and fields from the free Advanced Custom Fields plugin
@@ -12,4 +12,4 @@ Custom WordPress theme for Affinity, a fictional London recruitment agency speci
 1. Run the site in LocalWP.
 2. Place this folder in `wp-content/themes/`.
 3. Install and activate Advanced Custom Fields (free).
-4. Activate the Affinity theme.
+4. Activate the Affinity Talent theme.

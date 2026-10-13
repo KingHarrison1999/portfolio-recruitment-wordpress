@@ -1,10 +1,10 @@
-# Affinity: project context
+# Affinity Talent: project context
 
 ## Project
-- Marketing site and job board for Affinity, a recruitment agency based in London, recruiting for marketing, creative and digital roles across the UK.
+- Marketing site and job board for Affinity Talent, a recruitment agency based in London, recruiting for marketing, creative and digital roles across the UK.
 - Fictional business. Portfolio piece aimed at UK web agencies.
 - Custom theme built from scratch. No page builders, no starter themes, no CSS frameworks, no job board plugins.
-- Theme slug and text domain: `affinity`. Prefix PHP functions with `affinity_`.
+- Theme slug and text domain: `affinity-recruitment`. Prefix PHP functions with `affinity_recruitment_`.
 
 ## Visual approach
 - No photography.
