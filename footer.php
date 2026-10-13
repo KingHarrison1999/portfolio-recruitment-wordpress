@@ -2,7 +2,7 @@
 /**
  * Site footer.
  *
- * @package Maison_Vivienne
+ * @package Affinity
  */
 ?>
 <?php wp_footer(); ?>

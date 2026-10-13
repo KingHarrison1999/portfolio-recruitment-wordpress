@@ -2,7 +2,7 @@
 /**
  * Site header.
  *
- * @package Maison_Vivienne
+ * @package Affinity
  */
 ?><!doctype html>
 <html <?php language_attributes(); ?>>

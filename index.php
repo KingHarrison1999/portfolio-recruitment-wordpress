@@ -2,7 +2,7 @@
 /**
  * Fallback template.
  *
- * @package Maison_Vivienne
+ * @package Affinity
  */
 
 get_header();

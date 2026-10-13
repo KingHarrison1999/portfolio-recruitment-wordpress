@@ -1,14 +1,15 @@
-# Maison Vivienne
+# Affinity
 
-Custom WordPress theme for Maison Vivienne, a fictional boutique hotel in Bordeaux. Built from scratch as a portfolio project.
+Custom WordPress theme for Affinity, a fictional London recruitment agency specialising in marketing, creative and digital roles. Built from scratch as a portfolio project.
 
-- No page builders, starter themes or CSS frameworks
-- Rooms custom post type with fields from the free Advanced Custom Fields plugin
+- No page builders, starter themes, CSS frameworks or job board plugins
+- Job custom post type with taxonomies and fields from the free Advanced Custom Fields plugin
+- Client-side job filtering and keyword search in vanilla JavaScript
 - Exported to static HTML with Simply Static
 
 ## Local setup
 
 1. Run the site in LocalWP.
-2. Place this folder at `wp-content/themes/hotel-theme`.
+2. Place this folder in `wp-content/themes/`.
 3. Install and activate Advanced Custom Fields (free).
-4. Activate the Maison Vivienne theme.
+4. Activate the Affinity theme.
