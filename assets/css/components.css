@@ -148,6 +148,14 @@
 .hero h1 { font-size: var(--fs-hero); font-weight: 700; margin: var(--s-22) 0 var(--s-18); max-width: 14ch; }
 .hero .lede { font-size: var(--fs-lede); max-width: 46ch; color: var(--on-teal-muted); }
 
+/* Shorter hero for inner pages */
+.hero-small { padding: var(--s-40) 0 100px; }
+.hero-small h1 { font-size: clamp(38px, 6vw, 68px); max-width: 16ch; }
+.hero-small .blob-pink { width: 300px; height: 300px; top: 10px; }
+@media (max-width: 700px) {
+	.hero-small .blob-pink { width: 180px; height: 180px; top: auto; bottom: -20px; }
+}
+
 /* Search bar */
 .search {
 	max-width: 900px;

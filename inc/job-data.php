@@ -208,3 +208,45 @@ function affinity_recruitment_format_closing( $date ) {
 function affinity_recruitment_copy( $name ) {
 	return affinity_recruitment_text( $name, (int) get_option( 'page_on_front' ) );
 }
+
+/**
+ * Up to $limit other jobs in the same sector, topped up with the newest other jobs.
+ *
+ * @param array $job   Job from affinity_recruitment_get_job().
+ * @param int   $limit Number of jobs.
+ * @return array[]
+ */
+function affinity_recruitment_related_jobs( $job, $limit = 3 ) {
+	$args = array(
+		'post_type'      => 'job',
+		'post_status'    => 'publish',
+		'posts_per_page' => $limit,
+		'post__not_in'   => array( $job['id'] ),
+		'orderby'        => 'date',
+		'order'          => 'DESC',
+		'fields'         => 'ids',
+	);
+
+	$ids = array();
+	if ( $job['sector']['slug'] ) {
+		$ids = get_posts(
+			$args + array(
+				'tax_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_tax_query
+					array(
+						'taxonomy' => 'sector',
+						'field'    => 'slug',
+						'terms'    => $job['sector']['slug'],
+					),
+				),
+			)
+		);
+	}
+
+	if ( count( $ids ) < $limit ) {
+		$args['posts_per_page'] = $limit - count( $ids );
+		$args['post__not_in']   = array_merge( array( $job['id'] ), $ids );
+		$ids                    = array_merge( $ids, get_posts( $args ) );
+	}
+
+	return array_map( 'affinity_recruitment_get_job', $ids );
+}

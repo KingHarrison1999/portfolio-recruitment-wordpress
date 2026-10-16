@@ -61,6 +61,20 @@ function affinity_recruitment_enqueue_assets() {
 		);
 	}
 
+	if ( is_singular( 'job' ) ) {
+		wp_enqueue_style( 'affinity-recruitment-single-job', AFFINITY_RECRUITMENT_URI . '/assets/css/single-job.css', array( 'affinity-recruitment-layout' ), affinity_recruitment_asset_version( 'assets/css/single-job.css' ) );
+		wp_enqueue_script(
+			'affinity-recruitment-apply-form',
+			AFFINITY_RECRUITMENT_URI . '/assets/js/apply-form.js',
+			array(),
+			affinity_recruitment_asset_version( 'assets/js/apply-form.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
 	wp_enqueue_script(
 		'affinity-recruitment-nav',
 		AFFINITY_RECRUITMENT_URI . '/assets/js/nav.js',

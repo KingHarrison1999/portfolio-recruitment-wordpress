@@ -26,3 +26,11 @@ function affinity_recruitment_setup() {
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 }
 add_action( 'after_setup_theme', 'affinity_recruitment_setup' );
+
+/**
+ * Use a pipe in page titles rather than WordPress's default dash.
+ */
+function affinity_recruitment_title_separator() {
+	return '|';
+}
+add_filter( 'document_title_separator', 'affinity_recruitment_title_separator' );

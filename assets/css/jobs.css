@@ -1,12 +1,5 @@
 /* Jobs listing (/jobs/) only. Shared pieces live in components.css. */
 
-/* Shorter hero than the homepage */
-.hero-small { padding: var(--s-40) 0 100px; }
-.hero-small h1 { font-size: clamp(38px, 6vw, 68px); max-width: 16ch; }
-.hero-small .blob-pink { width: 300px; height: 300px; top: 10px; }
-@media (max-width: 700px) {
-	.hero-small .blob-pink { width: 180px; height: 180px; top: auto; bottom: -20px; }
-}
 
 .jobs-listing { padding-top: var(--s-40); }
 

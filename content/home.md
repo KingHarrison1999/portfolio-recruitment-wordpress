@@ -105,3 +105,22 @@ Candidates hear back after every stage, including when it's a no. Employers get 
 **Empty state heading:** No jobs match those filters
 **Empty state text:** Try removing a filter or two. If nothing fits right now, register with us and we'll get in touch when the right role comes in.
 **Empty state link:** Register with us
+
+## Single job page
+
+**Back link:** Back to all jobs
+**Salary periods:** per year, per day
+**Closing date:** Closes {date}
+**Reference:** Ref {ref}
+**Section headings:** The role, What you'll do, What you'll need, What's on offer
+**Apply button:** Apply now
+**Apply form heading:** Apply for this role
+**Apply form intro:** A consultant who specialises in this area reads every application within two working days.
+**Labels:** Your name, Email, Your CV, Short message (optional)
+**CV hint:** PDF or Word document, up to 5MB.
+**Message hint:** Anything you would like the consultant to know, such as your notice period.
+**Submit button:** Send application
+**Errors:** Enter your name. / Enter your email address. / Enter an email address in the right format, like name@example.com. / Attach your CV. / Your CV must be a PDF or Word document. / Your CV must be 5MB or smaller.
+**Demo notice:** This is a demo site, nothing was sent. Affinity Talent is a fictional agency for a portfolio project. Your application has not been sent or stored anywhere.
+**Without JavaScript:** This is a demo site. The form needs JavaScript and never sends anything.
+**Related jobs heading:** Similar roles
