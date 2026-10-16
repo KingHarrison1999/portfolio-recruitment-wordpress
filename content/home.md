@@ -2,7 +2,10 @@
 
 ## Hero
 
+**Chip:** Marketing, creative and digital recruitment
+
 **Headline:** Marketing, creative and digital people, placed properly.
+**Highlighted word:** properly
 
 **Subline:** We're a London recruitment agency that fills marketing, creative, content, digital and data roles across the UK. We take fewer briefs and see them through.
 
@@ -37,22 +40,28 @@ Candidates hear back after every stage, including when it's a no. Employers get 
 
 **Heading:** New this week
 **Subline:** A selection of roles we're recruiting for right now.
+**Tagline:** Latest jobs
 **Link:** See all jobs
 
 ## Employer call to action
 
 **Heading:** Got a role to fill?
 **Text:** Tell us what you need and a specialist consultant will call you within one working day. You only pay if you hire.
+**Point 1:** Three to five candidates in five working days
+**Point 2:** Honest advice on salary and timing
 **Button:** Start a brief
 
 ## Candidate call to action
 
 **Heading:** Looking for your next role?
 **Text:** Apply for a live job or register with us so we can bring you roles before they're advertised. It never costs you anything.
+**Point 1:** Consultants who know the work
+**Point 2:** Feedback after every stage, even a no
 **Button:** Register with us
 
 ## Closing call to action
 
 **Heading:** Hiring or looking? Let's talk.
 **Text:** Call +44 20 0000 0000 or send us a message. A specialist consultant will get back to you within one working day.
-**Buttons:** Register with us, Get in touch
+**Primary button:** Register with us
+**Secondary button:** Get in touch

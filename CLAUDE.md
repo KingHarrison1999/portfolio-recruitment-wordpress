@@ -30,6 +30,7 @@
   - salary minimum
   - salary maximum
   - salary period (per year, per day)
+  - company description (anonymous)
   - short summary
   - responsibilities
   - requirements
@@ -38,6 +39,8 @@
   - reference number
 - Uses the FREE Advanced Custom Fields plugin only. Do not use Pro-only features: Repeater, Flexible Content, Gallery, Options Pages, or ACF Blocks.
 - Register all ACF field groups in PHP (`acf_add_local_field_group`) inside `/inc` so they are version controlled.
+- Page copy fields (Home, For Employers, Contact) are defined with their seed values in `inc/page-fields.php`. Text and textarea fields only.
+- Seed script: `inc/seed.php`, run by an admin at `/wp-admin/?at_seed=1`. Safe to run more than once.
 
 ## Jobs page filtering
 - Client-side filtering in vanilla JS by sector, location, contract type, work style and salary range.
