@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affinity Talent | Preview D: Swiss grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F3EEE3;
+    --cream-2: #EAE3D3;
+    --ink: #14161F;
+    --muted: #4B4F5E;
+    --cobalt: #1E3BFF;
+    --cobalt-deep: #1328B8;
+    --on-cobalt: #FFFFFF;
+    --on-cobalt-muted: #DCE1FF;
+    --line: rgba(20, 22, 31, .18);
+    --line-strong: #14161F;
+    --wrap: 1280px;
+  }
+  *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 16px/1.5 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; }
+  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.04em; line-height: .92; }
+  p { margin: 0; }
+  a { color: inherit; }
+  svg.i { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+
+  /* The visible grid: a 12 column frame with ruled cells */
+  .frame { max-width: var(--wrap); margin: 0 auto; border-left: 1px solid var(--line-strong); border-right: 1px solid var(--line-strong); position: relative; }
+  .gridlines { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 0; }
+  .gridlines span { border-right: 1px solid rgba(20, 22, 31, .08); }
+  .gridlines span:last-child { border-right: 0; }
+  @media (min-width: 900px) { .gridlines { grid-template-columns: repeat(12, 1fr); } }
+  .frame > *:not(.gridlines) { position: relative; z-index: 1; }
+  .row { border-bottom: 1px solid var(--line-strong); }
+  .pad { padding: 20px 16px; }
+  @media (min-width: 768px) { .pad { padding: 24px 24px; } }
+  .idx { font: 700 12px/1 "Schibsted Grotesk", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .idx b { color: var(--cobalt); font-weight: 800; margin-right: 8px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; font: 700 15px/1 "Schibsted Grotesk", sans-serif; text-decoration: none; padding: 16px 18px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: var(--ink); color: var(--cream); }
+  .btn-cobalt { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-cobalt); }
+  .btn-cobalt:hover { background: var(--ink); border-color: var(--ink); }
+  .btn-cream { background: var(--cream); border-color: var(--cream); color: var(--ink); }
+  .btn-cream:hover { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+
+  /* Header */
+  .site-header { display: grid; grid-template-columns: 1fr auto; }
+  .site-header > * { display: flex; align-items: center; }
+  .logo { display: inline-flex; align-items: center; font: 900 20px/1 "Schibsted Grotesk", sans-serif; letter-spacing: -0.04em; text-decoration: none; gap: 10px; padding: 18px 16px; }
+  .logo .sq { width: 22px; height: 22px; background: var(--cobalt); display: inline-block; position: relative; }
+  .logo .sq::after { content: ""; position: absolute; right: -6px; bottom: -6px; width: 10px; height: 10px; background: var(--ink); }
+  .site-header nav { grid-column: 1 / -1; grid-row: 2; border-top: 1px solid var(--line-strong); display: grid; grid-template-columns: repeat(3, 1fr); }
+  .site-header nav a { padding: 14px 10px; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; border-right: 1px solid var(--line-strong); }
+  .site-header nav a:last-child { border-right: 0; }
+  .site-header nav a:hover { background: var(--ink); color: var(--cream); }
+  .site-header .signup { background: var(--cobalt); color: var(--on-cobalt); text-decoration: none; font-weight: 700; padding: 0 22px; gap: 12px; border-left: 1px solid var(--line-strong); }
+  .site-header .signup:hover { background: var(--ink); }
+  @media (min-width: 900px) {
+    .site-header { grid-template-columns: 3fr 6fr 3fr; }
+    .site-header nav { grid-column: 2; grid-row: 1; border-top: 0; border-left: 1px solid var(--line-strong); }
+    .site-header nav a { display: flex; align-items: center; padding: 0 24px; }
+    .site-header .signup { justify-content: space-between; }
+    .logo { padding: 22px 24px; }
+  }
+
+  /* Hero */
+  .hero-top { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .hero-top { grid-template-columns: 3fr 9fr; } }
+  .hero-top .meta { border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
+  @media (min-width: 900px) { .hero-top .meta { border-bottom: 0; border-right: 1px solid var(--line-strong); } }
+  .hero-top .meta p { font-size: 15px; color: var(--muted); max-width: 30ch; }
+  .hero h1 { font-size: clamp(52px, 11.5vw, 168px); padding: 28px 16px 36px; }
+  @media (min-width: 768px) { .hero h1 { padding: 40px 24px 56px; } }
+  .hero h1 .c { color: var(--cobalt); }
+  .hero h1 .u { display: inline-block; border-bottom: .09em solid var(--cobalt); line-height: .82; }
+  .hero-sub { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .hero-sub { grid-template-columns: 6fr 6fr; } }
+  .hero-sub .lede { font-size: clamp(18px, 2vw, 22px); font-weight: 500; border-bottom: 1px solid var(--line-strong); }
+  @media (min-width: 900px) { .hero-sub .lede { border-bottom: 0; border-right: 1px solid var(--line-strong); } }
+  .hero-sub .numbers { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-sub .numbers div { padding: 20px 16px; border-right: 1px solid var(--line-strong); }
+  .hero-sub .numbers div:last-child { border-right: 0; }
+  @media (min-width: 768px) { .hero-sub .numbers div { padding: 24px; } }
+  .hero-sub .numbers strong { display: block; font: 800 40px/1 "Schibsted Grotesk", sans-serif; letter-spacing: -0.04em; color: var(--cobalt); }
+  .hero-sub .numbers span { font-size: 14px; color: var(--muted); }
+
+  .search { display: grid; grid-template-columns: 1fr; background: var(--ink); color: var(--cream); }
+  @media (min-width: 900px) { .search { grid-template-columns: 5fr 4fr 3fr; } }
+  .search .field { display: grid; gap: 8px; padding: 18px 16px; border-bottom: 1px solid #3A3D4C; }
+  @media (min-width: 900px) { .search .field { border-bottom: 0; border-right: 1px solid #3A3D4C; padding: 22px 24px; } }
+  .search .field .idx { color: #C9CCD9; }
+  .search .field .idx b { color: #8FA0FF; }
+  .search input { background: transparent; border: 0; outline: none; color: var(--cream); font: 600 22px "Schibsted Grotesk", sans-serif; letter-spacing: -0.02em; width: 100%; }
+  .search input::placeholder { color: #A9ADBF; }
+  .search button { border: 0; background: var(--cobalt); color: var(--on-cobalt); font: 800 20px "Schibsted Grotesk", sans-serif; letter-spacing: -0.02em; display: flex; align-items: center; justify-content: space-between; padding: 22px 24px; cursor: pointer; }
+  .search button:hover { background: var(--cobalt-deep); }
+  .search button svg { font-size: 28px; }
+
+  /* Section header row */
+  .sec-head { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .sec-head { grid-template-columns: 3fr 6fr 3fr; } }
+  .sec-head > * { border-bottom: 1px solid var(--line-strong); }
+  @media (min-width: 900px) { .sec-head > * { border-bottom: 0; border-right: 1px solid var(--line-strong); } .sec-head > *:last-child { border-right: 0; } }
+  .sec-head > *:last-child { border-bottom: 0; }
+  .sec-head h2 { font-size: clamp(40px, 6vw, 80px); }
+  .sec-head .aside { display: flex; align-items: flex-end; }
+  .sec-head .aside a { font-weight: 700; text-decoration: none; display: inline-flex; gap: 10px; align-items: center; border-bottom: 2px solid var(--cobalt); padding-bottom: 2px; }
+
+  /* Jobs: table plus filter column on the right */
+  .jobs { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 1000px) { .jobs { grid-template-columns: 9fr 3fr; } }
+  .jobs .table-col { border-bottom: 1px solid var(--line-strong); }
+  @media (min-width: 1000px) { .jobs .table-col { border-bottom: 0; border-right: 1px solid var(--line-strong); } }
+
+  .t-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line-strong); }
+  .t-bar p { font-weight: 700; }
+  .t-bar p span { color: var(--cobalt); }
+  .t-bar select { font: 600 14px "Schibsted Grotesk", sans-serif; color: var(--ink); background: var(--cream); border: 2px solid var(--ink); padding: 8px 10px; border-radius: 0; }
+
+  .t-head, .t-row { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; }
+  .t-head { display: none; }
+  @media (min-width: 760px) {
+    .t-head, .t-row { grid-template-columns: 40px 2.4fr 1.1fr 1.4fr 1.3fr 32px; column-gap: 0; }
+    .t-head { display: grid; background: var(--cream-2); border-bottom: 1px solid var(--line-strong); }
+    .t-head > span, .t-row > * { padding: 12px 14px; border-right: 1px solid var(--line); }
+    .t-head > span:last-child, .t-row > *:last-child { border-right: 0; }
+  }
+  .t-head span { font: 700 11px/1 "Schibsted Grotesk", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .t-row { border-bottom: 1px solid var(--line); padding: 16px; row-gap: 6px; position: relative; text-decoration: none; }
+  @media (min-width: 760px) { .t-row { padding: 0; align-items: stretch; } .t-row > * { display: flex; flex-direction: column; justify-content: center; padding-top: 18px; padding-bottom: 18px; } }
+  .t-row:last-child { border-bottom: 0; }
+  .t-row:hover { background: var(--cobalt); color: var(--on-cobalt); }
+  .t-row:hover .company, .t-row:hover .num, .t-row:hover .per { color: var(--on-cobalt-muted); }
+  .t-row:hover .tag { border-color: var(--on-cobalt); color: var(--on-cobalt); }
+  .t-row:hover .tag.solid { background: var(--on-cobalt); color: var(--cobalt); }
+  .t-row .num { font-weight: 700; font-size: 13px; color: var(--muted); display: none; }
+  @media (min-width: 760px) { .t-row .num { display: flex; } }
+  .t-row h3 { font-size: 21px; letter-spacing: -0.02em; line-height: 1.1; font-weight: 700; }
+  .t-row h3 a { text-decoration: none; }
+  .t-row h3 a::after { content: ""; position: absolute; inset: 0; }
+  .t-row .company { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .t-row .loc { font-weight: 600; font-size: 15px; }
+  .t-row .sal { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+  .t-row .per { font-weight: 500; font-size: 13px; color: var(--muted); }
+  .t-row .tags { display: flex; flex-wrap: wrap; gap: 6px; flex-direction: row; justify-content: flex-start; align-items: center; }
+  .tag { font: 700 12px/1 "Schibsted Grotesk", sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: 6px 8px; border: 1.5px solid var(--ink); }
+  .tag.solid { background: var(--ink); color: var(--cream); }
+  .t-row .go { font-size: 20px; color: var(--cobalt); }
+  .t-row:hover .go { color: var(--on-cobalt); }
+  /* Mobile arrangement */
+  @media (max-width: 759px) {
+    .t-row .role { grid-column: 1 / -1; }
+    .t-row .loc { grid-column: 1; }
+    .t-row .salc { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+    .t-row .tags { grid-column: 1 / -1; margin-top: 6px; }
+    .t-row .go { grid-column: 2; grid-row: 2 / span 2; align-self: center; }
+    .t-row .loc::before { content: "Location: "; color: var(--muted); font-weight: 500; }
+  }
+
+  .filters { background: var(--cream); }
+  .filters summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line-strong); font: 800 22px/1 "Schibsted Grotesk", sans-serif; letter-spacing: -0.03em; }
+  .filters summary::-webkit-details-marker { display: none; }
+  .filters summary .idx { font-size: 12px; letter-spacing: .08em; }
+  .fblock { border-bottom: 1px solid var(--line-strong); }
+  .fblock legend, .fblock .flabel { display: block; margin-bottom: 12px; padding: 0; float: left; width: 100%; }
+  .fblock .body { clear: both; }
+  fieldset { border: 0; margin: 0; min-width: 0; }
+  .fblock input[type=search], .fblock select { width: 100%; font: 600 15px "Schibsted Grotesk", sans-serif; color: var(--ink); background: var(--cream); border: 2px solid var(--ink); padding: 10px; border-radius: 0; }
+  .sq-check { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: 15px; font-weight: 500; cursor: pointer; }
+  .sq-check input { appearance: none; width: 18px; height: 18px; margin: 0; border: 2px solid var(--ink); background: var(--cream); display: grid; place-items: center; cursor: pointer; flex: none; }
+  .sq-check input:checked { background: var(--cobalt); border-color: var(--cobalt); }
+  .sq-check input:checked::after { content: ""; width: 6px; height: 6px; background: var(--on-cobalt); }
+  .sq-check .n { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; }
+  .seg span { display: block; text-align: center; padding: 9px 4px; font-weight: 700; font-size: 13px; border-right: 2px solid var(--ink); cursor: pointer; }
+  .seg label:last-child span { border-right: 0; }
+  .seg input:checked + span { background: var(--cobalt); color: var(--on-cobalt); }
+  .seg input:focus-visible + span { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+  .sal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .filters .actions { display: grid; gap: 10px; }
+  .filters .actions .btn { width: 100%; }
+  .filters .actions a { font-size: 14px; font-weight: 600; color: var(--muted); }
+
+  /* Two path */
+  .paths { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .paths { grid-template-columns: 1fr 1fr; } }
+  .path { display: grid; grid-template-rows: auto 1fr auto; gap: 28px; min-height: 420px; padding: 24px 16px; }
+  @media (min-width: 768px) { .path { padding: 32px 24px; } }
+  .path.cand { border-bottom: 1px solid var(--line-strong); }
+  @media (min-width: 900px) { .path.cand { border-bottom: 0; border-right: 1px solid var(--line-strong); } }
+  .path.emp { background: var(--cobalt); color: var(--on-cobalt); }
+  .path.emp .idx b { color: var(--on-cobalt); }
+  .path h3 { font-size: clamp(44px, 6vw, 84px); }
+  .path p { font-size: 18px; font-weight: 500; max-width: 36ch; margin-top: 20px; }
+  .path.emp p { color: var(--on-cobalt-muted); }
+  .path ol { list-style: none; padding: 0; margin: 24px 0 0; counter-reset: s; border-top: 1px solid currentColor; }
+  .path ol li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr; padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .path.emp ol li { border-bottom-color: rgba(255,255,255,.35); }
+  .path ol li::before { content: counter(s, decimal-leading-zero); font-weight: 800; color: var(--cobalt); }
+  .path.emp ol li::before { color: var(--on-cobalt); }
+  .path .btn { justify-self: start; min-width: 220px; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 900px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stat { padding: 24px 16px 28px; border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 200px; }
+  .stat:nth-child(2n) { border-right: 0; }
+  .stat:nth-child(n+3) { border-bottom: 0; }
+  @media (min-width: 900px) { .stat { border-bottom: 0; padding: 24px; } .stat:nth-child(2n) { border-right: 1px solid var(--line-strong); } .stat:last-child { border-right: 0; } }
+  .stat strong { display: block; margin-bottom: 10px; font: 800 clamp(38px, 10.5vw, 96px)/.9 "Schibsted Grotesk", sans-serif; letter-spacing: -0.05em; }
+  .stat strong em { font-style: normal; color: var(--cobalt); }
+  .stat span { display: block; font-size: 15px; color: var(--muted); max-width: 22ch; font-weight: 500; }
+
+  /* CTA */
+  .cta { background: var(--cobalt); color: var(--on-cobalt); display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .cta { grid-template-columns: 9fr 3fr; } }
+  .cta .big { padding: 32px 16px 40px; }
+  @media (min-width: 768px) { .cta .big { padding: 40px 24px 56px; } }
+  .cta h2 { font-size: clamp(52px, 10vw, 144px); }
+  .cta p { margin-top: 24px; font-size: 19px; font-weight: 500; max-width: 40ch; color: var(--on-cobalt-muted); }
+  .cta .side { display: grid; align-content: end; gap: 0; border-top: 1px solid rgba(255,255,255,.4); }
+  @media (min-width: 900px) { .cta .side { border-top: 0; border-left: 1px solid rgba(255,255,255,.4); } }
+  .cta .side a { display: flex; justify-content: space-between; align-items: center; padding: 22px 16px; font: 800 20px/1 "Schibsted Grotesk", sans-serif; letter-spacing: -0.02em; text-decoration: none; border-top: 1px solid rgba(255,255,255,.4); }
+  @media (min-width: 768px) { .cta .side a { padding: 24px; } }
+  .cta .side a:first-child { border-top: 0; }
+  .cta .side a:hover { background: var(--cream); color: var(--ink); }
+  .cta .side .idx { padding: 24px; color: var(--on-cobalt); }
+  .cta .side .idx b { color: var(--on-cobalt); }
+
+  /* Footer */
+  .site-footer .cols { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 900px) { .site-footer .cols { grid-template-columns: 6fr 2fr 2fr 2fr; } }
+  .site-footer .cols > div { padding: 24px 16px 32px; border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  @media (min-width: 768px) { .site-footer .cols > div { padding: 24px 24px 40px; } }
+  .site-footer .cols > .brand { grid-column: 1 / -1; }
+  @media (min-width: 900px) { .site-footer .cols > .brand { grid-column: auto; } .site-footer .cols > div { border-bottom: 0; } }
+  .site-footer .cols > div:last-child { border-right: 0; }
+  .site-footer .cols > div:nth-child(3) { border-right: 1px solid var(--line-strong); }
+  @media (max-width: 899px) { .site-footer .cols > div:nth-child(3) { border-right: 0; } .site-footer .cols > div:nth-child(4) { grid-column: 1 / -1; border-bottom: 0; } }
+  .site-footer .brand .logo { padding: 0; }
+  .site-footer .brand p { margin-top: 16px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; max-width: 26ch; line-height: 1.2; }
+  .site-footer h4 { margin: 0 0 14px; }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .site-footer a { text-decoration: none; font-weight: 500; }
+  .site-footer a:hover { color: var(--cobalt); text-decoration: underline; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-ne" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+</svg>
+
+<div class="frame">
+  <div class="gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <header class="site-header row">
+    <a class="logo" href="#"><span class="sq" aria-hidden="true"></span>Affinity Talent</a>
+    <nav aria-label="Main">
+      <a href="#jobs">Jobs</a>
+      <a href="#paths">For Employers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="signup" href="#">Sign up <svg class="i"><use href="#i-arrow"/></svg></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top row">
+        <div class="meta pad">
+          <p class="idx"><b>01</b>Recruitment</p>
+          <p>Marketing, creative and digital roles. London based, UK wide.</p>
+        </div>
+        <h1>Find the role that <span class="c u">fits</span> how you work.</h1>
+      </div>
+      <div class="hero-sub row">
+        <p class="lede pad">Affinity Talent is a London recruitment agency matching marketing, creative and digital specialists with agencies and in-house teams across the UK.</p>
+        <div class="numbers">
+          <div><strong>48</strong><span>live roles this week</span></div>
+          <div><strong>5 days</strong><span>average brief to shortlist</span></div>
+        </div>
+      </div>
+      <form class="search row" role="search" action="#jobs">
+        <label class="field"><span class="idx"><b>A</b>Keyword</span><input type="search" placeholder="Job title, skill or keyword"></label>
+        <label class="field"><span class="idx"><b>B</b>Location</span><input type="text" placeholder="Town, city or remote"></label>
+        <button type="submit">Search jobs <svg class="i"><use href="#i-arrow"/></svg></button>
+      </form>
+    </section>
+
+    <section id="jobs">
+      <div class="sec-head row">
+        <p class="idx pad"><b>02</b>Latest roles</p>
+        <h2 class="pad">Jobs worth moving for</h2>
+        <div class="aside pad"><a href="#">View all 48 jobs <svg class="i"><use href="#i-arrow"/></svg></a></div>
+      </div>
+
+      <div class="jobs row">
+        <div class="table-col">
+          <div class="t-bar pad">
+            <p><span>06</span> / 48 live roles</p>
+            <label><span class="sr-only">Sort by</span><select><option>Newest first</option><option>Highest salary</option><option>Closing soon</option></select></label>
+          </div>
+          <div class="t-head" aria-hidden="true"><span>No.</span><span>Role</span><span>Location</span><span>Salary</span><span>Type</span><span></span></div>
+          <div class="t-body">
+            <article class="t-row">
+              <span class="num">01</span>
+              <div class="role"><h3><a href="#">Senior Brand Designer</a></h3><p class="company">Independent branding studio</p></div>
+              <span class="loc">London</span>
+              <div class="salc"><span class="sal">£55,000 to £65,000</span><span class="per">per year</span></div>
+              <div class="tags"><span class="tag solid">Permanent</span><span class="tag">Hybrid</span></div>
+              <span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-ne"/></svg></span>
+            </article>
+            <article class="t-row">
+              <span class="num">02</span>
+              <div class="role"><h3><a href="#">Paid Social Manager</a></h3><p class="company">Direct-to-consumer skincare brand</p></div>
+              <span class="loc">Manchester</span>
+              <div class="salc"><span class="sal">£45,000 to £52,000</span><span class="per">per year</span></div>
+              <div class="tags"><span class="tag solid">Permanent</span><span class="tag">Hybrid</span></div>
+              <span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-ne"/></svg></span>
+            </article>
+            <article class="t-row">
+              <span class="num">03</span>
+              <div class="role"><h3><a href="#">Freelance Motion Designer</a></h3><p class="company">Broadcast production company</p></div>
+              <span class="loc">Remote (UK)</span>
+              <div class="salc"><span class="sal">£400 to £450</span><span class="per">per day</span></div>
+              <div class="tags"><span class="tag solid">Freelance</span><span class="tag">Remote</span></div>
+              <span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-ne"/></svg></span>
+            </article>
+            <article class="t-row">
+              <span class="num">04</span>
+              <div class="role"><h3><a href="#">SEO Lead</a></h3><p class="company">Fast-growing travel marketplace</p></div>
+              <span class="loc">Bristol</span>
+              <div class="salc"><span class="sal">£58,000 to £68,000</span><span class="per">per year</span></div>
+              <div class="tags"><span class="tag solid">Permanent</span><span class="tag">Hybrid</span></div>
+              <span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-ne"/></svg></span>
+            </article>
+            <article class="t-row">
+              <span class="num">05</span>
+              <div class="role"><h3><a href="#">Content Marketing Manager</a></h3><p class="company">B2B software scale-up</p></div>
+              <span class="loc">Leeds</span>
+              <div class="salc"><span class="sal">£350 to £400</span><span class="per">per day</span></div>
+              <div class="tags"><span class="tag solid">Contract</span><span class="tag">Remote</span></div>
+              <span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-ne"/></svg></span>
+            </article>
+            <article class="t-row">
+              <span class="num">06</span>
+              <div class="role"><h3><a href="#">UX Writer</a></h3><p class="company">National housing charity</p></div>
+              <span class="loc">Birmingham</span>
+              <div class="salc"><span class="sal">£38,000 to £44,000</span><span class="per">per year</span></div>
+              <div class="tags"><span class="tag solid">Permanent</span><span class="tag">Office</span></div>
+              <span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-ne"/></svg></span>
+            </article>
+          </div>
+        </div>
+
+        <aside aria-label="Filter jobs">
+          <details class="filters" open>
+            <summary class="pad">Filter <span class="idx"><b>06</b>Results</span></summary>
+            <div class="fblock pad">
+              <label class="flabel idx" for="d-kw">Keyword</label>
+              <input id="d-kw" type="search" placeholder="Search these jobs">
+            </div>
+            <fieldset class="fblock pad">
+              <legend class="idx">Sector</legend>
+              <div class="body">
+                <label class="sq-check"><input type="checkbox" checked> Branding and design <span class="n">02</span></label>
+                <label class="sq-check"><input type="checkbox"> Digital marketing <span class="n">02</span></label>
+                <label class="sq-check"><input type="checkbox"> Content and copy <span class="n">01</span></label>
+                <label class="sq-check"><input type="checkbox"> Motion and video <span class="n">01</span></label>
+              </div>
+            </fieldset>
+            <div class="fblock pad">
+              <label class="flabel idx" for="d-loc">Location</label>
+              <select id="d-loc"><option>All UK locations</option><option>London</option><option>Manchester</option><option>Bristol</option><option>Leeds</option><option>Birmingham</option><option>Remote</option></select>
+            </div>
+            <fieldset class="fblock pad">
+              <legend class="idx">Contract type</legend>
+              <div class="body seg">
+                <label><input type="checkbox" checked><span>Perm</span></label>
+                <label><input type="checkbox"><span>Contract</span></label>
+                <label><input type="checkbox"><span>Freelance</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="fblock pad">
+              <legend class="idx">Work style</legend>
+              <div class="body seg">
+                <label><input type="checkbox"><span>Remote</span></label>
+                <label><input type="checkbox" checked><span>Hybrid</span></label>
+                <label><input type="checkbox"><span>Office</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="fblock pad">
+              <legend class="idx">Salary per year</legend>
+              <div class="body sal-row">
+                <label><span class="sr-only">Minimum</span><select><option>Min £30k</option><option>£40k</option><option>£50k</option></select></label>
+                <label><span class="sr-only">Maximum</span><select><option>Max £90k</option><option>£70k</option><option>£50k</option></select></label>
+              </div>
+            </fieldset>
+            <div class="actions pad">
+              <button class="btn btn-cobalt" type="button">Show 6 jobs <svg class="i"><use href="#i-arrow"/></svg></button>
+              <a href="#">Clear all filters</a>
+            </div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <section id="paths" class="paths row">
+      <div class="path cand">
+        <p class="idx"><b>03</b>For candidates</p>
+        <div>
+          <h3>Looking for work?</h3>
+          <p>Tell us what you do best and where you want to go next. We only put you forward for roles you have said yes to.</p>
+          <ol><li>A consultant who knows your discipline</li><li>Honest salary advice before you apply</li></ol>
+        </div>
+        <a class="btn" href="#jobs">Browse jobs <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="path emp">
+        <p class="idx"><b>04</b>For employers</p>
+        <div>
+          <h3>Looking to hire?</h3>
+          <p>Brief us once and get a shortlist of vetted specialists within five working days, for permanent, contract or freelance roles.</p>
+          <ol><li>Shortlists from people who do the work</li><li>No fee unless you hire</li></ol>
+        </div>
+        <a class="btn btn-cream" href="#">Book a call <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section class="stats row" aria-label="Affinity Talent in numbers">
+      <div class="stat"><p class="idx"><b>05</b>Placements</p><div><strong>1,200<em>+</em></strong><span>placements since we opened in 2016</span></div></div>
+      <div class="stat"><p class="idx"><b>06</b>Speed</p><div><strong>48<em>h</em></strong><span>average time to your first shortlist</span></div></div>
+      <div class="stat"><p class="idx"><b>07</b>Retention</p><div><strong>92<em>%</em></strong><span>of placements still in role after a year</span></div></div>
+      <div class="stat"><p class="idx"><b>08</b>Partners</p><div><strong>300<em>+</em></strong><span>hiring partners across the UK</span></div></div>
+    </section>
+
+    <section class="cta row" id="contact">
+      <div class="big">
+        <h2>Ready for your next move?</h2>
+        <p>Whether you are hiring or looking, a specialist consultant will get back to you within one working day.</p>
+      </div>
+      <div class="side">
+        <p class="idx"><b>09</b>Start here</p>
+        <a href="#">Register your CV <svg class="i"><use href="#i-arrow-ne"/></svg></a>
+        <a href="#">Get in touch <svg class="i"><use href="#i-arrow-ne"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="cols row">
+      <div class="brand">
+        <a class="logo" href="#"><span class="sq" aria-hidden="true"></span>Affinity Talent</a>
+        <p>Marketing, creative and digital recruitment from London, for teams across the UK.</p>
+      </div>
+      <div><h4 class="idx">Candidates</h4><ul><li><a href="#">Browse jobs</a></li><li><a href="#">Register your CV</a></li><li><a href="#">Career advice</a></li></ul></div>
+      <div><h4 class="idx">Employers</h4><ul><li><a href="#">Hire with us</a></li><li><a href="#">Our sectors</a></li><li><a href="#">Book a call</a></li></ul></div>
+      <div><h4 class="idx">Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li></ul></div>
+    </div>
+    <div class="base pad">
+      <span>&copy; 2026 Affinity Talent. A fictional agency for a portfolio project.</span>
+      <span>Design preview D: Swiss grid and bold type</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
