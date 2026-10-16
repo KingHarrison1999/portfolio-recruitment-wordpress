@@ -131,9 +131,13 @@
 .blob-pink { width: 380px; height: 380px; right: -110px; top: 40px; }
 .blob-mint { width: 160px; height: 160px; left: 55%; bottom: 40px; }
 .blob-square { width: 90px; height: 90px; right: 26%; top: 30px; }
+/* The mint circle sits low in the hero, where it would cover search bars and buttons on tablets */
+@media (max-width: 989px) {
+	.blob-mint { display: none; }
+}
 @media (max-width: 700px) {
 	.blob-pink { width: 220px; height: 220px; right: -90px; top: auto; bottom: 10px; opacity: .6; }
-	.blob-mint, .blob-square { display: none; }
+	.blob-square { display: none; }
 }
 
 /* Wavy divider: place directly after a teal section */
@@ -177,7 +181,8 @@
 .search .btn { box-shadow: none; padding: var(--s-18) var(--s-28); }
 .search .btn:hover { transform: none; box-shadow: none; background: var(--pink-hover); }
 .search .btn:active { transform: none; box-shadow: none; }
-@media (min-width: 760px) {
+/* Three columns need room, or the location placeholder is cut off on tablets */
+@media (min-width: 900px) {
 	.search { grid-template-columns: 1.3fr 1fr auto; border-radius: var(--r-pill); }
 	.search .field { border-radius: var(--r-pill); }
 }
@@ -388,4 +393,7 @@ fieldset.fbox { padding: var(--s-16); }
 .cta-box .sq { position: absolute; width: 110px; height: 110px; border-radius: 32px; background: var(--pink); right: -30px; bottom: -30px; transform: rotate(18deg); }
 
 /* Search bar with a single field, for example on the 404 page */
-@media (min-width: 760px) { .search.search-single { grid-template-columns: 1fr auto; } }
+@media (min-width: 760px) {
+	.search.search-single { grid-template-columns: 1fr auto; border-radius: var(--r-pill); }
+	.search.search-single .field { border-radius: var(--r-pill); }
+}

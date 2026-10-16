@@ -13,6 +13,7 @@ define( 'AFFINITY_RECRUITMENT_DIR', get_template_directory() );
 define( 'AFFINITY_RECRUITMENT_URI', get_template_directory_uri() );
 
 require AFFINITY_RECRUITMENT_DIR . '/inc/enqueue.php';
+require AFFINITY_RECRUITMENT_DIR . '/inc/head.php';
 require AFFINITY_RECRUITMENT_DIR . '/inc/template-functions.php';
 require AFFINITY_RECRUITMENT_DIR . '/inc/post-types.php';
 require AFFINITY_RECRUITMENT_DIR . '/inc/job-data.php';

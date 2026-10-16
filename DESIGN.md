@@ -75,7 +75,7 @@ Style: modern and playful. Deep teal base, pink and mint accents, chunky rounded
 - **Chip (hero eyebrow):** mint pill with a pink circle holding an icon.
 - **Quick links:** small teal-2 pills under the search bar, mint on hover.
 - **Job card:** white, 3px outline, 28px radius, 6px shadow, 22px padding. Top row: 54px rounded avatar (pink, mint or peach) with a line icon. Then title (whole card is the link), anonymous company line, mint-soft salary badge with "a year" or "a day", pills at the bottom. Do not build the heart save button: there are no saved jobs.
-- **Search bar:** white, 3px outline, 8px shadow. Keyword field, location field and pink "Find jobs" button. Stacked on mobile; a single pill row from 760px.
+- **Search bar:** white, 3px outline, 8px shadow. Keyword field, location field and pink "Find jobs" button. Stacked below 900px; a single pill row from 900px (the one-field 404 search from 760px).
 - **Filter chips:** checkbox inside a label. Off: teal with white text. On: pink with dark text. Focus: 2px white border.
 - **Salary slider:** 6px teal track, pink fill between two white knobs with 4px pink rings, min and max values below. Must be two real range inputs styled to match.
 - **Stat tiles:** teal-2 tiles in a teal band with rounded top corners. Tile 2 is pink, tile 4 is mint. Big Fredoka number, short label. 2 columns, 4 from 900px.
