@@ -51,16 +51,23 @@
 		if (form.elements.location.value && form.elements.location.value !== job.location) {
 			return false;
 		}
-		// The slider is in yearly salary, so narrowing it leaves only yearly roles in range.
+		// Same rule as the jobs page: compare yearly figures (day rates x 220, hourly x 1650).
 		if (salaryNarrowed()) {
-			if (job.period !== 'year') {
+			var low = parseInt(minInput.value, 10);
+			var high = parseInt(maxInput.value, 10);
+			if (low > floor && annual(job.max || job.min, job.period) < low) {
 				return false;
 			}
-			if (job.max < parseInt(minInput.value, 10) || job.min > parseInt(maxInput.value, 10)) {
+			if (high < ceiling && annual(job.min, job.period) > high) {
 				return false;
 			}
 		}
 		return true;
+	}
+
+	function annual(amount, period) {
+		var multipliers = { year: 1, day: 220, hour: 1650 };
+		return amount * (multipliers[period] || 1);
 	}
 
 	function label(el, count) {
@@ -106,14 +113,13 @@
 		window.setTimeout(update, 0);
 	});
 
-	// Keep the URL clean: leave out empty fields and an untouched salary range.
+	// Keep the URL clean: leave out empty fields and salary handles left at the ends.
 	form.addEventListener('submit', function () {
-		var untouched = !salaryNarrowed();
 		Array.prototype.forEach.call(form.elements, function (el) {
 			if (!el.name) {
 				return;
 			}
-			if ((el.name === 'salary_min' || el.name === 'salary_max') && untouched) {
+			if ((el.name === 'salary_min' && parseInt(el.value, 10) <= floor) || (el.name === 'salary_max' && parseInt(el.value, 10) >= ceiling)) {
 				el.disabled = true;
 			} else if ((el.type === 'search' || el.tagName === 'SELECT') && !el.value) {
 				el.disabled = true;

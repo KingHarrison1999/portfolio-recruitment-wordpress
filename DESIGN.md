@@ -108,7 +108,8 @@ Style: modern and playful. Deep teal base, pink and mint accents, chunky rounded
 - **Results bar:** live results count ("Showing 6 of 12 live roles") and a sort select: Newest first, Highest salary.
 - **Grid:** job cards, 1 column, 2 from 700px.
 - All filtering, search and sorting is client-side vanilla JS over the loaded jobs.
-- Read these URL parameters on load (sent by the homepage search and filter panel): `q`, `where`, `sector[]`, `location`, `contract_type[]`, `work_style[]`, `salary_min`, `salary_max`. Quick links send `sector` or `work_style` as a single value.
+- Read these URL parameters on load (sent by the homepage search and filter panel): `q`, `where`, `sector[]`, `location`, `contract_type[]`, `work_style[]`, `salary_min`, `salary_max`. Quick links send `sector` or `work_style` as a single value. The jobs page also writes `sort` and keeps the URL in sync as filters change. `where` becomes the location when it names one, otherwise it is added to the keyword.
+- Salary filtering uses yearly figures: day rate x 220, hourly rate x 1650. Cards always show the original salary.
 
 ## Single job page
 

@@ -171,3 +171,40 @@ function affinity_recruitment_filter_terms( $taxonomy ) {
 	);
 	return is_wp_error( $terms ) ? array() : $terms;
 }
+
+/**
+ * Approximate yearly figure for filtering and sorting only. Cards always show the original salary.
+ *
+ * @param int    $amount Salary or rate.
+ * @param string $period year, day or hour.
+ * @return int
+ */
+function affinity_recruitment_annualise( $amount, $period ) {
+	$multipliers = array(
+		'year' => 1,
+		'day'  => 220,
+		'hour' => 1650,
+	);
+	return (int) $amount * ( isset( $multipliers[ $period ] ) ? $multipliers[ $period ] : 1 );
+}
+
+/**
+ * Closing date for display, for example "4 December 2026".
+ *
+ * @param string $date Date in Y-m-d or Ymd.
+ * @return string
+ */
+function affinity_recruitment_format_closing( $date ) {
+	$timestamp = $date ? strtotime( $date ) : false;
+	return $timestamp ? date_i18n( 'j F Y', $timestamp ) : '';
+}
+
+/**
+ * Site copy shared across templates, stored on the Home page fields.
+ *
+ * @param string $name Field name.
+ * @return string
+ */
+function affinity_recruitment_copy( $name ) {
+	return affinity_recruitment_text( $name, (int) get_option( 'page_on_front' ) );
+}

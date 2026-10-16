@@ -92,3 +92,19 @@ Candidates hear back after every stage, including when it's a no. Employers get 
 **Text:** Call +44 20 0000 0000 or send us a message. A specialist consultant will get back to you within one working day.
 **Primary button:** Register with us
 **Secondary button:** Get in touch
+
+## Jobs page (/jobs/)
+
+**Tagline:** Live roles
+**Heading:** Find your next role
+**Intro:** Every role here is one we are recruiting for right now. Filter by sector, location, contract type, work style or salary, or search by keyword.
+**Salary slider label:** Minimum salary
+**Salary slider, no minimum:** Any
+**Salary slider note:** Day rates are compared as a yearly figure.
+**Maximum salary note:** Up to {max}
+**Sort options:** Newest first, Highest salary, Lowest salary, Closing soonest
+**Closing date on cards:** Closes {date}
+**Clear filters button:** Clear filters
+**Empty state heading:** No jobs match those filters
+**Empty state text:** Try removing a filter or two. If nothing fits right now, register with us and we'll get in touch when the right role comes in.
+**Empty state link:** Register with us

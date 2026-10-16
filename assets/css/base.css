@@ -38,6 +38,8 @@ svg.i {
 .section-head h2 { font-size: var(--fs-h2); font-weight: 700; }
 .tagline { display: inline-block; font-weight: 800; color: var(--pink-ink); font-size: var(--fs-15); margin-bottom: var(--s-10); }
 
+[hidden] { display: none !important; }
+
 .sr-only {
 	position: absolute;
 	width: 1px;
