@@ -27,7 +27,8 @@ function affinity_recruitment_jobs_json_location() {
 	$uploads = wp_upload_dir( null, false );
 	return array(
 		'path' => trailingslashit( $uploads['basedir'] ) . 'affinity-talent/jobs.json',
-		'url'  => trailingslashit( $uploads['baseurl'] ) . 'affinity-talent/jobs.json',
+		// The uploads URL keeps the stored scheme, so match the current request like other assets.
+		'url'  => set_url_scheme( trailingslashit( $uploads['baseurl'] ) . 'affinity-talent/jobs.json' ),
 	);
 }
 

@@ -62,7 +62,7 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
 - Nothing to pay up front.
 - Permanent roles: 15% of the first year's base salary, payable only when the hire starts. Invoices are due within 30 days of the start date.
 - Guarantee: if a permanent hire leaves within the first 12 weeks, we find a replacement free of charge.
-- Contract and freelance roles: no placement fee. The employer pays an agreed day rate that includes our margin, and we handle timesheets, invoicing and payment. The margin is shared before the employer commits.
+- Contract and freelance roles: we charge through the day rate, not through a separate fee. The employer pays one agreed day rate for the contractor or freelancer, and our margin is included in that day rate. There is no placement fee on top of the day rate. We tell the employer our margin before they commit, and we handle timesheets, invoicing and payment. Contract and freelance hiring is not free: our margin is how we are paid.
 - Roles above £80,000 can be run as a retained search: the same 15% fee, split into three stages (on starting the search, on shortlist and on placement).
 
 ### How to start
@@ -100,8 +100,8 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
 10. **What if a new hire leaves soon after starting?**
     If a permanent hire leaves within the first 12 weeks, we find a replacement free of charge.
 
-11. **How do contract and freelance fees work?**
-    There's no placement fee. You pay an agreed day rate that includes our margin, and we handle timesheets and payment.
+11. **How much do you charge for contract and freelance roles?**
+    We charge through the day rate. You pay one agreed day rate, and our margin is included in it, so there's no separate placement fee on top. We tell you our margin before you commit, and we handle timesheets, invoicing and payment.
 
 12. **How quickly can you send candidates?**
     You'll get a shortlist of three to five candidates within five working days of the brief. Our average time from brief to accepted offer is 19 days.
