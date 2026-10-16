@@ -1,0 +1,102 @@
+/* Design tokens from DESIGN.md and previews/preview-c.html */
+:root {
+	/* Palette */
+	--teal: #0E4D45;
+	--teal-2: #13665B;
+	--teal-deep: #062B26;      /* text, outlines, hard shadows */
+	--pink: #FF7AB6;           /* fills only, never body text on light */
+	--pink-hover: #FF94C4;
+	--pink-ink: #B3175E;       /* pink text on light backgrounds */
+	--pink-pill-ink: #8C1049;
+	--pink-soft: #FFE1EE;
+	--mint: #BFF0DC;
+	--mint-soft: #E2F6EC;
+	--peach: #FFD3B8;
+	--cream: #F3F8F4;
+	--white: #FFFFFF;
+	--muted: #3F5B56;
+	--on-teal: #FFFFFF;
+	--on-teal-muted: #CFEDE4;
+	--line: #C9DDD7;
+	--placeholder: #4D6964;
+
+	/* Fonts */
+	--font-display: "Fredoka", "Nunito Sans", sans-serif;
+	--font-body: "Nunito Sans", system-ui, sans-serif;
+
+	/* Type scale */
+	--fs-hero: clamp(42px, 7.4vw, 84px);
+	--fs-cta: clamp(36px, 5.4vw, 64px);
+	--fs-stat: clamp(38px, 5vw, 56px);
+	--fs-h2: clamp(32px, 4.6vw, 52px);
+	--fs-panel: clamp(32px, 4vw, 46px);
+	--fs-lede: clamp(17px, 2vw, 20px);
+	--fs-24: 24px;  /* filter title */
+	--fs-23: 23px;  /* job card title */
+	--fs-22: 22px;  /* logo */
+	--fs-20: 20px;  /* salary badge */
+	--fs-19: 19px;  /* CTA text */
+	--fs-18: 18px;  /* panel text, footer h4 */
+	--fs-17: 17px;  /* body, buttons */
+	--fs-16: 16px;  /* inputs, header button */
+	--fs-15: 15px;  /* tagline, company, footer */
+	--fs-14: 14px;  /* pills, chips, counts */
+	--fs-13: 13px;  /* salary period */
+	--lh-body: 1.6;
+	--lh-heading: 1.08;
+	--ls-heading: -0.01em;
+
+	/* Spacing */
+	--s-4: 4px;
+	--s-6: 6px;
+	--s-8: 8px;
+	--s-10: 10px;
+	--s-12: 12px;
+	--s-14: 14px;
+	--s-16: 16px;
+	--s-18: 18px;
+	--s-20: 20px;
+	--s-22: 22px;
+	--s-24: 24px;
+	--s-28: 28px;
+	--s-32: 32px;
+	--s-36: 36px;
+	--s-40: 40px;
+	--s-48: 48px;
+	--s-56: 56px;
+	--s-64: 64px;
+	--s-72: 72px;
+	--wrap: 1200px;
+	--gutter: 16px;
+
+	/* Radius */
+	--r-pill: 999px;
+	--r-xs: 14px;   /* inputs, salary badge */
+	--r-sm: 18px;   /* inner boxes, avatar */
+	--r-md: 26px;   /* panel icon, mobile header bar */
+	--r: 28px;      /* cards, search, filter panel, stat tiles */
+	--r-lg: 40px;   /* paths panels, CTA box */
+	--r-xl: 48px;   /* stats band top corners */
+
+	/* Borders */
+	--bw: 3px;
+	--bw-thin: 2px;
+	--border: var(--bw) solid var(--teal-deep);
+	--border-thin: var(--bw-thin) solid var(--line);
+
+	/* Hard offset shadows, no blur */
+	--shadow-btn: 4px 4px 0 var(--teal-deep);
+	--shadow-btn-hover: 6px 6px 0 var(--teal-deep);
+	--shadow-btn-active: 1px 1px 0 var(--teal-deep);
+	--shadow: 6px 6px 0 var(--teal-deep);          /* job card */
+	--shadow-card-hover: 9px 9px 0 var(--teal-deep);
+	--shadow-search: 8px 8px 0 var(--teal-deep);
+	--shadow-panel: 10px 10px 0 var(--teal-deep);
+
+	/* Focus */
+	--focus: 3px solid var(--pink-ink);
+}
+
+@media (min-width: 768px) {
+	:root { --gutter: 32px; }
+}
