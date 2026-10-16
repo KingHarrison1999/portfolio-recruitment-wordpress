@@ -32,18 +32,28 @@ while ( have_posts() ) :
 			'type'         => 'text',
 			'autocomplete' => 'name',
 			'required'     => true,
+			'messages'     => array( 'required' => $c( 'job_error_name' ) ),
 		),
 		'email'   => array(
 			'label'        => $c( 'job_apply_email_label' ),
 			'type'         => 'email',
 			'autocomplete' => 'email',
 			'required'     => true,
+			'messages'     => array(
+				'required' => $c( 'job_error_email' ),
+				'invalid'  => $c( 'job_error_email_invalid' ),
+			),
 		),
 		'cv'      => array(
 			'label'    => $c( 'job_apply_cv_label' ),
 			'type'     => 'file',
 			'hint'     => $c( 'job_apply_cv_hint' ),
 			'required' => true,
+			'messages' => array(
+				'required'   => $c( 'job_error_cv' ),
+				'error-type' => $c( 'job_error_cv_type' ),
+				'error-size' => $c( 'job_error_cv_size' ),
+			),
 		),
 		'message' => array(
 			'label'    => $c( 'job_apply_message_label' ),
@@ -124,23 +134,17 @@ while ( have_posts() ) :
 						</section>
 					<?php endforeach; ?>
 
-					<section class="apply-card" id="apply" aria-labelledby="apply-heading">
+					<section class="apply-card form-card" id="apply" aria-labelledby="apply-heading">
 						<h2 id="apply-heading"><?php echo esc_html( $c( 'job_apply_heading' ) ); ?></h2>
 						<?php if ( $c( 'job_apply_intro' ) ) : ?>
-							<p class="apply-intro"><?php echo esc_html( $c( 'job_apply_intro' ) ); ?></p>
+							<p class="form-intro"><?php echo esc_html( $c( 'job_apply_intro' ) ); ?></p>
 						<?php endif; ?>
 
 						<?php if ( $c( 'job_nojs_notice' ) ) : ?>
 							<noscript><p class="form-notice is-static"><?php echo esc_html( $c( 'job_nojs_notice' ) ); ?></p></noscript>
 						<?php endif; ?>
 
-						<form class="apply-form" id="apply-form" novalidate
-							data-error-name="<?php echo esc_attr( $c( 'job_error_name' ) ); ?>"
-							data-error-email="<?php echo esc_attr( $c( 'job_error_email' ) ); ?>"
-							data-error-email-invalid="<?php echo esc_attr( $c( 'job_error_email_invalid' ) ); ?>"
-							data-error-cv="<?php echo esc_attr( $c( 'job_error_cv' ) ); ?>"
-							data-error-cv-type="<?php echo esc_attr( $c( 'job_error_cv_type' ) ); ?>"
-							data-error-cv-size="<?php echo esc_attr( $c( 'job_error_cv_size' ) ); ?>">
+						<form class="apply-form demo-form" id="apply-form" data-notice="apply-notice" novalidate>
 							<input type="hidden" name="reference" value="<?php echo esc_attr( $job['reference'] ); ?>">
 							<?php
 							foreach ( $fields as $name => $field ) :
@@ -150,6 +154,11 @@ while ( have_posts() ) :
 									$described[] = $id . '-hint';
 								}
 								$described[] = $id . '-error';
+
+								$data = '';
+								foreach ( $field['messages'] ?? array() as $key => $message ) {
+									$data .= sprintf( ' data-%s="%s"', esc_attr( $key ), esc_attr( $message ) );
+								}
 								?>
 								<div class="form-row">
 									<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $field['label'] ); ?><?php if ( $field['required'] ) : ?> <span class="req" aria-hidden="true">*</span><?php endif; ?></label>
@@ -159,9 +168,9 @@ while ( have_posts() ) :
 									<?php if ( 'textarea' === $field['type'] ) : ?>
 										<textarea id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="5" aria-describedby="<?php echo esc_attr( implode( ' ', $described ) ); ?>"></textarea>
 									<?php elseif ( 'file' === $field['type'] ) : ?>
-										<input id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-describedby="<?php echo esc_attr( implode( ' ', $described ) ); ?>">
+										<input id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" type="file"<?php echo $data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?> accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-describedby="<?php echo esc_attr( implode( ' ', $described ) ); ?>">
 									<?php else : ?>
-										<input id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" type="<?php echo esc_attr( $field['type'] ); ?>" autocomplete="<?php echo esc_attr( $field['autocomplete'] ); ?>"<?php echo $field['required'] ? ' required' : ''; ?> aria-describedby="<?php echo esc_attr( implode( ' ', $described ) ); ?>">
+										<input id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" type="<?php echo esc_attr( $field['type'] ); ?>" autocomplete="<?php echo esc_attr( $field['autocomplete'] ); ?>"<?php echo $field['required'] ? ' required' : ''; ?><?php echo $data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?> aria-describedby="<?php echo esc_attr( implode( ' ', $described ) ); ?>">
 									<?php endif; ?>
 									<p class="field-error" id="<?php echo esc_attr( $id ); ?>-error" hidden></p>
 								</div>

@@ -4,7 +4,7 @@
 
 **Headline:** Get in touch.
 
-**Subline:** Hiring, job hunting or just have a question? Pick the form that suits you, or call us during opening hours.
+**Subline:** Hiring, job hunting or just have a question? Send us a message or call us during opening hours.
 
 ## Office
 
@@ -32,39 +32,24 @@ Five minutes' walk from Old Street station.
 
 Messages sent outside these hours are answered the next working day.
 
-## Employer enquiry form
+## Contact form
 
-**Heading:** Hiring? Tell us about the role
-**Intro:** A specialist consultant will call you within one working day.
-
-| Field | Label | Placeholder | Required |
-| --- | --- | --- | --- |
-| name | Your name | Jane Smith | Yes |
-| company | Company | Company name | Yes |
-| email | Work email | you@company.example | Yes |
-| role | Role to fill | For example, Senior UX Designer | Yes |
-| message | Message | Tell us about the team, the timing and the salary or day rate if you know it | No |
-
-**Button:** Send enquiry
-
-## General contact form
-
-**Heading:** Everything else
-**Intro:** Questions about a job, registering with us or anything else. We reply within one working day.
+**Heading:** Send us a message
+**Intro:** Hiring or looking, a specialist consultant will reply within one working day.
 
 | Field | Label | Placeholder | Required |
 | --- | --- | --- | --- |
 | name | Your name | Jane Smith | Yes |
 | email | Email | you@email.example | Yes |
-| topic | What's this about? | Choose one: I'm looking for work, A question about a job, Something else | Yes |
+| role | I am a | Choose one: Candidate looking for work, Employer hiring | Yes |
 | message | Message | How can we help? | Yes |
 
 **Button:** Send message
 
 ## Form messages
 
-**Demo notice (shown on submit, both forms):** Thanks for trying the form. This is a demo site, so nothing has been sent and no details have been stored.
+**Errors:** Enter your name. / Enter your email address. / Enter an email address in the right format, like name@example.com. / Choose whether you are a candidate or an employer. / Enter a message.
 
-**Validation message:** Please fill in the fields marked as required.
+**Demo notice (shown on submit):** This is a demo site, nothing was sent. Affinity Talent is a fictional agency for a portfolio project. Your message has not been sent or stored anywhere.
 
-**Email validation message:** Please enter a valid email address.
+**Without JavaScript:** This is a demo site. The form needs JavaScript and never sends anything.

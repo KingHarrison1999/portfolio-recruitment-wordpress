@@ -34,13 +34,3 @@
 .path li .tick { width: 26px; height: 26px; border-radius: 50%; background: var(--teal-deep); color: var(--white); display: grid; place-items: center; font-size: var(--fs-14); flex: none; }
 .path .btn { align-self: flex-start; margin-top: var(--s-8); position: relative; z-index: 1; }
 .path .deco { position: absolute; right: -40px; bottom: -40px; width: 180px; height: 180px; opacity: .35; }
-
-/* Closing call to action */
-.cta { background: var(--teal); padding: var(--s-24) 0 var(--s-72); }
-.cta-box { background: var(--cream); border-radius: var(--r-lg); padding: var(--s-48) var(--s-28); text-align: center; position: relative; overflow: hidden; }
-@media (min-width: 768px) { .cta-box { padding: var(--s-72) var(--s-48); } }
-.cta-box h2 { font-size: var(--fs-cta); font-weight: 700; max-width: 16ch; margin: 0 auto; position: relative; }
-.cta-box p { font-size: var(--fs-19); max-width: 44ch; margin: var(--s-18) auto 0; font-weight: 600; color: var(--muted); position: relative; }
-.cta-box .actions { display: flex; flex-wrap: wrap; gap: var(--s-14); justify-content: center; margin-top: 30px; position: relative; }
-.cta-box .dots { position: absolute; width: 140px; height: 140px; left: -20px; top: -20px; }
-.cta-box .sq { position: absolute; width: 110px; height: 110px; border-radius: 32px; background: var(--pink); right: -30px; bottom: -30px; transform: rotate(18deg); }

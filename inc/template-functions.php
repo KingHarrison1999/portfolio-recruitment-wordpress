@@ -67,3 +67,17 @@ function affinity_recruitment_icon( $name, $class = '' ) {
 function affinity_recruitment_logo_mark() {
 	echo '<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="13" cy="18" r="11" fill="#FF7AB6"/><circle cx="23" cy="18" r="11" fill="#BFF0DC"/></svg>';
 }
+
+/**
+ * Use page-employers.php for the For Employers page (slug "for-employers").
+ *
+ * @param string[] $templates Candidate templates.
+ * @return string[]
+ */
+function affinity_recruitment_page_templates( $templates ) {
+	if ( is_page( 'for-employers' ) ) {
+		array_unshift( $templates, 'page-employers.php' );
+	}
+	return $templates;
+}
+add_filter( 'page_template_hierarchy', 'affinity_recruitment_page_templates' );

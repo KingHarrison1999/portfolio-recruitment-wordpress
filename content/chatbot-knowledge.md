@@ -43,7 +43,7 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
 - If the role isn't right, we'll tell you by email within five working days and let you know if anything else might suit you.
 
 ### How to register without applying for a job
-- Email your CV to hello@affinitytalent.example, or use the general contact form and choose "I'm looking for work".
+- Email your CV to hello@affinitytalent.example, or use the contact form and choose "Candidate looking for work".
 - A consultant will book a 20-minute registration call to learn what you're looking for.
 - After that, we'll contact you about suitable roles, including ones that aren't advertised.
 
@@ -66,7 +66,7 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
 - Roles above £80,000 can be run as a retained search: the same 15% fee, split into three stages (on starting the search, on shortlist and on placement).
 
 ### How to start
-- Use the employer enquiry form on the Contact page or the For Employers page, call +44 20 0000 0000 or email hiring@affinitytalent.example.
+- Use the contact form on the Contact page and choose "Employer hiring", call +44 20 0000 0000 or email hiring@affinitytalent.example.
 
 ## Common questions
 
@@ -80,7 +80,7 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
    No. We only share your CV with an employer once you've agreed to that specific role.
 
 4. **Can I register if none of the current jobs suit me?**
-   Yes. Email your CV to hello@affinitytalent.example or use the general contact form and choose "I'm looking for work". We'll book a 20-minute call.
+   Yes. Email your CV to hello@affinitytalent.example or use the contact form and choose "Candidate looking for work". We'll book a 20-minute call.
 
 5. **What kinds of roles do you recruit for?**
    Marketing, creative, content, digital and data roles, on permanent, contract and freelance terms.

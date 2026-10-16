@@ -1,0 +1,74 @@
+/* For Employers page only. Shared pieces live in components.css. */
+
+.employers-page .hero-cta { margin-top: var(--s-28); }
+
+/* Who we recruit for */
+.who { padding-top: var(--s-40); }
+.who-head { display: grid; gap: var(--s-16); margin-bottom: var(--s-32); }
+.who-head h2 { font-size: var(--fs-h2); font-weight: 700; }
+.who-intro { font-size: var(--fs-18); font-weight: 600; max-width: 60ch; }
+.who-levels { margin-top: var(--s-10); font-weight: 800; color: var(--pink-ink); }
+@media (min-width: 990px) {
+	.who-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: end; gap: var(--s-48); }
+}
+.area-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-20); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.area-card {
+	background: var(--white);
+	border: var(--border);
+	border-radius: var(--r);
+	box-shadow: var(--shadow);
+	padding: var(--s-22);
+	display: grid;
+	align-content: start;
+	gap: var(--s-10);
+}
+.area-card h3 { font-size: var(--fs-23); margin-top: var(--s-4); }
+.area-card p { color: var(--muted); font-weight: 600; font-size: var(--fs-15); }
+
+/* Process: numbered steps on a teal band, like the homepage stats */
+.process-band { background: var(--teal); color: var(--on-teal); padding: var(--s-64) 0 120px; border-radius: var(--r-xl) var(--r-xl) 0 0; margin-top: var(--s-24); }
+.process-band h2 { font-size: var(--fs-h2); font-weight: 700; margin-bottom: var(--s-32); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-16); counter-reset: step; }
+@media (min-width: 700px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, 1fr); gap: var(--s-20); } }
+.step { background: var(--teal-2); border-radius: var(--r); padding: var(--s-24) var(--s-22); counter-increment: step; display: grid; align-content: start; gap: var(--s-10); }
+.step:nth-child(2) { background: var(--pink); color: var(--teal-deep); }
+.step:nth-child(4) { background: var(--mint); color: var(--teal-deep); }
+.step::before { content: counter(step); font: 700 var(--fs-stat)/1 var(--font-display); }
+.step h3 { font-size: var(--fs-24); }
+.step p { font-weight: 600; font-size: var(--fs-16); }
+
+/* What makes us different and fees: two panels like the homepage paths */
+.panels-section { padding-top: var(--s-40); }
+.panels { display: grid; gap: var(--s-24); }
+@media (min-width: 990px) { .panels { grid-template-columns: 1fr 1fr; align-items: start; } }
+.panel {
+	border: var(--border);
+	border-radius: var(--r-lg);
+	box-shadow: var(--shadow-panel);
+	padding: var(--s-36) var(--s-28);
+	display: grid;
+	gap: var(--s-18);
+	position: relative;
+	overflow: hidden;
+}
+@media (min-width: 768px) { .panel { padding: var(--s-48) 44px; } }
+.panel-pink { background: var(--pink); }
+.panel-mint { background: var(--mint); }
+.panel > * { position: relative; z-index: 1; }
+.panel .ico { width: 76px; height: 76px; border-radius: var(--r-md); display: grid; place-items: center; font-size: 36px; background: var(--white); border: var(--border); transform: rotate(-6deg); }
+.panel-mint .ico { transform: rotate(6deg); }
+.panel h2 { font-size: var(--fs-panel); font-weight: 700; }
+.panel .tick-list { max-width: none; gap: var(--s-14); }
+.panel .tick-list strong { font-weight: 800; }
+.panel-intro { font-size: var(--fs-18); font-weight: 600; }
+.fee-list { margin: 0; display: grid; gap: var(--s-12); }
+.fee { background: var(--white); border: var(--border); border-radius: var(--r-sm); padding: var(--s-14) var(--s-18); }
+.fee dt { display: inline; font-weight: 800; }
+.fee dd { display: inline; margin: 0; font-weight: 600; }
+.fees-note { display: inline-flex; align-items: center; gap: var(--s-8); justify-self: start; background: var(--teal-deep); color: var(--white); font-weight: 800; font-size: var(--fs-15); padding: var(--s-8) var(--s-16); border-radius: var(--r-pill); }
+.panel .deco { position: absolute; z-index: 0; right: -40px; bottom: -40px; width: 180px; height: 180px; opacity: .35; }
+
+/* Closing call to action */
+.employers-page .cta { margin-top: var(--s-24); padding-top: var(--s-48); }
+.cta-box .cta-secondary { font-size: var(--fs-16); margin-top: var(--s-18); }

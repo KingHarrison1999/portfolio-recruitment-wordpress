@@ -33,46 +33,35 @@ function affinity_recruitment_enqueue_assets() {
 		wp_enqueue_style( $handle, AFFINITY_RECRUITMENT_URI . '/' . $style[0], $style[1], affinity_recruitment_asset_version( $style[0] ) );
 	}
 
-	if ( is_front_page() ) {
-		wp_enqueue_style( 'affinity-recruitment-home', AFFINITY_RECRUITMENT_URI . '/assets/css/home.css', array( 'affinity-recruitment-layout' ), affinity_recruitment_asset_version( 'assets/css/home.css' ) );
-		wp_enqueue_script(
-			'affinity-recruitment-home',
-			AFFINITY_RECRUITMENT_URI . '/assets/js/home.js',
-			array(),
-			affinity_recruitment_asset_version( 'assets/js/home.js' ),
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
-	}
+	// Page-specific assets: [ stylesheet, scripts ] keyed by handle suffix, loaded only where needed.
+	$pages = array(
+		'home'       => array( is_front_page(), 'home.css', array( 'home.js' ) ),
+		'jobs'       => array( is_post_type_archive( 'job' ), 'jobs.css', array( 'jobs-filter.js' ) ),
+		'single-job' => array( is_singular( 'job' ), 'single-job.css', array( 'demo-form.js', 'single-job.js' ) ),
+		'employers'  => array( is_page( 'for-employers' ), 'employers.css', array() ),
+		'contact'    => array( is_page( 'contact' ), 'contact.css', array( 'demo-form.js' ) ),
+		'404'        => array( is_404(), '404.css', array() ),
+	);
 
-	if ( is_post_type_archive( 'job' ) ) {
-		wp_enqueue_style( 'affinity-recruitment-jobs', AFFINITY_RECRUITMENT_URI . '/assets/css/jobs.css', array( 'affinity-recruitment-layout' ), affinity_recruitment_asset_version( 'assets/css/jobs.css' ) );
-		wp_enqueue_script(
-			'affinity-recruitment-jobs-filter',
-			AFFINITY_RECRUITMENT_URI . '/assets/js/jobs-filter.js',
-			array(),
-			affinity_recruitment_asset_version( 'assets/js/jobs-filter.js' ),
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
-	}
-
-	if ( is_singular( 'job' ) ) {
-		wp_enqueue_style( 'affinity-recruitment-single-job', AFFINITY_RECRUITMENT_URI . '/assets/css/single-job.css', array( 'affinity-recruitment-layout' ), affinity_recruitment_asset_version( 'assets/css/single-job.css' ) );
-		wp_enqueue_script(
-			'affinity-recruitment-apply-form',
-			AFFINITY_RECRUITMENT_URI . '/assets/js/apply-form.js',
-			array(),
-			affinity_recruitment_asset_version( 'assets/js/apply-form.js' ),
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
+	foreach ( $pages as $name => $page ) {
+		if ( ! $page[0] ) {
+			continue;
+		}
+		$css = 'assets/css/' . $page[1];
+		wp_enqueue_style( 'affinity-recruitment-' . $name, AFFINITY_RECRUITMENT_URI . '/' . $css, array( 'affinity-recruitment-layout' ), affinity_recruitment_asset_version( $css ) );
+		foreach ( $page[2] as $script ) {
+			$js = 'assets/js/' . $script;
+			wp_enqueue_script(
+				'affinity-recruitment-' . basename( $script, '.js' ),
+				AFFINITY_RECRUITMENT_URI . '/' . $js,
+				array(),
+				affinity_recruitment_asset_version( $js ),
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 	}
 
 	wp_enqueue_script(
