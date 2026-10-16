@@ -15,7 +15,7 @@ $jobs        = affinity_recruitment_get_jobs();
 $total       = count( $jobs );
 $contact_url = affinity_recruitment_page_url( 'contact' );
 
-// Minimum salary slider, in yearly pounds.
+// Salary slider bounds in yearly pounds, the same as the homepage filter panel.
 $salary_floor   = 20000;
 $salary_ceiling = 100000;
 
@@ -111,17 +111,15 @@ $chip_groups = array(
 							<?php endforeach; ?>
 
 							<div class="fbox">
-								<?php if ( $c( 'jobs_salary_label' ) ) : ?>
-									<label class="flabel" for="jobs-salary"><?php echo esc_html( $c( 'jobs_salary_label' ) ); ?></label>
+								<?php if ( $c( 'filters_salary_label' ) ) : ?>
+									<p class="flabel" id="jobs-sal"><?php echo esc_html( $c( 'filters_salary_label' ) ); ?></p>
 								<?php endif; ?>
-								<div class="range range-single">
+								<div class="range" role="group" aria-labelledby="jobs-sal">
 									<span class="track"></span><span class="fill"></span>
-									<input id="jobs-salary" type="range" name="salary_min" min="<?php echo esc_attr( $salary_floor ); ?>" max="<?php echo esc_attr( $salary_ceiling ); ?>" step="5000" value="<?php echo esc_attr( $salary_floor ); ?>" data-any="<?php echo esc_attr( $c( 'jobs_salary_any' ) ); ?>">
+									<input type="range" name="salary_min" min="<?php echo esc_attr( $salary_floor ); ?>" max="<?php echo esc_attr( $salary_ceiling ); ?>" step="1000" value="<?php echo esc_attr( $salary_floor ); ?>" aria-label="<?php echo esc_attr( $c( 'filters_salary_min_label' ) ); ?>">
+									<input type="range" name="salary_max" min="<?php echo esc_attr( $salary_floor ); ?>" max="<?php echo esc_attr( $salary_ceiling ); ?>" step="1000" value="<?php echo esc_attr( $salary_ceiling ); ?>" aria-label="<?php echo esc_attr( $c( 'filters_salary_max_label' ) ); ?>">
 								</div>
-								<div class="range-vals">
-									<span data-salary-value><?php echo esc_html( $c( 'jobs_salary_any' ) ); ?></span>
-									<span data-salary-max data-template="<?php echo esc_attr( $c( 'jobs_salary_max_note' ) ); ?>" hidden></span>
-								</div>
+								<div class="range-vals"><span data-range-min>£<?php echo esc_html( $salary_floor / 1000 ); ?>k</span><span data-range-max>£<?php echo esc_html( $salary_ceiling / 1000 ); ?>k</span></div>
 								<?php if ( $c( 'jobs_salary_note' ) ) : ?>
 									<p class="range-note"><?php echo esc_html( $c( 'jobs_salary_note' ) ); ?></p>
 								<?php endif; ?>

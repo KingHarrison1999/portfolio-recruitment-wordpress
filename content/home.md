@@ -98,10 +98,7 @@ Candidates hear back after every stage, including when it's a no. Employers get 
 **Tagline:** Live roles
 **Heading:** Find your next role
 **Intro:** Every role here is one we are recruiting for right now. Filter by sector, location, contract type, work style or salary, or search by keyword.
-**Salary slider label:** Minimum salary
-**Salary slider, no minimum:** Any
 **Salary slider note:** Day rates are compared as a yearly figure.
-**Maximum salary note:** Up to {max}
 **Sort options:** Newest first, Highest salary, Lowest salary, Closing soonest
 **Closing date on cards:** Closes {date}
 **Clear filters button:** Clear filters

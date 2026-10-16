@@ -289,7 +289,4 @@ fieldset.fbox { padding: var(--s-16); }
 .job .closing { display: flex; align-items: center; gap: var(--s-6); font-size: var(--fs-14); font-weight: 700; color: var(--muted); margin-top: calc(-1 * var(--s-4)); }
 .job .closing svg { font-size: 16px; color: var(--teal); }
 
-/* Single-handle slider: the whole input takes pointer events */
-.range-single input[type="range"] { pointer-events: auto; cursor: pointer; }
-.range-single .fill { right: 0; }
 .range-note { font-size: var(--fs-13); font-weight: 600; color: var(--on-teal-muted); margin-top: var(--s-8); }

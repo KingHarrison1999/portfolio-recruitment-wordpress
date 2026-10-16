@@ -23,13 +23,11 @@
 	var countPills = document.querySelectorAll('.jobs-aside .count');
 	var empty = document.getElementById('jobs-empty');
 	var sortSelect = document.getElementById('jobs-sort');
-	var salary = form.elements.salary_min;
-	var salaryValue = form.querySelector('[data-salary-value]');
-	var salaryMaxNote = form.querySelector('[data-salary-max]');
+	var minInput = form.elements.salary_min;
+	var maxInput = form.elements.salary_max;
 	var salaryFill = form.querySelector('.range .fill');
-
-	// Set only from a homepage link (salary_max in the URL); cleared by "Clear filters".
-	var salaryMax = null;
+	var minLabel = form.querySelector('[data-range-min]');
+	var maxLabel = form.querySelector('[data-range-max]');
 
 	function attr(card, name) {
 		return card.getAttribute('data-' + name) || '';
@@ -86,10 +84,11 @@
 		form.elements.q.value = keyword;
 
 		var min = parseInt(params.get('salary_min'), 10);
-		salary.value = isNaN(min) ? floor : Math.min(Math.max(min, floor), ceiling);
-
 		var max = parseInt(params.get('salary_max'), 10);
-		salaryMax = !isNaN(max) && max < ceiling ? max : null;
+		min = isNaN(min) ? floor : Math.min(Math.max(min, floor), ceiling);
+		max = isNaN(max) ? ceiling : Math.min(Math.max(max, floor), ceiling);
+		minInput.value = Math.min(min, max);
+		maxInput.value = Math.max(min, max);
 
 		var sort = params.get('sort');
 		sortSelect.value = sorts.indexOf(sort) !== -1 ? sort : 'newest';
@@ -109,11 +108,11 @@
 		if (form.elements.location.value) {
 			params.set('location', form.elements.location.value);
 		}
-		if (parseInt(salary.value, 10) > floor) {
-			params.set('salary_min', salary.value);
+		if (parseInt(minInput.value, 10) > floor) {
+			params.set('salary_min', minInput.value);
 		}
-		if (salaryMax !== null) {
-			params.set('salary_max', salaryMax);
+		if (parseInt(maxInput.value, 10) < ceiling) {
+			params.set('salary_max', maxInput.value);
 		}
 		if (sortSelect.value !== 'newest') {
 			params.set('sort', sortSelect.value);
@@ -145,12 +144,13 @@
 			return false;
 		}
 
-		// Salaries are compared as yearly figures: day rates x 220, hourly x 1650.
-		var min = parseInt(salary.value, 10);
-		if (min > floor && parseInt(attr(card, 'annual-max'), 10) < min) {
+		// Same rule as the homepage: compare yearly figures (day rates x 220, hourly x 1650).
+		var low = parseInt(minInput.value, 10);
+		var high = parseInt(maxInput.value, 10);
+		if (low > floor && parseInt(attr(card, 'annual-max'), 10) < low) {
 			return false;
 		}
-		if (salaryMax !== null && parseInt(attr(card, 'annual-min'), 10) > salaryMax) {
+		if (high < ceiling && parseInt(attr(card, 'annual-min'), 10) > high) {
 			return false;
 		}
 		return true;
@@ -173,18 +173,24 @@
 	}
 
 	function updateSalaryDisplay() {
-		var value = parseInt(salary.value, 10);
-		var pct = ((value - floor) / (ceiling - floor)) * 100;
-		salaryFill.style.left = pct + '%';
-		salaryValue.textContent = value > floor ? money(value) + '+' : salary.dataset.any;
-		salary.setAttribute('aria-valuetext', salaryValue.textContent);
-
-		if (salaryMax !== null && salaryMaxNote.dataset.template) {
-			salaryMaxNote.textContent = salaryMaxNote.dataset.template.replace('{max}', money(salaryMax));
-			salaryMaxNote.hidden = false;
-		} else {
-			salaryMaxNote.hidden = true;
+		var low = parseInt(minInput.value, 10);
+		var high = parseInt(maxInput.value, 10);
+		if (low > high) {
+			if (document.activeElement === minInput) {
+				minInput.value = high;
+				low = high;
+			} else {
+				maxInput.value = low;
+				high = low;
+			}
 		}
+		var span = ceiling - floor;
+		salaryFill.style.left = ((low - floor) / span) * 100 + '%';
+		salaryFill.style.right = (100 - ((high - floor) / span) * 100) + '%';
+		minLabel.textContent = money(low);
+		maxLabel.textContent = money(high);
+		minInput.setAttribute('aria-valuetext', money(low));
+		maxInput.setAttribute('aria-valuetext', money(high));
 	}
 
 	function update() {
@@ -227,8 +233,8 @@
 			input.checked = false;
 		});
 		form.elements.location.value = '';
-		salary.value = floor;
-		salaryMax = null;
+		minInput.value = floor;
+		maxInput.value = ceiling;
 		update();
 	}
 
