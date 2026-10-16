@@ -47,6 +47,8 @@
 ## Static export
 - The finished site will be exported to static HTML with the Simply Static plugin.
 - Nothing on the front end may depend on PHP at runtime: no server-side forms, no admin-ajax.
+- Folders excluded from any static export (add each to the Simply Static exclude list when it is set up):
+  - `/previews` (standalone design previews, not part of the site)
 
 ## Forms
 - Apply and contact forms must not post to the server.

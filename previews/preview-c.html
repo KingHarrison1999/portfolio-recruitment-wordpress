@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affinity Talent | Preview C: Modern and playful</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0E4D45;
+    --teal-2: #13665B;
+    --teal-deep: #062B26;   /* text colour */
+    --pink: #FF7AB6;        /* fills, never body text on light */
+    --pink-ink: #B3175E;    /* pink for text on light backgrounds */
+    --pink-soft: #FFE1EE;
+    --mint: #BFF0DC;
+    --mint-soft: #E2F6EC;
+    --cream: #F3F8F4;
+    --white: #FFFFFF;
+    --muted: #3F5B56;
+    --on-teal: #FFFFFF;
+    --on-teal-muted: #CFEDE4;
+    --r: 28px;
+    --r-sm: 18px;
+    --shadow: 6px 6px 0 var(--teal-deep);
+    --wrap: 1200px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--teal-deep); font: 400 17px/1.6 "Nunito Sans", system-ui, sans-serif; }
+  h1, h2, h3, .f { font-family: "Fredoka", "Nunito Sans", sans-serif; font-weight: 600; margin: 0; line-height: 1.08; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  a { color: inherit; }
+  svg.i { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 768px) { .wrap { padding: 0 32px; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--pink-ink); outline-offset: 3px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: 600 17px/1 "Fredoka", sans-serif; text-decoration: none; white-space: nowrap;
+    padding: 15px 24px; border-radius: 999px; border: 3px solid var(--teal-deep); cursor: pointer;
+    box-shadow: 4px 4px 0 var(--teal-deep); transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--teal-deep); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--teal-deep); }
+  .btn-pink { background: var(--pink); color: var(--teal-deep); }
+  .btn-mint { background: var(--mint); color: var(--teal-deep); }
+  .btn-white { background: var(--white); color: var(--teal-deep); }
+  .btn-teal { background: var(--teal); color: var(--white); }
+
+  /* Header */
+  .site-header { background: var(--teal); padding: 14px 0; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--teal-2); border-radius: 999px; padding: 8px 8px 8px 18px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; font: 700 22px/1 "Fredoka", sans-serif; }
+  .logo svg { width: 36px; height: 36px; }
+  .nav { display: flex; gap: 4px; order: 3; width: 100%; overflow-x: auto; padding: 2px 2px 4px; }
+  .nav a { color: var(--white); text-decoration: none; font-weight: 700; padding: 9px 16px; border-radius: 999px; white-space: nowrap; }
+  .nav a:hover { background: var(--teal); }
+  .bar .btn { padding: 12px 20px; font-size: 16px; box-shadow: none; border-width: 0; }
+  .bar .btn:hover { transform: none; box-shadow: none; background: #FF94C4; }
+  @media (max-width: 859px) { .bar { border-radius: 26px; } }
+  @media (min-width: 860px) { .nav { order: 0; width: auto; padding: 0; } }
+
+  /* Hero */
+  .hero { background: var(--teal); color: var(--on-teal); padding: 48px 0 120px; position: relative; overflow: hidden; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .blob { position: absolute; pointer-events: none; }
+  .hero .b1 { width: 380px; height: 380px; right: -110px; top: 40px; }
+  .hero .b2 { width: 160px; height: 160px; left: 55%; bottom: 40px; }
+  .hero .b3 { width: 90px; height: 90px; right: 26%; top: 30px; }
+  @media (max-width: 700px) { .hero .b1 { width: 220px; height: 220px; right: -90px; top: auto; bottom: 10px; opacity: .6; } .hero .b2, .hero .b3 { display: none; } }
+  .chip { display: inline-flex; align-items: center; gap: 8px; background: var(--mint); color: var(--teal-deep); font-weight: 800; font-size: 14px; padding: 7px 14px 7px 8px; border-radius: 999px; }
+  .chip .em { width: 26px; height: 26px; border-radius: 50%; background: var(--pink); display: grid; place-items: center; font-size: 14px; }
+  .hero h1 { font-size: clamp(42px, 7.4vw, 84px); font-weight: 700; margin: 22px 0 18px; max-width: 14ch; }
+  .hero h1 .hl { position: relative; white-space: nowrap; color: var(--pink); }
+  .hero h1 .hl svg { position: absolute; left: 0; right: 0; bottom: -0.14em; width: 100%; height: .3em; }
+  .hero .lede { font-size: clamp(17px, 2vw, 20px); max-width: 46ch; color: var(--on-teal-muted); }
+  .search {
+    margin-top: 36px; max-width: 900px; background: var(--white); color: var(--teal-deep);
+    border: 3px solid var(--teal-deep); border-radius: var(--r); box-shadow: 8px 8px 0 var(--teal-deep);
+    padding: 10px; display: grid; gap: 8px; grid-template-columns: 1fr;
+  }
+  .search .field { display: flex; align-items: center; gap: 12px; background: var(--mint-soft); border-radius: var(--r-sm); padding: 14px 16px; }
+  .search .field svg { font-size: 22px; color: var(--teal); }
+  .search input { border: 0; background: transparent; outline: none; width: 100%; font: 600 17px "Nunito Sans", sans-serif; color: var(--teal-deep); }
+  .search input::placeholder { color: #4D6964; }
+  .search .btn { box-shadow: none; padding: 18px 28px; }
+  .search .btn:hover { transform: none; box-shadow: none; background: #FF94C4; }
+  @media (min-width: 760px) { .search { grid-template-columns: 1.3fr 1fr auto; border-radius: 999px; } .search .field { border-radius: 999px; } }
+  .quick { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .quick a { text-decoration: none; font-weight: 700; font-size: 15px; padding: 7px 14px; border-radius: 999px; background: var(--teal-2); color: var(--white); }
+  .quick a:hover { background: var(--mint); color: var(--teal-deep); }
+
+  /* Wave divider */
+  .wave { display: block; width: 100%; height: 60px; margin-top: -59px; position: relative; z-index: 2; }
+
+  /* Sections */
+  .section { padding: 72px 0; }
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 32px; }
+  .section-head h2 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 700; }
+  .tagline { display: inline-block; font-weight: 800; color: var(--pink-ink); font-size: 15px; margin-bottom: 10px; }
+  .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; text-decoration: none; padding: 10px 18px; background: var(--white); border: 3px solid var(--teal-deep); border-radius: 999px; }
+  .more:hover { background: var(--mint); }
+
+  /* Jobs layout */
+  .jobs-layout { display: grid; gap: 28px; }
+  @media (min-width: 990px) { .jobs-layout { grid-template-columns: 300px 1fr; align-items: start; } }
+
+  .filters { background: var(--teal); color: var(--on-teal); border-radius: var(--r); padding: 22px; }
+  .filters summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .filters summary::-webkit-details-marker { display: none; }
+  .filters summary .f { font-size: 24px; display: inline-flex; align-items: center; gap: 10px; }
+  .filters summary .f svg { color: var(--pink); }
+  .filters summary .count { background: var(--pink); color: var(--teal-deep); font-weight: 800; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+  .fbox { background: var(--teal-2); border-radius: var(--r-sm); padding: 16px; margin-top: 12px; }
+  .fbox legend, .fbox .flabel { display: block; font: 600 17px "Fredoka", sans-serif; margin-bottom: 10px; padding: 0; float: left; width: 100%; }
+  fieldset { border: 0; margin: 0; min-width: 0; }
+  fieldset.fbox { padding: 16px; }
+  .fbox .inner { clear: both; }
+  .kw, .sel { width: 100%; font: 600 16px "Nunito Sans", sans-serif; color: var(--teal-deep); background: var(--white); border: 0; border-radius: 14px; padding: 12px 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; }
+  .chips input { position: absolute; opacity: 0; }
+  .chips span { display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--teal); color: var(--white); font-weight: 700; font-size: 14px; cursor: pointer; border: 2px solid transparent; }
+  .chips input:checked + span { background: var(--pink); color: var(--teal-deep); }
+  .chips input:focus-visible + span { border-color: var(--white); }
+  .range { position: relative; height: 34px; margin-top: 4px; clear: both; }
+  .range .track { position: absolute; left: 0; right: 0; top: 14px; height: 6px; border-radius: 6px; background: var(--teal); }
+  .range .fill { position: absolute; left: 20%; right: 30%; top: 14px; height: 6px; border-radius: 6px; background: var(--pink); }
+  .range .knob { position: absolute; top: 5px; width: 24px; height: 24px; border-radius: 50%; background: var(--white); border: 4px solid var(--pink); margin-left: -12px; }
+  .range-vals { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; margin-top: 4px; }
+  .filters .btn { width: 100%; margin-top: 18px; box-shadow: none; border-color: var(--pink); }
+  .filters .btn:hover { transform: none; }
+  .clear { display: block; text-align: center; margin-top: 12px; font-weight: 700; font-size: 15px; color: var(--on-teal-muted); }
+
+  .results-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .results-bar p { font-weight: 800; }
+  .results-bar .sel { width: auto; border: 3px solid var(--teal-deep); border-radius: 999px; padding: 9px 16px; }
+
+  .job-grid { display: grid; gap: 20px; }
+  @media (min-width: 700px) { .job-grid { grid-template-columns: 1fr 1fr; } }
+  .job {
+    background: var(--white); border: 3px solid var(--teal-deep); border-radius: var(--r); box-shadow: var(--shadow);
+    padding: 22px; display: flex; flex-direction: column; gap: 14px; position: relative; transition: transform .15s, box-shadow .15s;
+  }
+  .job:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--teal-deep); }
+  .job-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .avatar { width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center; font-size: 26px; flex: none; border: 3px solid var(--teal-deep); }
+  .avatar.a1 { background: var(--pink); }
+  .avatar.a2 { background: var(--mint); }
+  .avatar.a3 { background: #FFD3B8; }
+  .save { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #C9DDD7; display: grid; place-items: center; font-size: 18px; color: var(--teal); background: var(--white); position: relative; z-index: 1; }
+  .job h3 { font-size: 23px; }
+  .job h3 a { text-decoration: none; }
+  .job h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
+  .company { color: var(--muted); font-weight: 600; font-size: 15px; margin-top: 4px; }
+  .salary { display: inline-flex; align-self: flex-start; align-items: baseline; gap: 6px; background: var(--mint-soft); border-radius: 14px; padding: 8px 14px; font: 600 20px/1.1 "Fredoka", sans-serif; }
+  .salary small { font: 700 13px "Nunito Sans", sans-serif; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; padding: 6px 12px; border-radius: 999px; }
+  .pill.loc { background: var(--cream); color: var(--teal-deep); border: 2px solid #C9DDD7; }
+  .pill.ct { background: var(--pink-soft); color: #8C1049; }
+  .pill.ws { background: var(--teal); color: var(--white); }
+
+  /* Two paths */
+  .paths { display: grid; gap: 24px; }
+  @media (min-width: 860px) { .paths { grid-template-columns: 1fr 1fr; } }
+  .path { border: 3px solid var(--teal-deep); border-radius: 40px; box-shadow: 10px 10px 0 var(--teal-deep); padding: 36px 28px; display: flex; flex-direction: column; gap: 16px; position: relative; overflow: hidden; }
+  @media (min-width: 768px) { .path { padding: 48px 44px; } }
+  .path.cand { background: var(--pink); }
+  .path.emp { background: var(--mint); }
+  .path .ico { width: 76px; height: 76px; border-radius: 26px; display: grid; place-items: center; font-size: 36px; background: var(--white); border: 3px solid var(--teal-deep); transform: rotate(-6deg); }
+  .path.emp .ico { transform: rotate(6deg); }
+  .path h3 { font-size: clamp(32px, 4vw, 46px); font-weight: 700; }
+  .path p { font-size: 18px; max-width: 38ch; font-weight: 600; }
+  .path ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .path li { display: flex; gap: 10px; align-items: center; font-weight: 700; }
+  .path li .tick { width: 26px; height: 26px; border-radius: 50%; background: var(--teal-deep); color: var(--white); display: grid; place-items: center; font-size: 14px; flex: none; }
+  .path .btn { align-self: flex-start; margin-top: 8px; }
+  .path .deco { position: absolute; right: -40px; bottom: -40px; width: 180px; height: 180px; opacity: .35; }
+
+  /* Stats */
+  .stats { background: var(--teal); color: var(--on-teal); padding: 64px 0; border-radius: 48px 48px 0 0; margin-top: 24px; }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (min-width: 900px) { .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+  .stat { background: var(--teal-2); border-radius: var(--r); padding: 24px 20px; }
+  .stat:nth-child(2) { background: var(--pink); color: var(--teal-deep); }
+  .stat:nth-child(4) { background: var(--mint); color: var(--teal-deep); }
+  .stat strong { display: block; font: 700 clamp(38px, 5vw, 56px)/1 "Fredoka", sans-serif; }
+  .stat span { display: block; margin-top: 8px; font-weight: 700; font-size: 15px; }
+
+  /* CTA */
+  .cta { background: var(--teal); padding: 24px 0 72px; }
+  .cta-box { background: var(--cream); border-radius: 40px; padding: 48px 28px; text-align: center; position: relative; overflow: hidden; }
+  @media (min-width: 768px) { .cta-box { padding: 72px 48px; } }
+  .cta-box h2 { font-size: clamp(36px, 5.4vw, 64px); font-weight: 700; max-width: 16ch; margin: 0 auto; position: relative; }
+  .cta-box p { font-size: 19px; max-width: 44ch; margin: 18px auto 0; font-weight: 600; color: var(--muted); position: relative; }
+  .cta-box .actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; position: relative; }
+  .cta-box .dots { position: absolute; width: 140px; height: 140px; left: -20px; top: -20px; }
+  .cta-box .sq { position: absolute; width: 110px; height: 110px; border-radius: 32px; background: var(--pink); right: -30px; bottom: -30px; transform: rotate(18deg); }
+
+  /* Footer */
+  .site-footer { background: var(--teal-deep); color: var(--on-teal-muted); padding: 56px 0 28px; font-size: 15px; }
+  .footer-grid { display: grid; gap: 32px; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 860px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
+  .footer-grid .brand { grid-column: 1 / -1; }
+  @media (min-width: 860px) { .footer-grid .brand { grid-column: auto; } }
+  .site-footer h4 { font: 600 18px "Fredoka", sans-serif; color: var(--white); margin: 0 0 12px; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .site-footer a { text-decoration: none; font-weight: 600; }
+  .site-footer a:hover { color: var(--pink); }
+  .footer-base { margin-top: 40px; padding-top: 20px; border-top: 2px dashed var(--teal-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19Z"/><path d="M14 6l4 4"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10Z"/><path d="M18 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m5 3 14 7-6 2-2 6Z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15l-3-3c1-5 4-8 10-9-1 6-4 9-9 10Z"/><path d="M9 12H5l2-4h4M12 15v4l4-2v-4M6 18c-1 1-1 3-1 3s2 0 3-1"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 7 5.5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="13" cy="18" r="11" fill="#FF7AB6"/><circle cx="23" cy="18" r="11" fill="#BFF0DC"/></svg>
+        Affinity Talent
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#jobs">Jobs</a>
+        <a href="#paths">For Employers</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-pink" href="#">Sign up</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <svg class="blob b1" viewBox="0 0 200 200" aria-hidden="true"><path fill="#FF7AB6" d="M43.6,-58.9C55.5,-50.9,63.2,-36.4,68.3,-20.6C73.4,-4.8,75.8,12.3,70.1,26.3C64.4,40.3,50.7,51.2,35.6,59.7C20.5,68.2,4,74.4,-13.4,73.6C-30.8,72.7,-49.2,64.8,-60.4,51C-71.6,37.2,-75.6,17.5,-73.1,-0.9C-70.6,-19.3,-61.5,-36.5,-48.2,-44.6C-34.9,-52.7,-17.5,-51.8,-0.3,-51.4C16.8,-51,31.7,-66.9,43.6,-58.9Z" transform="translate(100 100)"/></svg>
+    <svg class="blob b2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#BFF0DC"/></svg>
+    <svg class="blob b3" viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="10" width="80" height="80" rx="26" fill="#13665B" transform="rotate(20 50 50)"/></svg>
+    <div class="wrap">
+      <span class="chip"><span class="em"><svg class="i"><use href="#i-spark"/></svg></span>Marketing, creative and digital recruitment</span>
+      <h1>Jobs for people who <span class="hl">make things<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 Q 50 2 100 12 T 198 8" fill="none" stroke="#BFF0DC" stroke-width="5" stroke-linecap="round"/></svg></span> happen.</h1>
+      <p class="lede">Affinity Talent is a London recruitment agency matching marketing, creative and digital specialists with agencies and in-house teams across the UK.</p>
+      <form class="search" role="search" action="#jobs">
+        <label class="field"><svg class="i"><use href="#i-search"/></svg><span class="sr-only">Keyword</span><input type="search" placeholder="Job title, skill or keyword"></label>
+        <label class="field"><svg class="i"><use href="#i-pin"/></svg><span class="sr-only">Location</span><input type="text" placeholder="Town, city or remote"></label>
+        <button class="btn btn-pink" type="submit">Find jobs <svg class="i"><use href="#i-arrow"/></svg></button>
+      </form>
+      <div class="quick"><a href="#">Brand design</a><a href="#">Paid social</a><a href="#">SEO</a><a href="#">UX writing</a><a href="#">Remote only</a></div>
+    </div>
+  </section>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V20c120 20 240 30 360 20S600 0 720 0s240 30 360 30 240-20 360-20v50Z" fill="#F3F8F4"/></svg>
+
+  <section class="section" id="jobs" style="padding-top:40px">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="tagline">Fresh this week</span>
+          <h2>Pick your next project</h2>
+        </div>
+        <a class="more" href="#">All 48 jobs <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="jobs-layout">
+        <aside aria-label="Filter jobs">
+          <details class="filters" open>
+            <summary><span class="f"><svg class="i"><use href="#i-sliders"/></svg>Filters</span><span class="count">6 jobs</span></summary>
+            <div class="fbox">
+              <label class="flabel" for="c-kw">Keyword</label>
+              <input id="c-kw" class="kw" type="search" placeholder="Search these jobs">
+            </div>
+            <fieldset class="fbox">
+              <legend>Sector</legend>
+              <div class="inner chips">
+                <label><input type="checkbox" checked><span>Branding and design</span></label>
+                <label><input type="checkbox"><span>Digital marketing</span></label>
+                <label><input type="checkbox"><span>Content and copy</span></label>
+                <label><input type="checkbox"><span>Motion and video</span></label>
+              </div>
+            </fieldset>
+            <div class="fbox">
+              <label class="flabel" for="c-loc">Location</label>
+              <select id="c-loc" class="sel"><option>Anywhere in the UK</option><option>London</option><option>Manchester</option><option>Bristol</option><option>Leeds</option><option>Birmingham</option><option>Remote</option></select>
+            </div>
+            <fieldset class="fbox">
+              <legend>Contract type</legend>
+              <div class="inner chips">
+                <label><input type="checkbox" checked><span>Permanent</span></label>
+                <label><input type="checkbox"><span>Contract</span></label>
+                <label><input type="checkbox"><span>Freelance</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="fbox">
+              <legend>Work style</legend>
+              <div class="inner chips">
+                <label><input type="checkbox"><span>Remote</span></label>
+                <label><input type="checkbox" checked><span>Hybrid</span></label>
+                <label><input type="checkbox"><span>Office</span></label>
+              </div>
+            </fieldset>
+            <div class="fbox">
+              <p class="flabel" id="c-sal">Salary per year</p>
+              <div class="range" role="group" aria-labelledby="c-sal"><span class="track"></span><span class="fill"></span><span class="knob" style="left:20%"></span><span class="knob" style="left:70%"></span></div>
+              <div class="range-vals"><span>£35k</span><span>£75k</span></div>
+            </div>
+            <button class="btn btn-pink" type="button">Show 6 jobs</button>
+            <a class="clear" href="#">Clear all</a>
+          </details>
+        </aside>
+
+        <div>
+          <div class="results-bar">
+            <p>Showing 6 of 48 live roles</p>
+            <label><span class="sr-only">Sort by</span><select class="sel"><option>Newest first</option><option>Highest salary</option><option>Closing soon</option></select></label>
+          </div>
+          <div class="job-grid">
+            <article class="job">
+              <div class="job-top"><span class="avatar a1" aria-hidden="true"><svg class="i"><use href="#i-pen"/></svg></span><span class="save" aria-hidden="true"><svg class="i"><use href="#i-heart"/></svg></span></div>
+              <div><h3><a href="#">Senior Brand Designer</a></h3><p class="company">Independent branding studio</p></div>
+              <p class="salary">£55,000 to £65,000 <small>a year</small></p>
+              <div class="pills"><span class="pill loc"><svg class="i"><use href="#i-pin"/></svg>London</span><span class="pill ct">Permanent</span><span class="pill ws">Hybrid</span></div>
+            </article>
+            <article class="job">
+              <div class="job-top"><span class="avatar a2" aria-hidden="true"><svg class="i"><use href="#i-megaphone"/></svg></span><span class="save" aria-hidden="true"><svg class="i"><use href="#i-heart"/></svg></span></div>
+              <div><h3><a href="#">Paid Social Manager</a></h3><p class="company">Direct-to-consumer skincare brand</p></div>
+              <p class="salary">£45,000 to £52,000 <small>a year</small></p>
+              <div class="pills"><span class="pill loc"><svg class="i"><use href="#i-pin"/></svg>Manchester</span><span class="pill ct">Permanent</span><span class="pill ws">Hybrid</span></div>
+            </article>
+            <article class="job">
+              <div class="job-top"><span class="avatar a3" aria-hidden="true"><svg class="i"><use href="#i-play"/></svg></span><span class="save" aria-hidden="true"><svg class="i"><use href="#i-heart"/></svg></span></div>
+              <div><h3><a href="#">Freelance Motion Designer</a></h3><p class="company">Broadcast production company</p></div>
+              <p class="salary">£400 to £450 <small>a day</small></p>
+              <div class="pills"><span class="pill loc"><svg class="i"><use href="#i-pin"/></svg>Remote (UK)</span><span class="pill ct">Freelance</span><span class="pill ws">Remote</span></div>
+            </article>
+            <article class="job">
+              <div class="job-top"><span class="avatar a2" aria-hidden="true"><svg class="i"><use href="#i-chart"/></svg></span><span class="save" aria-hidden="true"><svg class="i"><use href="#i-heart"/></svg></span></div>
+              <div><h3><a href="#">SEO Lead</a></h3><p class="company">Fast-growing travel marketplace</p></div>
+              <p class="salary">£58,000 to £68,000 <small>a year</small></p>
+              <div class="pills"><span class="pill loc"><svg class="i"><use href="#i-pin"/></svg>Bristol</span><span class="pill ct">Permanent</span><span class="pill ws">Hybrid</span></div>
+            </article>
+            <article class="job">
+              <div class="job-top"><span class="avatar a1" aria-hidden="true"><svg class="i"><use href="#i-type"/></svg></span><span class="save" aria-hidden="true"><svg class="i"><use href="#i-heart"/></svg></span></div>
+              <div><h3><a href="#">Content Marketing Manager</a></h3><p class="company">B2B software scale-up</p></div>
+              <p class="salary">£350 to £400 <small>a day</small></p>
+              <div class="pills"><span class="pill loc"><svg class="i"><use href="#i-pin"/></svg>Leeds</span><span class="pill ct">Contract</span><span class="pill ws">Remote</span></div>
+            </article>
+            <article class="job">
+              <div class="job-top"><span class="avatar a3" aria-hidden="true"><svg class="i"><use href="#i-cursor"/></svg></span><span class="save" aria-hidden="true"><svg class="i"><use href="#i-heart"/></svg></span></div>
+              <div><h3><a href="#">UX Writer</a></h3><p class="company">National housing charity</p></div>
+              <p class="salary">£38,000 to £44,000 <small>a year</small></p>
+              <div class="pills"><span class="pill loc"><svg class="i"><use href="#i-pin"/></svg>Birmingham</span><span class="pill ct">Permanent</span><span class="pill ws">Office</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="paths" style="padding-top:24px">
+    <div class="wrap">
+      <div class="paths">
+        <div class="path cand">
+          <span class="ico" aria-hidden="true"><svg class="i"><use href="#i-rocket"/></svg></span>
+          <h3>Looking for work?</h3>
+          <p>Tell us what you do best and where you want to go next. We only put you forward for roles you have said yes to.</p>
+          <ul>
+            <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span>A consultant who knows your discipline</li>
+            <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span>Honest salary advice before you apply</li>
+          </ul>
+          <a class="btn btn-white" href="#jobs">Browse jobs <svg class="i"><use href="#i-arrow"/></svg></a>
+          <svg class="deco" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#062B26" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round"/></svg>
+        </div>
+        <div class="path emp">
+          <span class="ico" aria-hidden="true"><svg class="i"><use href="#i-team"/></svg></span>
+          <h3>Looking to hire?</h3>
+          <p>Brief us once and get a shortlist of vetted specialists within five working days, for permanent, contract or freelance roles.</p>
+          <ul>
+            <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span>Shortlists from people who do the work</li>
+            <li><span class="tick"><svg class="i"><use href="#i-check"/></svg></span>No fee unless you hire</li>
+          </ul>
+          <a class="btn btn-teal" href="#">Book a call <svg class="i"><use href="#i-arrow"/></svg></a>
+          <svg class="deco" viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="15" width="70" height="70" rx="22" fill="none" stroke="#062B26" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Affinity Talent in numbers">
+    <div class="wrap stats-grid">
+      <div class="stat"><strong>1,200+</strong><span>placements since we opened in 2016</span></div>
+      <div class="stat"><strong>48 hrs</strong><span>average time to your first shortlist</span></div>
+      <div class="stat"><strong>92%</strong><span>of placements still in role after a year</span></div>
+      <div class="stat"><strong>300+</strong><span>hiring partners across the UK</span></div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <div class="cta-box">
+        <svg class="dots" viewBox="0 0 100 100" aria-hidden="true"><g fill="#13665B"><circle cx="20" cy="20" r="5"/><circle cx="45" cy="20" r="5"/><circle cx="70" cy="20" r="5"/><circle cx="20" cy="45" r="5"/><circle cx="45" cy="45" r="5"/><circle cx="70" cy="45" r="5"/><circle cx="20" cy="70" r="5"/><circle cx="45" cy="70" r="5"/><circle cx="70" cy="70" r="5"/></g></svg>
+        <span class="sq" aria-hidden="true"></span>
+        <h2>Ready for your next move?</h2>
+        <p>Whether you are hiring or looking, a specialist consultant will get back to you within one working day.</p>
+        <div class="actions">
+          <a class="btn btn-pink" href="#">Register your CV</a>
+          <a class="btn btn-white" href="#">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="brand">
+        <a class="logo" href="#">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="13" cy="18" r="11" fill="#FF7AB6"/><circle cx="23" cy="18" r="11" fill="#BFF0DC"/></svg>
+          Affinity Talent
+        </a>
+        <p style="margin-top:14px;max-width:34ch">Marketing, creative and digital recruitment from London, for teams across the UK.</p>
+      </div>
+      <div><h4>Candidates</h4><ul><li><a href="#">Browse jobs</a></li><li><a href="#">Register your CV</a></li><li><a href="#">Career advice</a></li></ul></div>
+      <div><h4>Employers</h4><ul><li><a href="#">Hire with us</a></li><li><a href="#">Our sectors</a></li><li><a href="#">Book a call</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li></ul></div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; 2026 Affinity Talent. A fictional agency for a portfolio project.</span>
+      <span>Design preview C: Modern and playful</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
