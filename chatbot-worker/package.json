@@ -1,0 +1,15 @@
+{
+	"name": "affinity-talent-chat",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Cloudflare Worker behind the Affinity Talent chat widget.",
+	"scripts": {
+		"sync-data": "node scripts/sync-data.mjs",
+		"dev": "npm run sync-data && wrangler dev --remote",
+		"deploy": "npm run sync-data && wrangler deploy"
+	},
+	"devDependencies": {
+		"wrangler": "^4.129.0"
+	}
+}

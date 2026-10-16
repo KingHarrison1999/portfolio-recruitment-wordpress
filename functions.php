@@ -20,6 +20,7 @@ require AFFINITY_RECRUITMENT_DIR . '/inc/job-data.php';
 require AFFINITY_RECRUITMENT_DIR . '/inc/page-fields.php';
 require AFFINITY_RECRUITMENT_DIR . '/inc/acf-fields.php';
 require AFFINITY_RECRUITMENT_DIR . '/inc/seed.php';
+require AFFINITY_RECRUITMENT_DIR . '/inc/chatbot.php';
 
 function affinity_recruitment_setup() {
 	add_theme_support( 'title-tag' );

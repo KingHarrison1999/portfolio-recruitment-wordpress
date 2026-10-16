@@ -124,3 +124,16 @@ Candidates hear back after every stage, including when it's a no. Employers get 
 **Demo notice:** This is a demo site, nothing was sent. Affinity Talent is a fictional agency for a portfolio project. Your application has not been sent or stored anywhere.
 **Without JavaScript:** This is a demo site. The form needs JavaScript and never sends anything.
 **Related jobs heading:** Similar roles
+
+## Chatbot widget
+
+**Open button:** Ask Affinity
+**Panel title:** Ask Affinity Talent
+**Greeting:** Hi! I can help you find a role that fits, or answer questions about hiring with Affinity Talent. What can I help with?
+**Starter suggestions:** Find me a remote role / I'm hiring a designer / How much do you charge employers?
+**Message box:** Your message (placeholder: Ask about jobs or hiring)
+**Send button:** Send
+**Close button:** Close chat
+**Typing indicator:** Affinity is typing
+**Note:** Answers are AI-generated. This is a demo site, so nothing is sent to a real agency.
+**Fallback:** Sorry, I can't reply right now. Please get in touch through our contact page: /contact/

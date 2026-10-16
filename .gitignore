@@ -20,3 +20,7 @@ dist/
 
 # Static export output
 static-export/
+
+# Cloudflare Worker local state
+.wrangler/
+.dev.vars

@@ -52,14 +52,18 @@
 - Nothing on the front end may depend on PHP at runtime: no server-side forms, no admin-ajax.
 - Folders excluded from any static export (add each to the Simply Static exclude list when it is set up):
   - `/previews` (standalone design previews, not part of the site)
+  - `/chatbot-worker` (Cloudflare Worker source, deployed separately with wrangler)
+- Files that must be in the export: `wp-content/uploads/affinity-talent/jobs.json` (linked from `<head>`, so the crawler finds it; add it to Simply Static's additional files too).
 
 ## Forms
 - Apply and contact forms must not post to the server.
 - On submit, show an inline message saying this is a demo site and nothing was sent.
 
 ## Chatbot
-- An AI chatbot will be added later as a JavaScript widget calling a Cloudflare Worker. It will match candidates to open jobs and answer employer questions.
-- Do not build it yet, but structure the job data so it can be exported as a JSON file at build time.
+- Widget: `assets/js/chat-widget.js` and `assets/css/chat-widget.css`, loaded on every page. Copy comes from the "Chatbot" tab of the Home page fields; the Worker URL is `AFFINITY_RECRUITMENT_CHAT_ENDPOINT` in `inc/chatbot.php`.
+- Worker: `/chatbot-worker` (Cloudflare Workers Free plan). Settings, allowed origins and limits live in `chatbot-worker/wrangler.jsonc`. Deploy with `npm run deploy` from that folder.
+- Job searches are answered in code from `jobs.json` (exact titles, salaries and links, no Neurons). Everything else goes to the Workers AI model, with `content/chatbot-knowledge.md` as its facts. Keep that file in step with the other content files, then redeploy the Worker.
+- `jobs.json` is rewritten whenever a job is saved. The Worker reads it from the calling site, so job edits reach the chatbot after a re-export without a redeploy.
 
 ## Content and references
 - Copy lives in `/content`.

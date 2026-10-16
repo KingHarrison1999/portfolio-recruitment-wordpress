@@ -1,0 +1,43 @@
+{
+	// Affinity Talent chat Worker. Deploy with `npm run deploy` (syncs the bundled fallback data first).
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "affinity-talent-chat",
+	"main": "src/index.js",
+	"compatibility_date": "2026-06-01",
+	"workers_dev": true,
+	"observability": { "enabled": true },
+
+	// Workers AI: 10,000 free Neurons a day on the Free plan.
+	"ai": { "binding": "AI" },
+
+	// One SQLite-backed Durable Object counts messages (SQLite is the backend available on Free).
+	"durable_objects": {
+		"bindings": [{ "name": "LIMITER", "class_name": "Limiter" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Limiter"] }],
+
+	"vars": {
+		// Sites allowed to call /chat. Comma-separated; "*." matches any subdomain.
+		// Change "affinity-talent" to the real Cloudflare Pages project name when the site goes live.
+		"ALLOWED_ORIGINS": "http://affinity-talent.local,https://affinity-talent.pages.dev,https://*.affinity-talent.pages.dev",
+
+		// Path of the static jobs file on the calling site, written by WordPress (inc/chatbot.php).
+		"JOBS_PATH": "/wp-content/uploads/affinity-talent/jobs.json",
+
+		// Instruct model for conversation. Job searches are answered in code and use no Neurons.
+		// Llama 3.1 8B (fp8) follows the rules far better than the 3B model for a little more cost.
+		// Check the Workers AI model list before changing: models get retired.
+		"MODEL": "@cf/meta/llama-3.1-8b-instruct-fp8",
+		"MAX_OUTPUT_TOKENS": "300",
+
+		// Model replies a day, all visitors together. About 42 Neurons each at most
+		// (2,500 tokens in, 300 out), so 180 uses about 7,600 of the free 10,000.
+		"DAILY_CAP": "180",
+		"VISITOR_LIMIT_WINDOW": "12",
+		"VISITOR_WINDOW_SECONDS": "600",
+		"VISITOR_LIMIT_DAY": "40",
+
+		// Messages of history sent to the model.
+		"MAX_HISTORY": "6"
+	}
+}
