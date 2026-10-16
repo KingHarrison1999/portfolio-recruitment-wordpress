@@ -7,6 +7,7 @@
 - Theme slug and text domain: `affinity-recruitment`. Prefix PHP functions with `affinity_recruitment_`.
 
 ## Visual approach
+- Every build step must follow `DESIGN.md` and match `previews/preview-c.html`.
 - No photography.
 - Visuals come from typography, colour, spacing, inline SVG icons, salary and tag badges, stats, and simple illustrations built in HTML and CSS.
 
@@ -15,9 +16,8 @@
 - Jobs (listing)
 - Single Job
 - For Employers
-- For Candidates
-- About
 - Contact
+- Nothing else. No logins, accounts, modals or saved jobs.
 
 ## Content model
 - Custom post type `job`.

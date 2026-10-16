@@ -50,3 +50,9 @@ Candidates hear back after every stage, including when it's a no. Employers get 
 **Heading:** Looking for your next role?
 **Text:** Apply for a live job or register with us so we can bring you roles before they're advertised. It never costs you anything.
 **Button:** Register with us
+
+## Closing call to action
+
+**Heading:** Hiring or looking? Let's talk.
+**Text:** Call +44 20 0000 0000 or send us a message. A specialist consultant will get back to you within one working day.
+**Buttons:** Register with us, Get in touch
