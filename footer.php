@@ -29,7 +29,7 @@
 					<li><a href="<?php echo esc_url( affinity_recruitment_page_url( 'contact' ) ); ?>"><?php esc_html_e( 'Start a brief', 'affinity-recruitment' ); ?></a></li>
 				</ul>
 			</div>
-			<div>
+			<div class="footer-contact">
 				<h2><?php esc_html_e( 'Contact', 'affinity-recruitment' ); ?></h2>
 				<ul>
 					<li><a href="<?php echo esc_url( affinity_recruitment_page_url( 'contact' ) ); ?>"><?php esc_html_e( 'Contact us', 'affinity-recruitment' ); ?></a></li>

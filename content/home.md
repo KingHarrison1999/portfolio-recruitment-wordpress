@@ -12,6 +12,13 @@
 **Primary button:** Browse jobs
 **Secondary button:** Hire with us
 
+**Search keyword label:** Keyword
+**Search keyword placeholder:** Job title, skill or keyword
+**Search location label:** Location
+**Search location placeholder:** Town, city or remote
+**Search button:** Find jobs
+**Remote quick link:** Remote only
+
 ## Intro
 
 Affinity Talent started in 2016 with a simple idea: recruiters who understand the work make better matches. Our consultants have run campaigns, built brands, written copy and shipped products, so they know what a good portfolio looks like and what a role needs. We work with in-house teams, agencies and start-ups from Edinburgh to Bristol, and with the people who make their work happen.
@@ -42,6 +49,26 @@ Candidates hear back after every stage, including when it's a no. Employers get 
 **Subline:** A selection of roles we're recruiting for right now.
 **Tagline:** Latest jobs
 **Link:** See all jobs
+**Results text:** Showing {shown} of {total} live roles
+**Sort label:** Sort by
+**Sort options:** Newest first, Highest salary
+**Salary periods:** a year, a day
+
+## Job filters
+
+**Panel title:** Filters
+**Count:** {count} jobs (one: {count} job)
+**Keyword label:** Keyword
+**Keyword placeholder:** Search these jobs
+**Sector label:** Sector
+**Location label:** Location
+**Location any:** Anywhere in the UK
+**Contract type label:** Contract type
+**Work style label:** Work style
+**Salary label:** Salary per year
+**Salary slider labels:** Minimum salary, Maximum salary
+**Button:** Show {count} jobs (one: Show {count} job)
+**Clear link:** Clear all
 
 ## Employer call to action
 

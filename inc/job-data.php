@@ -1,0 +1,173 @@
+<?php
+/**
+ * Job data helpers. One shape for templates, client-side filtering and the later JSON export.
+ *
+ * @package Affinity_Talent
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Read a field through ACF when available, falling back to raw post meta.
+ *
+ * @param string $name    Field name.
+ * @param int    $post_id Post ID.
+ * @return mixed
+ */
+function affinity_recruitment_field( $name, $post_id ) {
+	if ( function_exists( 'get_field' ) ) {
+		return get_field( $name, $post_id );
+	}
+	return get_post_meta( $post_id, $name, true );
+}
+
+/**
+ * A trimmed text field, or an empty string.
+ *
+ * @param string $name    Field name.
+ * @param int    $post_id Post ID.
+ * @return string
+ */
+function affinity_recruitment_text( $name, $post_id ) {
+	$value = affinity_recruitment_field( $name, $post_id );
+	return is_scalar( $value ) ? trim( (string) $value ) : '';
+}
+
+/**
+ * Split a one-item-per-line textarea into a list.
+ *
+ * @param string $value Raw textarea value.
+ * @return string[]
+ */
+function affinity_recruitment_lines( $value ) {
+	return array_values( array_filter( array_map( 'trim', preg_split( '/\R/', (string) $value ) ) ) );
+}
+
+/**
+ * First term of a job in a taxonomy.
+ *
+ * @param int    $post_id  Job ID.
+ * @param string $taxonomy Taxonomy.
+ * @return array{name: string, slug: string}
+ */
+function affinity_recruitment_job_term( $post_id, $taxonomy ) {
+	$terms = get_the_terms( $post_id, $taxonomy );
+	if ( ! $terms || is_wp_error( $terms ) ) {
+		return array(
+			'name' => '',
+			'slug' => '',
+		);
+	}
+	return array(
+		'name' => $terms[0]->name,
+		'slug' => $terms[0]->slug,
+	);
+}
+
+/**
+ * Everything about a job in one array.
+ *
+ * @param int|WP_Post $post Job.
+ * @return array
+ */
+function affinity_recruitment_get_job( $post ) {
+	$post = get_post( $post );
+	$id   = $post->ID;
+
+	$job = array(
+		'id'                  => $id,
+		'title'               => get_the_title( $id ),
+		'url'                 => get_permalink( $id ),
+		'date'                => get_post_time( 'U', true, $id ),
+		'reference'           => affinity_recruitment_text( 'reference', $id ),
+		'company_description' => affinity_recruitment_text( 'company_description', $id ),
+		'summary'             => affinity_recruitment_text( 'summary', $id ),
+		'salary_min'          => (int) affinity_recruitment_field( 'salary_min', $id ),
+		'salary_max'          => (int) affinity_recruitment_field( 'salary_max', $id ),
+		'salary_period'       => 'day' === affinity_recruitment_field( 'salary_period', $id ) ? 'day' : 'year',
+		'responsibilities'    => affinity_recruitment_lines( affinity_recruitment_field( 'responsibilities', $id ) ),
+		'requirements'        => affinity_recruitment_lines( affinity_recruitment_field( 'requirements', $id ) ),
+		'benefits'            => affinity_recruitment_lines( affinity_recruitment_field( 'benefits', $id ) ),
+		'closing_date'        => affinity_recruitment_text( 'closing_date', $id ),
+	);
+
+	foreach ( array_keys( affinity_recruitment_job_taxonomies() ) as $taxonomy ) {
+		$job[ $taxonomy ] = affinity_recruitment_job_term( $id, $taxonomy );
+	}
+
+	return $job;
+}
+
+/**
+ * Published jobs, newest first.
+ *
+ * @param int $limit Number of jobs, -1 for all.
+ * @return array[]
+ */
+function affinity_recruitment_get_jobs( $limit = -1 ) {
+	$posts = get_posts(
+		array(
+			'post_type'      => 'job',
+			'post_status'    => 'publish',
+			'posts_per_page' => $limit,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		)
+	);
+	return array_map( 'affinity_recruitment_get_job', $posts );
+}
+
+/**
+ * Format a salary range, for example "£55,000 to £65,000".
+ *
+ * @param int $min Minimum.
+ * @param int $max Maximum.
+ * @return string
+ */
+function affinity_recruitment_format_salary( $min, $max ) {
+	$fmt = function ( $n ) {
+		return '£' . number_format_i18n( $n );
+	};
+	if ( $min && $max && $min !== $max ) {
+		/* translators: 1: minimum salary, 2: maximum salary */
+		return sprintf( __( '%1$s to %2$s', 'affinity-recruitment' ), $fmt( $min ), $fmt( $max ) );
+	}
+	$single = $min ? $min : $max;
+	return $single ? $fmt( $single ) : '';
+}
+
+/**
+ * Icon for a sector slug.
+ *
+ * @param string $sector Sector slug.
+ * @return string
+ */
+function affinity_recruitment_sector_icon( $sector ) {
+	$icons = array(
+		'marketing' => 'megaphone',
+		'creative'  => 'pen',
+		'content'   => 'type',
+		'digital'   => 'cursor',
+		'data'      => 'chart',
+	);
+	return isset( $icons[ $sector ] ) ? $icons[ $sector ] : 'spark';
+}
+
+/**
+ * Terms of a job taxonomy that have published jobs, in the order they were created.
+ *
+ * @param string $taxonomy Taxonomy.
+ * @return WP_Term[]
+ */
+function affinity_recruitment_filter_terms( $taxonomy ) {
+	$terms = get_terms(
+		array(
+			'taxonomy'   => $taxonomy,
+			'hide_empty' => true,
+			'orderby'    => 'term_id',
+		)
+	);
+	return is_wp_error( $terms ) ? array() : $terms;
+}

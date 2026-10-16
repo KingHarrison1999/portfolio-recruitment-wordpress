@@ -75,17 +75,23 @@ function affinity_recruitment_run_seed() {
 	$log[] = 'Set Home as the static front page.';
 
 	// Page copy. Written as ACF stores text and textarea values: the value plus a reference to the field key.
-	$count = 0;
+	// Only fields that have never been saved are filled, so edits made in the admin survive a re-run.
+	$count   = 0;
+	$skipped = 0;
 	foreach ( affinity_recruitment_page_fields() as $slug => $page ) {
 		foreach ( $page['tabs'] as $fields ) {
 			foreach ( $fields as $field ) {
+				if ( metadata_exists( 'post', $page_ids[ $slug ], $field[0] ) ) {
+					++$skipped;
+					continue;
+				}
 				update_post_meta( $page_ids[ $slug ], $field[0], wp_slash( $field[3] ) );
 				update_post_meta( $page_ids[ $slug ], '_' . $field[0], affinity_recruitment_page_field_key( $slug, $field[0] ) );
 				++$count;
 			}
 		}
 	}
-	$log[] = sprintf( 'Filled %d page fields.', $count );
+	$log[] = sprintf( 'Filled %d page fields (%d already set, left as they are).', $count, $skipped );
 
 	// Terms.
 	$terms = array(

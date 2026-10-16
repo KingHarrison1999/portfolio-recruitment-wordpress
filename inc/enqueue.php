@@ -33,6 +33,20 @@ function affinity_recruitment_enqueue_assets() {
 		wp_enqueue_style( $handle, AFFINITY_RECRUITMENT_URI . '/' . $style[0], $style[1], affinity_recruitment_asset_version( $style[0] ) );
 	}
 
+	if ( is_front_page() ) {
+		wp_enqueue_style( 'affinity-recruitment-home', AFFINITY_RECRUITMENT_URI . '/assets/css/home.css', array( 'affinity-recruitment-layout' ), affinity_recruitment_asset_version( 'assets/css/home.css' ) );
+		wp_enqueue_script(
+			'affinity-recruitment-home',
+			AFFINITY_RECRUITMENT_URI . '/assets/js/home.js',
+			array(),
+			affinity_recruitment_asset_version( 'assets/js/home.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
 	wp_enqueue_script(
 		'affinity-recruitment-nav',
 		AFFINITY_RECRUITMENT_URI . '/assets/js/nav.js',

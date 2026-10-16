@@ -64,6 +64,16 @@
 	.js .nav a { padding: var(--s-12) var(--s-16); }
 }
 
+/* Keep logo, Sign up and the menu button on one row on small phones */
+@media (max-width: 419px) {
+	.bar { gap: var(--s-8); padding-left: var(--s-14); }
+	.logo { font-size: 20px; gap: var(--s-8); }
+	.logo svg { width: 32px; height: 32px; }
+	.bar-actions { gap: var(--s-6); }
+	.bar .btn { padding: var(--s-10) var(--s-14); }
+	.nav-toggle { width: 40px; height: 40px; font-size: 20px; }
+}
+
 @media (min-width: 860px) {
 	.bar { border-radius: var(--r-pill); }
 	.nav { order: 0; width: auto; }
@@ -81,7 +91,10 @@
 }
 .site-footer h2 { font: 600 var(--fs-18) var(--font-display); color: var(--white); margin: 0 0 var(--s-12); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-8); }
-.site-footer a { text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+.site-footer a { text-decoration: none; font-weight: 600; overflow-wrap: break-word; }
+@media (max-width: 859px) {
+	.footer-grid .footer-contact { grid-column: 1 / -1; }
+}
 .site-footer a:hover { color: var(--pink); }
 .footer-base {
 	margin-top: var(--s-40);
