@@ -26,6 +26,9 @@ function affinity_recruitment_clean_head() {
 }
 add_action( 'after_setup_theme', 'affinity_recruitment_clean_head' );
 
+// No speculative prefetch rules: they list /wp-admin/ and wp-login.php patterns that don't exist on the static site.
+add_filter( 'wp_speculation_rules_configuration', '__return_null' );
+
 /**
  * Shorten text to a meta description length at a word boundary.
  *

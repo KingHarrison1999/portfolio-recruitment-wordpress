@@ -118,6 +118,9 @@ function affinity_recruitment_jobs_json_ensure() {
 }
 add_action( 'admin_init', 'affinity_recruitment_jobs_json_ensure' );
 
+// Rebuild it as a Simply Static export starts, so the export always ships current jobs.
+add_action( 'ss_archive_creation_job_before_start', 'affinity_recruitment_export_jobs_json', 10, 0 );
+
 // Link the file so Simply Static's crawler exports it.
 function affinity_recruitment_jobs_json_link() {
 	$location = affinity_recruitment_jobs_json_location();

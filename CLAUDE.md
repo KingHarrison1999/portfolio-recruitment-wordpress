@@ -50,7 +50,8 @@
 ## Static export
 - The finished site will be exported to static HTML with the Simply Static plugin.
 - Nothing on the front end may depend on PHP at runtime: no server-side forms, no admin-ajax.
-- Folders excluded from any static export (add each to the Simply Static exclude list when it is set up):
+- Simply Static exports to `/static-export` in this folder (local directory, relative URLs, cleared before each export). Crawlers: home and post types only; `assets/` and `jobs.json` are listed as additional files. `jobs.json` is rebuilt when an export starts.
+- Folders excluded from any static export (all are in the Simply Static exclude list, with `/reference`, `/content` and `/static-export`):
   - `/previews` (standalone design previews, not part of the site)
   - `/chatbot-worker` (Cloudflare Worker source, deployed separately with wrangler)
 - Files that must be in the export: `wp-content/uploads/affinity-talent/jobs.json` (linked from `<head>`, so the crawler finds it; add it to Simply Static's additional files too).
