@@ -171,9 +171,19 @@ function affinity_recruitment_page_fields() {
 					array( 'hero_headline', 'Headline', 'text', 'Hire the people who make your brand work.' ),
 					array( 'hero_subline', 'Subline', 'textarea', 'Permanent, contract and freelance recruitment for marketing, creative, content, digital and data teams across the UK.' ),
 				),
+				'Stats'               => array(
+					array( 'stat_1_figure', 'Stat 1 figure', 'text', '1,400+' ),
+					array( 'stat_1_label', 'Stat 1 label', 'text', 'Placements since 2016' ),
+					array( 'stat_2_figure', 'Stat 2 figure', 'text', '4 days' ),
+					array( 'stat_2_label', 'Stat 2 label', 'text', 'Average time from brief to shortlist' ),
+					array( 'stat_3_figure', 'Stat 3 figure', 'text', '92%' ),
+					array( 'stat_3_label', 'Stat 3 label', 'text', 'Permanent hires still in post after 12 months' ),
+					array( 'stat_4_figure', 'Stat 4 figure', 'text', '340' ),
+					array( 'stat_4_label', 'Stat 4 label', 'text', "Client teams we've recruited for" ),
+				),
 				'Who we recruit for'  => array(
 					array( 'who_heading', 'Heading', 'text', 'Who we recruit for' ),
-					array( 'who_intro', 'Intro', 'textarea', 'We work with in-house marketing teams, creative and digital agencies, and start-ups and scale-ups that need specialist skills quickly. Our clients range from 10-person studios to national retailers and financial services groups.' ),
+					array( 'who_intro', 'Intro', 'textarea', 'We work with in-house marketing teams, creative and digital agencies, and start-ups and scale-ups that need specialist skills quickly. Most of our placements are in London, Manchester and Bristol, and we fill remote roles across the UK. Our clients range from 10-person studios to national retailers and financial services groups.' ),
 					array( 'who_levels', 'Levels', 'textarea', 'We recruit at every level, from executives to heads of department, across five areas:' ),
 					array( 'area_1_name', 'Area 1 name', 'text', 'Marketing' ),
 					array( 'area_1_roles', 'Area 1 roles', 'textarea', 'performance, brand, CRM and lifecycle, product marketing, partnerships' ),
@@ -196,6 +206,12 @@ function affinity_recruitment_page_fields() {
 					array( 'step_3_text', 'Step 3 text', 'textarea', "We arrange interviews, prepare candidates and collect feedback from both sides within 24 hours. If the shortlist isn't right, we adjust the brief and go again at no extra cost." ),
 					array( 'step_4_title', 'Step 4 title', 'text', 'Offer and onboarding' ),
 					array( 'step_4_text', 'Step 4 text', 'textarea', 'We manage the offer, handle any negotiation and keep in touch with your new hire before they start. After they join, we check in at one week, one month and three months.' ),
+				),
+				'Testimonial'         => array(
+					array( 'testimonial_heading', 'Heading (screen readers)', 'text', 'What a client said' ),
+					array( 'testimonial_quote', 'Quote', 'textarea', "We'd spent three months trying to hire a CRM manager on our own. Affinity sent us four people in five days, and we offered the job to the second one we met. She's been with us for 18 months and now runs the team." ),
+					array( 'testimonial_name', 'Name', 'text', 'Priya Lambert' ),
+					array( 'testimonial_role', 'Job title and company', 'text', 'Head of Marketing, a Manchester-based homeware retailer' ),
 				),
 				'What makes us different' => array(
 					array( 'different_heading', 'Heading', 'text', 'What makes us different' ),

@@ -52,6 +52,11 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
 
 ## For employers
 
+### Who we work with
+- In-house marketing teams, creative and digital agencies, and start-ups and scale-ups. Clients range from 10-person studios to national retailers and financial services groups.
+- Most employer placements are in London, Manchester and Bristol, plus remote roles across the UK.
+- Employers get a shortlist 4 days after the brief on average. We've recruited for 340 client teams since 2016.
+
 ### Process
 1. **Brief:** a specialist consultant calls within one working day and sends a written brief with salary or day rate advice.
 2. **Search:** a shortlist of three to five candidates within five working days, each with a note on why they fit.

@@ -6,9 +6,16 @@
 
 **Subline:** Permanent, contract and freelance recruitment for marketing, creative, content, digital and data teams across the UK.
 
+## Stats
+
+- **1,400+** Placements since 2016
+- **4 days** Average time from brief to shortlist
+- **92%** Permanent hires still in post after 12 months
+- **340** Client teams we've recruited for
+
 ## Who we recruit for
 
-We work with in-house marketing teams, creative and digital agencies, and start-ups and scale-ups that need specialist skills quickly. Our clients range from 10-person studios to national retailers and financial services groups.
+We work with in-house marketing teams, creative and digital agencies, and start-ups and scale-ups that need specialist skills quickly. Most of our placements are in London, Manchester and Bristol, and we fill remote roles across the UK. Our clients range from 10-person studios to national retailers and financial services groups.
 
 We recruit at every level, from executives to heads of department, across five areas:
 
@@ -31,6 +38,12 @@ We arrange interviews, prepare candidates and collect feedback from both sides w
 
 ### 4. Offer and onboarding
 We manage the offer, handle any negotiation and keep in touch with your new hire before they start. After they join, we check in at one week, one month and three months.
+
+## Testimonial
+
+> We'd spent three months trying to hire a CRM manager on our own. Affinity sent us four people in five days, and we offered the job to the second one we met. She's been with us for 18 months and now runs the team.
+
+**Priya Lambert**, Head of Marketing, a Manchester-based homeware retailer
 
 ## What makes us different
 
