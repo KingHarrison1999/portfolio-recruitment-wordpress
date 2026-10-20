@@ -80,3 +80,13 @@ function affinity_recruitment_print_meta_description() {
 	}
 }
 add_action( 'wp_head', 'affinity_recruitment_print_meta_description', 1 );
+
+/**
+ * Favicon: the two-circle logo mark as an inline SVG, so the static site needs no icon file
+ * and browsers don't request a missing /favicon.ico.
+ */
+function affinity_recruitment_print_favicon() {
+	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle cx="13" cy="18" r="11" fill="#FF7AB6"/><circle cx="23" cy="18" r="11" fill="#BFF0DC"/></svg>';
+	printf( '<link rel="icon" type="image/svg+xml" href="%s">' . "\n", esc_attr( 'data:image/svg+xml,' . rawurlencode( $svg ) ) );
+}
+add_action( 'wp_head', 'affinity_recruitment_print_favicon', 1 );
