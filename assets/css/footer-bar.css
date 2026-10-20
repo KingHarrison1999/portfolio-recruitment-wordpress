@@ -1,0 +1,31 @@
+/* Bottom copyright bar, shared across portfolio sites.
+   Copied from Web-Portfolio/shared-footer/footer-bar.css. The theme sets its
+   own body font and box-sizing, so (as that README advises) the two global
+   rules are dropped and the bar's inherited base is set on .hk-footer. */
+
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap");
+
+.hk-footer {
+  background-color: #000;
+  color: #fff;
+  border-top: 1px solid #2a2a2a;
+  margin: 0;
+  font-family: "Source Sans 3", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: normal;
+}
+
+.hk-footer .copyright {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  box-sizing: border-box;
+}
+
+.hk-footer .copyright p {
+  color: #ffffff;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-align: center;
+  margin: 0;
+}

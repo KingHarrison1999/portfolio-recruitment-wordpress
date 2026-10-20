@@ -27,6 +27,7 @@ function affinity_recruitment_enqueue_assets() {
 		'affinity-recruitment-base'       => array( 'assets/css/base.css', array( 'affinity-recruitment-fonts', 'affinity-recruitment-tokens' ) ),
 		'affinity-recruitment-components' => array( 'assets/css/components.css', array( 'affinity-recruitment-base' ) ),
 		'affinity-recruitment-layout'     => array( 'assets/css/layout.css', array( 'affinity-recruitment-components' ) ),
+		'affinity-recruitment-footer-bar' => array( 'assets/css/footer-bar.css', array( 'affinity-recruitment-layout' ) ),
 	);
 
 	foreach ( $styles as $handle => $style ) {

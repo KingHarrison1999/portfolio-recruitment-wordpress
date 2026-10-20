@@ -96,24 +96,3 @@
 	.footer-grid .footer-contact { grid-column: 1 / -1; }
 }
 .site-footer a:hover { color: var(--pink); }
-.footer-base {
-	margin-top: var(--s-40);
-	padding-top: var(--s-20);
-	border-top: var(--bw-thin) dashed var(--teal-2);
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: var(--s-8) var(--s-24);
-	font-size: var(--fs-14);
-}
-.demo-note {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--s-6);
-	background: var(--teal-2);
-	color: var(--white);
-	font-weight: 800;
-	font-size: var(--fs-13);
-	padding: var(--s-4) var(--s-12);
-	border-radius: var(--r-pill);
-}

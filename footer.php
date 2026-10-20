@@ -38,12 +38,19 @@
 				</ul>
 			</div>
 		</div>
-		<div class="footer-base">
-			<span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Affinity Talent. <?php esc_html_e( 'A fictional agency for a portfolio project.', 'affinity-recruitment' ); ?></span>
-			<span class="demo-note"><?php affinity_recruitment_icon( 'spark' ); ?><?php esc_html_e( 'Portfolio demo site', 'affinity-recruitment' ); ?></span>
-		</div>
 	</div>
 </footer>
+<footer class="hk-footer">
+	<div class="copyright">
+		<p><span class="hk-footer-year"><?php echo esc_html( wp_date( 'Y' ) ); ?></span> &copy; Copyright Affinity Talent - All Rights Reserved. Built by Harrison King.</p>
+	</div>
+</footer>
+<script>
+	// Keeps the year current automatically, including on the static export.
+	document.querySelectorAll('.hk-footer-year').forEach(function (el) {
+		el.textContent = new Date().getFullYear();
+	});
+</script>
 <?php wp_footer(); ?>
 </body>
 </html>
