@@ -89,7 +89,7 @@ Candidates hear back after every stage, including when it's a no. Employers get 
 ## Closing call to action
 
 **Heading:** Hiring or looking? Let's talk.
-**Text:** Call +44 20 0000 0000 or send us a message. A specialist consultant will get back to you within one working day.
+**Text:** Call +44 20 7946 0321 or send us a message. A specialist consultant will get back to you within one working day.
 **Primary button:** Register with us
 **Secondary button:** Get in touch
 
@@ -135,5 +135,5 @@ Candidates hear back after every stage, including when it's a no. Employers get 
 **Send button:** Send
 **Close button:** Close chat
 **Typing indicator:** Affinity is typing
-**Note:** Answers are AI-generated. This is a demo site, so nothing is sent to a real agency.
+**Note:** AI assistant, answers may be wrong. Please don't share personal details.
 **Fallback:** Sorry, I can't reply right now. Please get in touch through our contact page: /contact/

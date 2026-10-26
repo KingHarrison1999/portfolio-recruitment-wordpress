@@ -92,6 +92,14 @@
 	--shadow-card-hover: 9px 9px 0 var(--teal-deep);
 	--shadow-search: 8px 8px 0 var(--teal-deep);
 	--shadow-panel: 10px 10px 0 var(--teal-deep);
+	--shadow-panel-hover: 13px 13px 0 var(--teal-deep);
+
+	/* Soft shadows: the header once scrolled, and hover on tiles that have no hard shadow */
+	--shadow-header: 0 6px 18px rgba(6, 43, 38, .22);
+	--shadow-soft-hover: 0 12px 28px rgba(6, 43, 38, .28);
+
+	/* Motion: fast start, slow finish */
+	--ease-out: cubic-bezier(.22, .61, .36, 1);
 
 	/* Focus */
 	--focus: 3px solid var(--pink-ink);

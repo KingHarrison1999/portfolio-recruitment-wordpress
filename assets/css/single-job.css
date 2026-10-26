@@ -62,7 +62,7 @@ svg.flip { transform: scaleX(-1); }
 .side-card .salary { color: var(--teal-deep); }
 .side-closing { display: flex; align-items: center; gap: var(--s-8); font-weight: 700; font-size: var(--fs-15); color: var(--on-teal-muted); }
 .side-card .btn { width: 100%; box-shadow: none; border-color: var(--pink); }
-.side-card .btn:hover { transform: none; box-shadow: none; background: var(--pink-hover); }
+.side-card .btn:hover { transform: scale(1.02); box-shadow: none; }
 
 /* Sticky apply bar (mobile) */
 .apply-bar {

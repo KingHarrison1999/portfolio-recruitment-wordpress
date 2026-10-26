@@ -69,4 +69,4 @@ Candidates never pay us anything.
 **Heading:** Tell us about your role
 **Text:** Share a few details and a specialist consultant will call you within one working day.
 **Button:** Start a brief
-**Secondary text:** Prefer to talk? Call +44 20 0000 0000 or email hiring@affinitytalent.example
+**Secondary text:** Prefer to talk? Call +44 20 7946 0321 or email hiring@affinitytalent.co.uk

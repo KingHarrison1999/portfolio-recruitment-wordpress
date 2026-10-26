@@ -14,19 +14,22 @@
 	border: var(--border);
 	cursor: pointer;
 	box-shadow: var(--shadow-btn);
-	transition: transform .12s, box-shadow .12s;
+	transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), background-color .2s, color .2s;
 }
-.btn:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-btn-hover); }
+.btn:hover { transform: translate(-2px, -2px) scale(1.03); box-shadow: var(--shadow-btn-hover); }
 .btn:active { transform: translate(2px, 2px); box-shadow: var(--shadow-btn-active); }
 .btn-pink { background: var(--pink); color: var(--teal-deep); }
 .btn-mint { background: var(--mint); color: var(--teal-deep); }
 .btn-white { background: var(--white); color: var(--teal-deep); }
 .btn-teal { background: var(--teal); color: var(--white); }
+.btn-pink:hover { background: var(--pink-hover); }
+.btn-mint:hover { background: var(--mint-soft); }
+.btn-white:hover { background: var(--mint); }
+.btn-teal:hover { background: var(--teal-2); }
 
 /* Flat button: used inside the header bar, search bar and filter panel */
 .btn-flat { box-shadow: none; border-width: 0; }
-.btn-flat:hover { transform: none; box-shadow: none; }
-.btn-flat.btn-pink:hover { background: var(--pink-hover); }
+.btn-flat:hover { transform: scale(1.03); box-shadow: none; }
 .btn-flat:active { transform: none; box-shadow: none; }
 
 /* "More" link pill */
@@ -41,6 +44,7 @@
 	border: var(--border);
 	border-radius: var(--r-pill);
 }
+.more { transition: background-color .2s; }
 .more:hover { background: var(--mint); }
 
 /* Eyebrow chip, as in the hero */
@@ -76,6 +80,7 @@
 	background: var(--teal-2);
 	color: var(--white);
 }
+.quick a { transition: background-color .2s, color .2s; }
 .quick a:hover { background: var(--mint); color: var(--teal-deep); }
 
 /* Filter chips: checkbox or radio inside a label */
@@ -179,7 +184,7 @@
 .search input::placeholder { color: var(--placeholder); }
 .search .field:focus-within { outline: var(--focus); outline-offset: 2px; }
 .search .btn { box-shadow: none; padding: var(--s-18) var(--s-28); }
-.search .btn:hover { transform: none; box-shadow: none; background: var(--pink-hover); }
+.search .btn:hover { transform: scale(1.03); box-shadow: none; }
 .search .btn:active { transform: none; box-shadow: none; }
 /* Three columns need room, or the location placeholder is cut off on tablets */
 @media (min-width: 900px) {
@@ -205,8 +210,25 @@ fieldset { border: 0; margin: 0; min-width: 0; }
 fieldset.fbox { padding: var(--s-16); }
 .fbox .inner { clear: both; }
 .kw, .sel { width: 100%; font: 600 var(--fs-16) var(--font-body); color: var(--teal-deep); background: var(--white); border: 0; border-radius: var(--r-xs); padding: var(--s-12) var(--s-14); }
+
+/* Custom dropdown built over .sel by assets/js/dropdown.js. The closed box matches .sel; the list
+   uses the same white, radius and font, with palette highlights instead of the browser's blue. */
+.dd { position: relative; clear: both; }
+.dd-box { display: flex; align-items: center; gap: var(--s-12); width: 100%; font: 600 var(--fs-16) var(--font-body); color: var(--teal-deep); background: var(--white); border-radius: var(--r-xs); padding: var(--s-12) var(--s-16); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.dd-value { display: grid; flex: 1; min-width: 0; text-align: left; }
+.dd-value > span { grid-area: 1 / 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; visibility: hidden; }
+.dd-value > .is-current { visibility: visible; }
+.dd-chevron { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease-out); }
+.dd.is-open .dd-chevron { transform: rotate(180deg); }
+.dd-list { position: absolute; z-index: 30; top: calc(100% + var(--s-6)); left: 0; min-width: 100%; max-height: 320px; overflow-y: auto; margin: 0; padding: var(--s-6); list-style: none; background: var(--white); color: var(--teal-deep); border: var(--border); border-radius: var(--r-xs); box-shadow: var(--shadow-btn); }
+.dd-option { padding: var(--s-10) var(--s-12); border-radius: 10px; font: 600 var(--fs-16) var(--font-body); white-space: nowrap; cursor: pointer; }
+.dd-option.is-active { background: var(--mint); }
+.dd-option[aria-selected="true"] { background: var(--teal); color: var(--on-teal); }
+.dd-option[aria-selected="true"].is-active { background: var(--teal-2); }
+@media (pointer: coarse) { .dd-option { padding: var(--s-12) var(--s-14); } }
 .filters .btn { width: 100%; margin-top: var(--s-18); box-shadow: none; border-color: var(--pink); }
-.filters .btn:hover, .filters .btn:active { transform: none; box-shadow: none; }
+.filters .btn:hover { transform: scale(1.02); box-shadow: none; }
+.filters .btn:active { transform: none; box-shadow: none; }
 .clear { display: block; width: 100%; text-align: center; margin-top: var(--s-12); font: 700 var(--fs-15) var(--font-body); color: var(--on-teal-muted); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 
 /* Salary slider: two real range inputs over a styled track */
@@ -258,6 +280,8 @@ fieldset.fbox { padding: var(--s-16); }
 .results-bar { display: flex; flex-wrap: wrap; gap: var(--s-12); align-items: center; justify-content: space-between; margin-bottom: var(--s-18); }
 .results-bar p { font-weight: 800; }
 .results-bar .sel { width: auto; border: var(--border); border-radius: var(--r-pill); padding: 9px var(--s-16); }
+.results-bar .dd-box { border: var(--border); border-radius: var(--r-pill); padding: 9px var(--s-16) 9px var(--s-18); }
+.results-bar .dd-list { left: auto; right: 0; }
 
 /* Job card */
 .job-grid { display: grid; gap: var(--s-20); }
@@ -272,7 +296,7 @@ fieldset.fbox { padding: var(--s-16); }
 	flex-direction: column;
 	gap: var(--s-14);
 	position: relative;
-	transition: transform .15s, box-shadow .15s;
+	transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out);
 }
 .job:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-card-hover); }
 .job:focus-within { outline: var(--focus); outline-offset: 3px; }
@@ -292,7 +316,8 @@ fieldset.fbox { padding: var(--s-16); }
 .stats { background: var(--teal); color: var(--on-teal); padding: var(--s-64) 0; border-radius: var(--r-xl) var(--r-xl) 0 0; margin-top: var(--s-24); }
 .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-16); }
 @media (min-width: 900px) { .stats-grid { grid-template-columns: repeat(4, 1fr); gap: var(--s-20); } }
-.stat { background: var(--teal-2); border-radius: var(--r); padding: var(--s-24) var(--s-20); }
+.stat { background: var(--teal-2); border-radius: var(--r); padding: var(--s-24) var(--s-20); transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.stat:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft-hover); }
 .stat:nth-child(2) { background: var(--pink); color: var(--teal-deep); }
 .stat:nth-child(4) { background: var(--mint); color: var(--teal-deep); }
 .stat strong { display: block; font: 700 var(--fs-stat)/1 var(--font-display); }
@@ -397,3 +422,17 @@ fieldset.fbox { padding: var(--s-16); }
 	.search.search-single { grid-template-columns: 1fr auto; border-radius: var(--r-pill); }
 	.search.search-single .field { border-radius: var(--r-pill); }
 }
+
+/* Motion: scroll reveal and stat count-up, driven by assets/js/motion.js.
+   The script only adds these classes when IntersectionObserver exists and reduced motion is off,
+   so without JS, or with reduced motion, everything shows in its final state. */
+@media (prefers-reduced-motion: no-preference) {
+	.rv { opacity: 0; transform: translateY(24px); }
+	.rv.rv-in { opacity: 1; transform: none; transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+}
+
+/* While counting, the invisible final figure holds the size and the running number sits on top */
+/* strong.count-up beats ".stat strong", ".stat span" and ".fact span", which style the figure and its label */
+strong.count-up { display: grid; }
+strong.count-up > span { grid-area: 1 / 1; display: block; margin: 0; font: inherit; color: inherit; max-width: none; }
+strong.count-up > .count-final { opacity: 0; }

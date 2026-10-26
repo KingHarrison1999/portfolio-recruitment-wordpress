@@ -20,12 +20,14 @@ const MESSAGES = {
 	failed:
 		"Sorry, I'm having trouble answering right now. Please try again in a moment, or get in touch through our contact page: /contact/",
 	invalid: "Sorry, I didn't catch that. Could you try asking again?",
+	long: 'That message is a bit long for me. Could you shorten it to a sentence or two?',
 };
 
 const SITE_PAGES = ['/', '/jobs/', '/contact/', '/for-employers/'];
 const JOBS_CACHE_SECONDS = 300;
 const MAX_BODY_BYTES = 8000;
-const MAX_MESSAGE_CHARS = 600;
+// Earlier replies sent back as history. Job lists from jobReply can run long.
+const MAX_HISTORY_REPLY_CHARS = 2000;
 
 export default {
 	async fetch(request, env, ctx) {
@@ -55,9 +57,10 @@ export default {
 				headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...corsHeaders(origin) },
 			});
 
-		const history = await readHistory(request, setting(env.MAX_HISTORY, 6));
-		if (!history) {
-			return respond({ reply: MESSAGES.invalid }, 400);
+		const { history, error } = await readHistory(request, setting(env.MAX_HISTORY, 6), setting(env.MAX_MESSAGE_CHARS, 500));
+		if (error) {
+			// Flagged as an error, so the widget leaves it out of the history it sends back.
+			return respond({ reply: MESSAGES[error], error: true }, error === 'long' ? 413 : 400);
 		}
 
 		const jobs = await loadJobs(origin, env.JOBS_PATH, ctx);
@@ -81,7 +84,7 @@ export default {
 				perDay: setting(env.VISITOR_LIMIT_DAY, 40),
 			});
 		} catch (error) {
-			console.error('Limiter failed', error);
+			console.error('Limiter failed:', error?.message || String(error));
 			return respond({ reply: MESSAGES.failed, error: true }, 503);
 		}
 		if (!verdict.ok) {
@@ -103,9 +106,10 @@ export default {
 			if (!text) {
 				throw new Error('Empty response from model');
 			}
-			return respond({ reply: tidyReply(text, jobs) });
+			return respond({ reply: capReply(tidyReply(text, jobs), setting(env.MAX_REPLY_CHARS, 900)) });
 		} catch (error) {
-			console.error('AI request failed', error);
+			// The error only, never the conversation.
+			console.error('AI request failed:', error?.message || String(error));
 			return respond({ reply: MESSAGES.failed, error: true }, 503);
 		}
 	},
@@ -150,33 +154,46 @@ function corsHeaders(origin) {
 
 /* Request */
 
-async function readHistory(request, maxHistory) {
+/**
+ * Validate the posted conversation.
+ *
+ * @returns {Promise<{history?: Array<{role: string, content: string}>, error?: 'invalid'|'long'}>}
+ */
+async function readHistory(request, maxHistory, maxMessageChars) {
+	const invalid = { error: 'invalid' };
 	const raw = await request.text();
 	if (!raw || raw.length > MAX_BODY_BYTES) {
-		return null;
+		return invalid;
 	}
 	let body;
 	try {
 		body = JSON.parse(raw);
 	} catch {
-		return null;
+		return invalid;
 	}
 	if (!body || !Array.isArray(body.messages)) {
-		return null;
+		return invalid;
 	}
 	const history = body.messages
 		.filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
 		.slice(-maxHistory)
-		.map((m) => ({ role: m.role, content: m.content.trim().slice(0, MAX_MESSAGE_CHARS) }));
+		.map((m) => ({ role: m.role, content: m.content.trim() }));
 
 	// The model expects the conversation to start with the user and end with their latest message.
 	while (history.length && history[0].role !== 'user') {
 		history.shift();
 	}
 	if (!history.length || history[history.length - 1].role !== 'user') {
-		return null;
+		return invalid;
 	}
-	return history;
+	// Refuse an over-long new message rather than answering half of it. Earlier messages are trimmed.
+	if (history[history.length - 1].content.length > maxMessageChars) {
+		return { error: 'long' };
+	}
+	for (const m of history) {
+		m.content = m.content.slice(0, m.role === 'user' ? maxMessageChars : MAX_HISTORY_REPLY_CHARS);
+	}
+	return { history };
 }
 
 async function hashVisitor(ip) {
@@ -351,4 +368,16 @@ function tidyReply(text, jobs) {
 		.trim();
 
 	return out;
+}
+
+/**
+ * Keep a model reply to maxChars, ending at the last full sentence (or line) that fits.
+ */
+function capReply(text, maxChars) {
+	if (text.length <= maxChars) {
+		return text;
+	}
+	const cut = text.slice(0, maxChars);
+	const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '), cut.lastIndexOf('\n'));
+	return (end > maxChars / 2 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + '…').trim();
 }

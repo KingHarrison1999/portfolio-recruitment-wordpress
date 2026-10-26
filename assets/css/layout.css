@@ -1,7 +1,18 @@
 /* Site header and footer. */
 
 /* Header */
-.site-header { background: var(--teal); padding: var(--s-14) 0; }
+/* Sticky. Once scrolled (assets/js/motion.js) it gains a shadow and its padding shrinks;
+   the margin makes up the difference so the content below never moves. */
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: var(--teal);
+	padding: var(--s-14) 0;
+	transition: padding .3s var(--ease-out), margin .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+.site-header.is-scrolled { padding: var(--s-6) 0; margin-bottom: var(--s-16); box-shadow: var(--shadow-header); }
+html { scroll-padding-top: 96px; }
 .bar {
 	display: flex;
 	flex-wrap: wrap;
@@ -81,18 +92,55 @@
 }
 
 /* Footer */
-.site-footer { background: var(--teal-deep); color: var(--on-teal-muted); padding: var(--s-56) 0 var(--s-28); font-size: var(--fs-15); }
-.footer-grid { display: grid; gap: var(--s-32); grid-template-columns: 1fr 1fr; }
+/* The bottom padding keeps the last row clear of the fixed "Ask Affinity" button when scrolled to the end. */
+.site-footer { background: var(--teal-deep); color: var(--on-teal-muted); padding: var(--s-56) 0 var(--s-72); font-size: var(--fs-15); }
+.footer-grid { display: grid; gap: var(--s-32); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .footer-grid .brand { grid-column: 1 / -1; }
 .footer-grid .brand p { margin-top: var(--s-14); max-width: 34ch; }
-@media (min-width: 860px) {
-	.footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+/* Four columns only once the contact column has room for the full email address */
+@media (min-width: 990px) {
+	.footer-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(max-content, 1.25fr); }
 	.footer-grid .brand { grid-column: auto; }
 }
 .site-footer h2 { font: 600 var(--fs-18) var(--font-display); color: var(--white); margin: 0 0 var(--s-12); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-8); }
 .site-footer a { text-decoration: none; font-weight: 600; overflow-wrap: break-word; }
-@media (max-width: 859px) {
+.footer-detail { overflow-wrap: anywhere; }
+@media (max-width: 989px) {
 	.footer-grid .footer-contact { grid-column: 1 / -1; }
 }
 .site-footer a:hover { color: var(--pink); }
+/* Base line under a dashed divider: the fictional agency notice */
+.footer-base { margin-top: var(--s-40); padding-top: var(--s-20); border-top: 2px dashed var(--teal-2); font-size: var(--fs-14); }
+
+/* Chat launcher: rendered in the footer on every page. The panel styles in chat-widget.css
+   load with the widget script on the first click. --bar-lift (assets/js/motion.js) is how much
+   of the copyright bar is on screen, so the launcher and panel ride above it. */
+.chat { position: fixed; right: var(--s-20); bottom: var(--s-20); z-index: 60; transform: translateY(calc(-1 * var(--bar-lift, 0px))); display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-14); pointer-events: none; }
+.chat > * { pointer-events: auto; }
+.chat-launcher {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--s-8);
+	font: 600 var(--fs-17)/1 var(--font-display);
+	color: var(--teal-deep);
+	background: var(--pink);
+	border: var(--border);
+	border-radius: var(--r-pill);
+	box-shadow: var(--shadow-btn);
+	padding: var(--s-14) var(--s-20) var(--s-14) var(--s-16);
+	cursor: pointer;
+	transition: transform .12s, box-shadow .12s;
+}
+.chat-launcher svg { font-size: 22px; }
+.chat-launcher:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-btn-hover); }
+.chat-launcher:active { transform: translate(2px, 2px); box-shadow: var(--shadow-btn-active); }
+.chat-launcher[aria-expanded="true"] { background: var(--mint); }
+/* Keep clear of the mobile "Apply now" bar on single job pages */
+@media (max-width: 989px) {
+	body.single-job .chat { bottom: 92px; }
+}
+@media (max-width: 599px) {
+	.chat { right: var(--s-16); bottom: var(--s-16); }
+	.chat-launcher { padding: var(--s-12) var(--s-16) var(--s-12) var(--s-14); font-size: var(--fs-16); }
+}

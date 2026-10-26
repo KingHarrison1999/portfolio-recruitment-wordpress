@@ -5,7 +5,7 @@
  * @package Affinity_Talent
  */
 ?>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
 	<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
 	<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
 	<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>

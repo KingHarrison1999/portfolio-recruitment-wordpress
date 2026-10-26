@@ -157,6 +157,7 @@ function affinity_recruitment_sector_icon( $sector ) {
 
 /**
  * Terms of a job taxonomy that have published jobs, in the order they were created.
+ * Locations are alphabetical instead, with Remote last.
  *
  * @param string $taxonomy Taxonomy.
  * @return WP_Term[]
@@ -166,10 +167,21 @@ function affinity_recruitment_filter_terms( $taxonomy ) {
 		array(
 			'taxonomy'   => $taxonomy,
 			'hide_empty' => true,
-			'orderby'    => 'term_id',
+			'orderby'    => 'location' === $taxonomy ? 'name' : 'term_id',
 		)
 	);
-	return is_wp_error( $terms ) ? array() : $terms;
+	if ( is_wp_error( $terms ) ) {
+		return array();
+	}
+	if ( 'location' === $taxonomy ) {
+		usort(
+			$terms,
+			function ( $a, $b ) {
+				return ( 'remote' === $a->slug ) - ( 'remote' === $b->slug ) ?: strcasecmp( $a->name, $b->name );
+			}
+		);
+	}
+	return $terms;
 }
 
 /**

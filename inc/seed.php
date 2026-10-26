@@ -3,7 +3,7 @@
  * One-time seed. Runs only when a logged-in admin visits /wp-admin/?at_seed=1.
  * Safe to run again: pages, terms and jobs are matched and updated, never duplicated.
  *
- * Seeds the first eleven jobs from content/jobs.md. The twelfth is added by hand.
+ * Seeds the first eleven jobs from content/jobs.md. The rest were added by hand or by a one-off script.
  *
  * @package Affinity_Talent
  */
@@ -96,7 +96,7 @@ function affinity_recruitment_run_seed() {
 	// Terms.
 	$terms = array(
 		'sector'        => array( 'Marketing', 'Creative', 'Content', 'Digital', 'Data' ),
-		'location'      => array( 'London', 'Manchester', 'Leeds', 'Bristol', 'Edinburgh', 'Remote' ),
+		'location'      => array( 'London', 'Manchester', 'Leeds', 'Bristol', 'Edinburgh', 'Remote', 'Birmingham' ),
 		'contract_type' => array( 'Permanent', 'Contract', 'Freelance' ),
 		'work_style'    => array( 'Remote', 'Hybrid', 'Office' ),
 	);

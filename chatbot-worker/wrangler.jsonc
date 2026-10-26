@@ -5,6 +5,7 @@
 	"main": "src/index.js",
 	"compatibility_date": "2026-06-01",
 	"workers_dev": true,
+	// Logs hold request details and the Worker's own console lines, which never include message text.
 	"observability": { "enabled": true },
 
 	// Workers AI: 10,000 free Neurons a day on the Free plan.
@@ -17,9 +18,10 @@
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Limiter"] }],
 
 	"vars": {
-		// Sites allowed to call /chat. Comma-separated; "*." matches any subdomain.
-		// Change "affinity-talent" to the real Cloudflare Pages project name when the site goes live.
-		"ALLOWED_ORIGINS": "http://affinity-talent.local,https://affinity-talent.pages.dev,https://*.affinity-talent.pages.dev",
+		// Sites allowed to call /chat: the live site, plus the local WordPress site and the local
+		// static preview (npx serve static-export -l 3000). Comma-separated; "*." matches any subdomain.
+		// Keep the live address in step with AFFINITY_RECRUITMENT_LIVE_URL in the theme's functions.php.
+		"ALLOWED_ORIGINS": "https://affinity-talent.pages.dev,http://affinity-talent.local,http://localhost:3000,http://127.0.0.1:3000",
 
 		// Path of the static jobs file on the calling site, written by WordPress (inc/chatbot.php).
 		"JOBS_PATH": "/wp-content/uploads/affinity-talent/jobs.json",
@@ -29,6 +31,11 @@
 		// Check the Workers AI model list before changing: models get retired.
 		"MODEL": "@cf/meta/llama-3.1-8b-instruct-fp8",
 		"MAX_OUTPUT_TOKENS": "300",
+
+		// Longest visitor message accepted (the widget's box stops at 500), and the longest model
+		// reply returned, cut back to the last full sentence. The prompt asks for under 100 words.
+		"MAX_MESSAGE_CHARS": "500",
+		"MAX_REPLY_CHARS": "900",
 
 		// Model replies a day, all visitors together. About 42 Neurons each at most
 		// (2,500 tokens in, 300 out), so 180 uses about 7,600 of the free 10,000.

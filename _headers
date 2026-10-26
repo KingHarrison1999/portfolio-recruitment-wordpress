@@ -1,0 +1,34 @@
+# Cloudflare Pages headers. inc/export.php copies this to the root of static-export when
+# Simply Static finishes, filling in {script-hashes} (a hash of each inline script in the
+# exported pages) and {chat-origin} (the chat Worker). Edit this file, not the exported copy.
+# Later rules detach (!) the HTML cache default before setting their own.
+
+# Security headers on everything. The CSP allows the theme's own files, the inline scripts
+# by hash, the data: favicon and the chat Worker. Fonts are self-hosted.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' {script-hashes}; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' {chat-origin}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+
+# HTML and anything not listed below: short cache
+/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+# Theme CSS, JS, fonts and images: a year. CSS and JS URLs carry ?ver= file times.
+/wp-content/themes/affinity-talent-theme/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# Uploaded images
+/wp-content/uploads/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# Job data read by the page and the chatbot Worker changes with every export
+/wp-content/uploads/affinity-talent/jobs.json
+  ! Cache-Control
+  Cache-Control: public, max-age=300, must-revalidate

@@ -24,3 +24,6 @@ static-export/
 # Cloudflare Worker local state
 .wrangler/
 .dev.vars
+
+# Graphify knowledge graph output (local tooling, not part of the site)
+graphify-out/

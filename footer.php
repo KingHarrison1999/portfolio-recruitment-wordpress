@@ -5,7 +5,9 @@
  * @package Affinity_Talent
  */
 ?>
-<footer class="site-footer">
+<?php // One footer landmark: the site footer and the shared copyright bar inside it. ?>
+<footer>
+<div class="site-footer">
 	<div class="wrap">
 		<div class="footer-grid">
 			<div class="brand">
@@ -33,17 +35,20 @@
 				<h2><?php esc_html_e( 'Contact', 'affinity-recruitment' ); ?></h2>
 				<ul>
 					<li><a href="<?php echo esc_url( affinity_recruitment_page_url( 'contact' ) ); ?>"><?php esc_html_e( 'Contact us', 'affinity-recruitment' ); ?></a></li>
-					<li><a href="mailto:hello@affinitytalent.example">hello@affinitytalent.example</a></li>
-					<li><a href="tel:+442000000000">+44 20 0000 0000</a></li>
+					<?php // Plain text, not mailto: or tel: links: the details are fictional and a click could reach a real business. ?>
+					<li class="footer-detail">hello@affinitytalent.co.uk</li>
+					<li class="footer-detail">+44 20 7946 0321</li>
 				</ul>
 			</div>
 		</div>
+		<p class="footer-base"><?php esc_html_e( 'Portfolio demo: fictional agency, jobs and stats', 'affinity-recruitment' ); ?></p>
 	</div>
-</footer>
-<footer class="hk-footer">
+</div>
+<div class="hk-footer">
 	<div class="copyright">
 		<p><span class="hk-footer-year"><?php echo esc_html( wp_date( 'Y' ) ); ?></span> &copy; Copyright Affinity Talent - All Rights Reserved. Built by Harrison King.</p>
 	</div>
+</div>
 </footer>
 <script>
 	// Keeps the year current automatically, including on the static export.

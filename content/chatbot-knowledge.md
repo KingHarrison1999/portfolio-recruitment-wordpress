@@ -8,7 +8,7 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
 - Founded in 2016.
 - Recruits for permanent, contract and freelance roles, from executive level to heads of department.
 - Sectors: Marketing, Creative, Content, Digital, Data.
-- Job locations include London, Manchester, Leeds, Bristol, Edinburgh and fully remote roles.
+- Job locations include London, Manchester, Birmingham, Leeds, Bristol, Edinburgh and fully remote roles.
 - Work styles: remote, hybrid and office.
 - Key figures: 1,400+ placements since 2016, 19 days average from brief to accepted offer, 92% of permanent hires still in post after 12 months, 340 employers recruited for.
 - This is a demo portfolio site. The business is fictional and the forms do not send anything.
@@ -16,9 +16,9 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
 ## Contact details
 
 - Address: Studio 4, 18 Fennimore Yard, Shoreditch, London EC2A 4TQ (five minutes' walk from Old Street station)
-- Phone: +44 20 0000 0000
-- General and candidate email: hello@affinitytalent.example
-- Employer email: hiring@affinitytalent.example
+- Phone: +44 20 7946 0321
+- General and candidate email: hello@affinitytalent.co.uk
+- Employer email: hiring@affinitytalent.co.uk
 
 ## Opening hours
 
@@ -43,7 +43,7 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
 - If the role isn't right, we'll tell you by email within five working days and let you know if anything else might suit you.
 
 ### How to register without applying for a job
-- Email your CV to hello@affinitytalent.example, or use the contact form and choose "Candidate looking for work".
+- Email your CV to hello@affinitytalent.co.uk, or use the contact form and choose "Candidate looking for work".
 - A consultant will book a 20-minute registration call to learn what you're looking for.
 - After that, we'll contact you about suitable roles, including ones that aren't advertised.
 
@@ -71,7 +71,7 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
 - Roles above £80,000 can be run as a retained search: the same 15% fee, split into three stages (on starting the search, on shortlist and on placement).
 
 ### How to start
-- Use the contact form on the Contact page and choose "Employer hiring", call +44 20 0000 0000 or email hiring@affinitytalent.example.
+- Use the contact form on the Contact page and choose "Employer hiring", call +44 20 7946 0321 or email hiring@affinitytalent.co.uk.
 
 ## Common questions
 
@@ -85,13 +85,13 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
    No. We only share your CV with an employer once you've agreed to that specific role.
 
 4. **Can I register if none of the current jobs suit me?**
-   Yes. Email your CV to hello@affinitytalent.example or use the contact form and choose "Candidate looking for work". We'll book a 20-minute call.
+   Yes. Email your CV to hello@affinitytalent.co.uk or use the contact form and choose "Candidate looking for work". We'll book a 20-minute call.
 
 5. **What kinds of roles do you recruit for?**
    Marketing, creative, content, digital and data roles, on permanent, contract and freelance terms.
 
 6. **Where are your jobs based?**
-   Across the UK, including London, Manchester, Leeds, Bristol and Edinburgh, plus fully remote roles.
+   Across the UK, including London, Manchester, Birmingham, Leeds, Bristol and Edinburgh, plus fully remote roles.
 
 7. **Do you have remote jobs?**
    Yes. Use the work style filter on the Jobs page to see remote, hybrid or office roles.

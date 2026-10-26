@@ -17,7 +17,6 @@ while ( have_posts() ) :
 	};
 
 	$phone      = $f( 'phone' );
-	$phone_href = preg_replace( '/[^0-9+]/', '', $phone );
 	$address    = affinity_recruitment_lines( $f( 'office_address' ) );
 	$hours      = affinity_recruitment_lines( $f( 'hours' ) );
 	$emails     = array_filter(
@@ -134,7 +133,8 @@ while ( have_posts() ) :
 							<?php if ( $f( 'phone_heading' ) ) : ?>
 								<h2><?php affinity_recruitment_icon( 'phone' ); ?><?php echo esc_html( $f( 'phone_heading' ) ); ?></h2>
 							<?php endif; ?>
-							<a class="detail-link" href="tel:<?php echo esc_attr( $phone_href ); ?>"><?php echo esc_html( $phone ); ?></a>
+							<?php // Plain text, not tel: or mailto: links: the details are fictional and a click could reach a real business. ?>
+							<span class="detail-value"><?php echo esc_html( $phone ); ?></span>
 						</div>
 					<?php endif; ?>
 
@@ -149,7 +149,7 @@ while ( have_posts() ) :
 										<?php if ( $email[0] ) : ?>
 											<span class="detail-label"><?php echo esc_html( $email[0] ); ?></span>
 										<?php endif; ?>
-										<a class="detail-link" href="mailto:<?php echo esc_attr( $email[1] ); ?>"><?php echo esc_html( $email[1] ); ?></a>
+										<span class="detail-value"><?php echo esc_html( $email[1] ); ?></span>
 									</li>
 								<?php endforeach; ?>
 							</ul>

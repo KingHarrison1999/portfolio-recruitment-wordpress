@@ -131,33 +131,19 @@ function affinity_recruitment_jobs_json_link() {
 add_action( 'wp_head', 'affinity_recruitment_jobs_json_link', 2 );
 
 /*
- * Chat widget: styles and script on every page, copy and endpoint printed as JSON.
+ * Chat widget: the launcher button on every page, copy and endpoint printed as JSON. The
+ * widget's styles and script (launcher styles live in layout.css) load on the first click.
  */
-function affinity_recruitment_chat_enqueue() {
-	if ( ! AFFINITY_RECRUITMENT_CHAT_ENDPOINT ) {
-		return;
-	}
-	wp_enqueue_style( 'affinity-recruitment-chat', AFFINITY_RECRUITMENT_URI . '/assets/css/chat-widget.css', array( 'affinity-recruitment-layout' ), affinity_recruitment_asset_version( 'assets/css/chat-widget.css' ) );
-	wp_enqueue_script(
-		'affinity-recruitment-chat',
-		AFFINITY_RECRUITMENT_URI . '/assets/js/chat-widget.js',
-		array(),
-		affinity_recruitment_asset_version( 'assets/js/chat-widget.js' ),
-		array(
-			'in_footer' => true,
-			'strategy'  => 'defer',
-		)
-	);
-}
-add_action( 'wp_enqueue_scripts', 'affinity_recruitment_chat_enqueue', 20 );
-
 function affinity_recruitment_chat_config() {
 	if ( ! AFFINITY_RECRUITMENT_CHAT_ENDPOINT ) {
 		return;
 	}
+	$style  = affinity_recruitment_min( 'assets/css/chat-widget.css' );
+	$script = affinity_recruitment_min( 'assets/js/chat-widget.js' );
 	$config = array(
 		'endpoint'    => AFFINITY_RECRUITMENT_CHAT_ENDPOINT,
-		'buttonLabel' => affinity_recruitment_copy( 'chat_button_label' ),
+		'style'       => wp_make_link_relative( AFFINITY_RECRUITMENT_URI . '/' . $style ) . '?ver=' . affinity_recruitment_asset_version( $style ),
+		'script'      => wp_make_link_relative( AFFINITY_RECRUITMENT_URI . '/' . $script ) . '?ver=' . affinity_recruitment_asset_version( $script ),
 		'title'       => affinity_recruitment_copy( 'chat_title' ),
 		'greeting'    => affinity_recruitment_copy( 'chat_greeting' ),
 		'starters'    => affinity_recruitment_lines( affinity_recruitment_copy( 'chat_starters' ) ),
@@ -173,5 +159,23 @@ function affinity_recruitment_chat_config() {
 		'<script type="application/json" id="chat-config">%s</script>' . "\n",
 		wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE )
 	);
+	?>
+<div class="chat"><button type="button" class="chat-launcher" aria-expanded="false"><?php affinity_recruitment_icon( 'chat' ); ?><span><?php echo esc_html( affinity_recruitment_copy( 'chat_button_label' ) ); ?></span></button></div>
+<script>
+document.querySelector('.chat-launcher').addEventListener('click', function () {
+	var config = JSON.parse(document.getElementById('chat-config').textContent);
+	var css = document.createElement('link');
+	css.rel = 'stylesheet';
+	css.href = config.style;
+	// Script after styles, so the panel never shows unstyled. It opens the panel when it runs.
+	css.onload = css.onerror = function () {
+		var js = document.createElement('script');
+		js.src = config.script;
+		document.body.appendChild(js);
+	};
+	document.head.appendChild(css);
+}, { once: true });
+</script>
+	<?php
 }
 add_action( 'wp_footer', 'affinity_recruitment_chat_config', 5 );

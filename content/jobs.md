@@ -1,6 +1,6 @@
 # Jobs
 
-Twelve live roles. Each job uses the same fields as the `job` post type and its ACF fields, so this file can be imported and later exported to JSON for the chatbot.
+Twenty-four live roles. Each job uses the same fields as the `job` post type and its ACF fields, so this file can be imported and later exported to JSON for the chatbot.
 
 Salary values are in GBP. Permanent roles use `per year`. Contract and freelance roles use `per day`. Closing dates use YYYY-MM-DD.
 
@@ -459,3 +459,459 @@ A subscription meal-kit company wants a marketing data analyst to help it unders
 - 50% off meal kits
 - 26 days' holiday plus bank holidays
 - £500 home office allowance
+
+---
+
+## Marketing Executive
+
+- Reference: AT-1054
+- Sector: Marketing
+- Location: Birmingham
+- Contract type: Permanent
+- Work style: Office
+- Salary minimum: 26000
+- Salary maximum: 30000
+- Salary period: per year
+- Closing date: 2026-12-11
+- Hiring company: A national home furnishings retailer
+
+### Summary
+A national home furnishings retailer is hiring a marketing executive to help run seasonal campaigns across email, social and its 40 stores. It's a good first or second marketing role, based five days a week at the head office in Birmingham city centre.
+
+### Responsibilities
+- Coordinate campaign assets with the in-house design team and print suppliers
+- Build and schedule weekly emails and social posts
+- Brief store teams on promotions and point-of-sale material
+- Pull together weekly campaign reports for the marketing manager
+- Keep the product pages on the website accurate and up to date
+
+### Requirements
+- Around a year of marketing experience, or a marketing placement year
+- Well organised, with a good eye for detail
+- Some experience with an email platform such as Klaviyo or Dotdigital
+- Confident writing short, clear copy
+- Happy working with lots of teams at once
+
+### Benefits
+- 25 days' holiday plus bank holidays
+- 30% staff discount
+- Pension with 5% employer contribution
+- Clear route to marketing manager within two to three years
+
+---
+
+## Junior Graphic Designer
+
+- Reference: AT-1055
+- Sector: Creative
+- Location: Leeds
+- Contract type: Permanent
+- Work style: Office
+- Salary minimum: 24000
+- Salary maximum: 27000
+- Salary period: per year
+- Closing date: 2026-12-18
+- Hiring company: An independent brand and packaging studio
+
+### Summary
+An independent brand and packaging studio in Leeds wants a junior designer to join a team of six. You'll work on packaging, brand guidelines and retail displays for food and drink clients, with plenty of time alongside the senior designers.
+
+### Responsibilities
+- Adapt packaging designs across sizes, flavours and ranges
+- Prepare print-ready artwork and check proofs
+- Build mock-ups and presentation boards for client meetings
+- Help with concept work on new brand projects
+- Keep the studio's asset library tidy and well labelled
+
+### Requirements
+- A portfolio that shows strong typography and layout
+- Good working knowledge of Illustrator, InDesign and Photoshop
+- Some understanding of print production
+- Up to two years of studio experience, or a recent design degree
+- Keen to learn and open to feedback
+
+### Benefits
+- 25 days' holiday plus your birthday off
+- Monthly studio lunches and an annual trip
+- Paid training and Adobe certification
+- Office near Leeds station
+
+---
+
+## Marketing Director
+
+- Reference: AT-1056
+- Sector: Marketing
+- Location: London
+- Contract type: Permanent
+- Work style: Hybrid
+- Salary minimum: 95000
+- Salary maximum: 110000
+- Salary period: per year
+- Closing date: 2027-01-22
+- Hiring company: A B2B software company backed by private equity
+
+### Summary
+A B2B software company backed by private equity is looking for a marketing director to lead a team of 14 through its next stage of growth. You'll sit on the leadership team, report to the CEO and spend two days a week in the London office near Old Street.
+
+### Responsibilities
+- Set the marketing strategy and own the pipeline target
+- Lead and develop the brand, demand generation and product marketing teams
+- Manage a marketing budget of around £3m a year
+- Work closely with sales leadership on positioning and pricing
+- Report results to the board each quarter
+
+### Requirements
+- At least ten years in B2B marketing, with three or more leading a team
+- Experience in a SaaS business that has grown quickly
+- Strong commercial judgement and comfort with pipeline metrics
+- A track record of hiring and keeping good people
+- Confident presenting to boards and investors
+
+### Benefits
+- Bonus of up to 25%
+- Share options
+- 28 days' holiday plus bank holidays
+- Private medical and dental cover
+
+---
+
+## Paid Social Specialist
+
+- Reference: AT-1057
+- Sector: Marketing
+- Location: Remote
+- Contract type: Contract
+- Work style: Remote
+- Salary minimum: 350
+- Salary maximum: 425
+- Salary period: per day
+- Closing date: 2026-12-08
+- Hiring company: A direct-to-consumer skincare brand
+
+### Summary
+A direct-to-consumer skincare brand needs a paid social specialist for a four-month contract while it launches in two new markets. The role is fully remote and works with an in-house creative team and a media agency.
+
+### Responsibilities
+- Plan, launch and optimise campaigns on Meta, TikTok and Pinterest
+- Brief and test new ad creative each week
+- Set up audiences and tracking for the new markets
+- Report on spend, return on ad spend and new customer numbers
+- Hand over a clear playbook at the end of the contract
+
+### Requirements
+- At least three years running paid social for e-commerce brands
+- Hands-on experience with monthly budgets above £100k
+- Confident with Meta Ads Manager, TikTok Ads and Shopify reporting
+- Good understanding of creative testing
+- Available to start within two weeks
+
+### Benefits
+- Outside IR35
+- Four-month contract with a likely extension
+- Fully remote
+- Flexible hours around a few weekly check-ins
+
+---
+
+## Content Designer
+
+- Reference: AT-1058
+- Sector: Content
+- Location: Birmingham
+- Contract type: Contract
+- Work style: Hybrid
+- Salary minimum: 400
+- Salary maximum: 475
+- Salary period: per day
+- Closing date: 2026-12-15
+- Hiring company: A large housing association
+
+### Summary
+A large housing association is rebuilding its tenant website and wants a content designer for six months. You'll join a product team of seven and spend one day a week in its Birmingham office.
+
+### Responsibilities
+- Research how tenants look for help and what they need to know
+- Rewrite repairs, rent and housing pages in plain English
+- Design content for forms and online journeys with the UX designer
+- Test content with tenants and improve it based on what you learn
+- Create a content style guide for the wider organisation
+
+### Requirements
+- Proven experience as a content designer on public-facing services
+- Strong plain English skills and an understanding of accessibility
+- Experience of user research and content testing
+- Comfortable working in an agile team
+- Housing, local government or charity experience is a plus
+
+### Benefits
+- Inside IR35, paid through an umbrella company
+- Six-month contract
+- One day a week in Birmingham
+- Work that helps people find help quickly
+
+---
+
+## Creative Director
+
+- Reference: AT-1059
+- Sector: Creative
+- Location: Manchester
+- Contract type: Permanent
+- Work style: Hybrid
+- Salary minimum: 80000
+- Salary maximum: 90000
+- Salary period: per year
+- Closing date: 2027-01-15
+- Hiring company: An independent creative agency of around 60 people
+
+### Summary
+An independent creative agency of around 60 people is hiring a creative director to lead its brand and campaign work. You'll look after a team of 12 creatives, work three days a week from the Ancoats studio and help win new business.
+
+### Responsibilities
+- Set the creative direction for brand, campaign and social work
+- Lead pitches with the managing director and strategy team
+- Give clear, honest feedback that raises the standard of work
+- Grow and develop the design, copy and motion teams
+- Build strong relationships with senior clients
+
+### Requirements
+- A portfolio of award-level brand and campaign work
+- At least three years in a creative director or associate creative director role
+- Experience leading teams across design, copy and motion
+- Confident presenting work to senior clients
+- A clear point of view and the generosity to share credit
+
+### Benefits
+- Profit share scheme
+- 27 days' holiday plus bank holidays
+- Private medical cover
+- Four-day week through August
+
+---
+
+## Junior Data Analyst
+
+- Reference: AT-1060
+- Sector: Data
+- Location: Bristol
+- Contract type: Permanent
+- Work style: Hybrid
+- Salary minimum: 28000
+- Salary maximum: 32000
+- Salary period: per year
+- Closing date: 2026-12-21
+- Hiring company: A renewable energy supplier
+
+### Summary
+A renewable energy supplier is looking for a junior data analyst to join its marketing insight team. You'll learn from two senior analysts and work two days a week from the Bristol office by Temple Meads.
+
+### Responsibilities
+- Maintain weekly dashboards on sign-ups, switching and churn
+- Answer questions from the marketing team with clear analysis
+- Clean and check data from the website, CRM and campaigns
+- Help set up and read A/B tests
+- Write short summaries that explain what the numbers mean
+
+### Requirements
+- Good working knowledge of SQL, or strong Excel and a wish to learn SQL
+- Some experience with Power BI, Tableau or Looker Studio
+- A curious mind and care for accuracy
+- Clear writing for people who aren't analysts
+- A degree in a numerical subject, or similar experience
+
+### Benefits
+- 26 days' holiday plus bank holidays
+- Pension with up to 8% employer contribution
+- Funded training towards a data qualification
+- Cycle to work scheme
+
+---
+
+## Head of Data and Insight
+
+- Reference: AT-1061
+- Sector: Data
+- Location: Edinburgh
+- Contract type: Permanent
+- Work style: Hybrid
+- Salary minimum: 85000
+- Salary maximum: 95000
+- Salary period: per year
+- Closing date: 2027-02-05
+- Hiring company: An online investment platform
+
+### Summary
+An online investment platform wants a head of data and insight to lead a team of eight analysts and analytics engineers. You'll shape how the business uses data in marketing and product decisions, with two days a week in the Edinburgh office.
+
+### Responsibilities
+- Set the data and insight strategy for marketing and product
+- Lead and grow a team of analysts and analytics engineers
+- Own customer reporting, forecasting and experiment design
+- Work with engineering on data quality and governance
+- Present insight to the executive team each month
+
+### Requirements
+- At least eight years in analytics, with three or more leading teams
+- Strong understanding of modern data tools such as dbt, Snowflake or BigQuery
+- Experience in financial services or another regulated industry
+- Able to turn analysis into clear commercial recommendations
+- A calm, supportive leadership style
+
+### Benefits
+- Bonus of up to 20%
+- Pension with up to 12% employer contribution
+- 30 days' holiday plus bank holidays
+- £2,000 yearly learning budget
+
+---
+
+## Front-end Developer
+
+- Reference: AT-1062
+- Sector: Digital
+- Location: Bristol
+- Contract type: Contract
+- Work style: Hybrid
+- Salary minimum: 450
+- Salary maximum: 525
+- Salary period: per day
+- Closing date: 2026-12-04
+- Hiring company: A digital agency working with travel brands
+
+### Summary
+A digital agency working with travel brands needs a front-end developer for three months to help rebuild a booking site. You'll work with an agency team of five and spend two days a week in the Bristol studio near Harbourside.
+
+### Responsibilities
+- Build accessible, responsive page templates from Figma designs
+- Create reusable components in a shared component library
+- Improve page speed and Core Web Vitals scores
+- Work with back-end developers on search and booking journeys
+- Review code and pair with the agency's junior developers
+
+### Requirements
+- At least four years of front-end development
+- Strong HTML, CSS and JavaScript, plus React or Vue
+- Good knowledge of WCAG 2.2 accessibility standards
+- Experience improving site performance on high-traffic sites
+- Comfortable working directly with designers and clients
+
+### Benefits
+- Outside IR35
+- Three-month contract with a likely extension
+- Two days a week in Bristol
+- Modern tooling and a well-run agency team
+
+---
+
+## Social Media Executive
+
+- Reference: AT-1063
+- Sector: Content
+- Location: London
+- Contract type: Permanent
+- Work style: Hybrid
+- Salary minimum: 28000
+- Salary maximum: 32000
+- Salary period: per year
+- Closing date: 2026-12-14
+- Hiring company: A growing independent coffee chain
+
+### Summary
+A growing independent coffee chain is hiring a social media executive to look after its Instagram, TikTok and LinkedIn channels. You'll plan and make content with the brand manager, with three days a week in the Shoreditch office and cafés.
+
+### Responsibilities
+- Plan a weekly content calendar across all social channels
+- Shoot and edit short-form video in cafés and at events
+- Reply to comments and messages in the brand's voice
+- Work with the brand manager on launches and seasonal menus
+- Report on reach, engagement and follower growth each month
+
+### Requirements
+- A year or more managing social channels for a brand or agency
+- Confident shooting and editing video on a phone
+- Good writing skills and a feel for brand tone
+- Familiar with scheduling and reporting tools such as Later or Sprout Social
+- Interest in food, drink and hospitality
+
+### Benefits
+- 25 days' holiday plus bank holidays
+- Free coffee and food in every café
+- Pension with 5% employer contribution
+- Hybrid working with three office days
+
+---
+
+## Head of Digital
+
+- Reference: AT-1064
+- Sector: Digital
+- Location: Remote
+- Contract type: Permanent
+- Work style: Remote
+- Salary minimum: 75000
+- Salary maximum: 85000
+- Salary period: per year
+- Closing date: 2027-01-29
+- Hiring company: A national health charity
+
+### Summary
+A national health charity is looking for a head of digital to lead its website, apps and digital fundraising. The role is fully remote, with a monthly leadership day in London or Leeds and a team of 11 across product, UX and development.
+
+### Responsibilities
+- Set the digital strategy and roadmap across all channels
+- Lead the product, UX and development teams
+- Grow online donations with the fundraising team
+- Make sure services are accessible, secure and reliable
+- Manage suppliers and a digital budget of around £1.5m
+
+### Requirements
+- At least seven years in digital, with three or more leading teams
+- Experience running websites or apps used by large audiences
+- Strong understanding of user-centred design and agile delivery
+- Confident managing budgets, suppliers and senior stakeholders
+- Charity or public sector experience is welcome but not essential
+
+### Benefits
+- Pension with up to 10% employer contribution
+- 30 days' holiday plus bank holidays
+- Fully remote with a home working allowance
+- Work that supports people living with long-term illness
+
+---
+
+## Brand Designer
+
+- Reference: AT-1065
+- Sector: Creative
+- Location: Birmingham
+- Contract type: Freelance
+- Work style: Office
+- Salary minimum: 300
+- Salary maximum: 350
+- Salary period: per day
+- Closing date: 2026-12-10
+- Hiring company: A food and drink manufacturer
+
+### Summary
+A food and drink manufacturer needs a freelance brand designer for around eight weeks to refresh its brand guidelines and roll them out across packaging and trade materials. You'll work on site at its Birmingham offices, alongside the in-house marketing team.
+
+### Responsibilities
+- Refine the brand identity and update the guidelines
+- Apply the new look to packaging, trade stands and sales decks
+- Build templates the marketing team can use themselves
+- Prepare artwork for print and digital use
+- Present work to the marketing director each week
+
+### Requirements
+- A strong portfolio of brand identity and packaging work
+- Expert in Illustrator, InDesign and Figma
+- Experience writing and updating brand guidelines
+- Confident working on site with a client team
+- Available for about eight weeks from early December
+
+### Benefits
+- Around eight weeks of work
+- Daily rate paid weekly
+- On-site parking
+- Clear brief and a fast sign-off process

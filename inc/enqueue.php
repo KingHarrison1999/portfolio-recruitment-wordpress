@@ -20,6 +20,19 @@ function affinity_recruitment_asset_version( $path ) {
 	return file_exists( $file ) ? (string) filemtime( $file ) : wp_get_theme()->get( 'Version' );
 }
 
+/**
+ * The minified copy of an asset (built with `npm run build`), unless the source has been
+ * edited since, so an unbuilt edit still shows up locally.
+ *
+ * @param string $path Path relative to the theme root.
+ * @return string
+ */
+function affinity_recruitment_min( $path ) {
+	$min = preg_replace( '/\.(css|js)$/', '.min.$1', $path );
+	$dir = AFFINITY_RECRUITMENT_DIR . '/';
+	return file_exists( $dir . $min ) && filemtime( $dir . $min ) >= filemtime( $dir . $path ) ? $min : $path;
+}
+
 function affinity_recruitment_enqueue_assets() {
 	$styles = array(
 		'affinity-recruitment-fonts'      => array( 'assets/css/fonts.css', array() ),
@@ -30,14 +43,29 @@ function affinity_recruitment_enqueue_assets() {
 		'affinity-recruitment-footer-bar' => array( 'assets/css/footer-bar.css', array( 'affinity-recruitment-layout' ) ),
 	);
 
-	foreach ( $styles as $handle => $style ) {
-		wp_enqueue_style( $handle, AFFINITY_RECRUITMENT_URI . '/' . $style[0], $style[1], affinity_recruitment_asset_version( $style[0] ) );
+	// One render-blocking request: site.min.css bundles the six files above (npm run build).
+	// Until it is rebuilt after an edit, the separate files load instead. The bundle takes the layout
+	// handle so the page stylesheets below still depend on it.
+	$bundle = 'assets/css/site.min.css';
+	$dir    = AFFINITY_RECRUITMENT_DIR . '/';
+	$fresh  = file_exists( $dir . $bundle );
+	foreach ( $styles as $style ) {
+		$fresh = $fresh && filemtime( $dir . $bundle ) >= filemtime( $dir . $style[0] );
+	}
+
+	if ( $fresh ) {
+		wp_enqueue_style( 'affinity-recruitment-layout', AFFINITY_RECRUITMENT_URI . '/' . $bundle, array(), affinity_recruitment_asset_version( $bundle ) );
+	} else {
+		foreach ( $styles as $handle => $style ) {
+			$css = affinity_recruitment_min( $style[0] );
+			wp_enqueue_style( $handle, AFFINITY_RECRUITMENT_URI . '/' . $css, $style[1], affinity_recruitment_asset_version( $css ) );
+		}
 	}
 
 	// Page-specific assets: [ stylesheet, scripts ] keyed by handle suffix, loaded only where needed.
 	$pages = array(
-		'home'       => array( is_front_page(), 'home.css', array( 'home.js' ) ),
-		'jobs'       => array( is_post_type_archive( 'job' ), 'jobs.css', array( 'jobs-filter.js' ) ),
+		'home'       => array( is_front_page(), 'home.css', array( 'dropdown.js', 'home.js' ) ),
+		'jobs'       => array( is_post_type_archive( 'job' ), 'jobs.css', array( 'dropdown.js', 'jobs-filter.js' ) ),
 		'single-job' => array( is_singular( 'job' ), 'single-job.css', array( 'demo-form.js', 'single-job.js' ) ),
 		'employers'  => array( is_page( 'for-employers' ), 'employers.css', array() ),
 		'contact'    => array( is_page( 'contact' ), 'contact.css', array( 'demo-form.js' ) ),
@@ -48,10 +76,10 @@ function affinity_recruitment_enqueue_assets() {
 		if ( ! $page[0] ) {
 			continue;
 		}
-		$css = 'assets/css/' . $page[1];
+		$css = affinity_recruitment_min( 'assets/css/' . $page[1] );
 		wp_enqueue_style( 'affinity-recruitment-' . $name, AFFINITY_RECRUITMENT_URI . '/' . $css, array( 'affinity-recruitment-layout' ), affinity_recruitment_asset_version( $css ) );
 		foreach ( $page[2] as $script ) {
-			$js = 'assets/js/' . $script;
+			$js = affinity_recruitment_min( 'assets/js/' . $script );
 			wp_enqueue_script(
 				'affinity-recruitment-' . basename( $script, '.js' ),
 				AFFINITY_RECRUITMENT_URI . '/' . $js,
@@ -65,16 +93,20 @@ function affinity_recruitment_enqueue_assets() {
 		}
 	}
 
-	wp_enqueue_script(
-		'affinity-recruitment-nav',
-		AFFINITY_RECRUITMENT_URI . '/assets/js/nav.js',
-		array(),
-		affinity_recruitment_asset_version( 'assets/js/nav.js' ),
-		array(
-			'in_footer' => true,
-			'strategy'  => 'defer',
-		)
-	);
+	// Sitewide scripts: mobile menu, and header, reveal and count-up motion.
+	foreach ( array( 'nav', 'motion' ) as $script ) {
+		$js = affinity_recruitment_min( 'assets/js/' . $script . '.js' );
+		wp_enqueue_script(
+			'affinity-recruitment-' . $script,
+			AFFINITY_RECRUITMENT_URI . '/' . $js,
+			array(),
+			affinity_recruitment_asset_version( $js ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'affinity_recruitment_enqueue_assets' );
 

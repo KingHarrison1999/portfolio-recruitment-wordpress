@@ -1,32 +1,10 @@
-/* Chat widget: floating button and panel. Loaded on every page. */
-
-.chat { position: fixed; right: var(--s-20); bottom: var(--s-20); z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-14); pointer-events: none; }
-.chat > * { pointer-events: auto; }
-
-/* Button */
-.chat-launcher {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--s-8);
-	font: 600 var(--fs-17)/1 var(--font-display);
-	color: var(--teal-deep);
-	background: var(--pink);
-	border: var(--border);
-	border-radius: var(--r-pill);
-	box-shadow: var(--shadow-btn);
-	padding: var(--s-14) var(--s-20) var(--s-14) var(--s-16);
-	cursor: pointer;
-	transition: transform .12s, box-shadow .12s;
-}
-.chat-launcher svg { font-size: 22px; }
-.chat-launcher:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-btn-hover); }
-.chat-launcher:active { transform: translate(2px, 2px); box-shadow: var(--shadow-btn-active); }
-.chat-launcher[aria-expanded="true"] { background: var(--mint); }
+/* Chat widget panel. Loads with chat-widget.js on the first click of the launcher,
+   which is styled in layout.css. */
 
 /* Panel */
 .chat-panel {
 	width: min(390px, calc(100vw - 40px));
-	height: min(600px, calc(100vh - 120px));
+	height: min(600px, calc(100vh - 120px - var(--bar-lift, 0px)));
 	display: flex;
 	flex-direction: column;
 	background: var(--white);
@@ -82,16 +60,10 @@
 
 .chat-note { padding: var(--s-8) var(--s-16) var(--s-12); background: var(--cream); font-size: var(--fs-13); font-weight: 600; color: var(--muted); }
 
-/* Keep clear of the mobile "Apply now" bar on single job pages */
-@media (max-width: 989px) {
-	body.single-job .chat { bottom: 92px; }
-}
-
-/* Phones: full-screen panel, smaller button */
+/* Phones: full-screen panel */
 @media (max-width: 599px) {
-	.chat { right: var(--s-16); bottom: var(--s-16); }
-	.chat-launcher { padding: var(--s-12) var(--s-16) var(--s-12) var(--s-14); font-size: var(--fs-16); }
-	html body .chat.is-open { inset: 0; gap: 0; }
+	/* Stops at the top of the copyright bar while it is on screen */
+	html body .chat.is-open { inset: 0 0 var(--bar-top, 0px); transform: none; gap: 0; }
 	.chat.is-open .chat-launcher { display: none; }
 	.chat.is-open .chat-panel { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
 	html.chat-open { overflow: hidden; }

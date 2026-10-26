@@ -54,14 +54,20 @@
 - Folders excluded from any static export (all are in the Simply Static exclude list, with `/reference`, `/content` and `/static-export`):
   - `/previews` (standalone design previews, not part of the site)
   - `/chatbot-worker` (Cloudflare Worker source, deployed separately with wrangler)
+  - `/graphify-out` (local knowledge graph output, also git-ignored)
 - Files that must be in the export: `wp-content/uploads/affinity-talent/jobs.json` (linked from `<head>`, so the crawler finds it; add it to Simply Static's additional files too).
+
+## Build and caching
+- Theme CSS and JS are enqueued as `.min` copies. The six sitewide stylesheets load as one bundle, `assets/css/site.min.css`. Edit the originals, then run `npm run build` (esbuild) from the theme root before exporting. A `.min` file older than its source is skipped in favour of the source.
+- `inc/export.php` writes `_headers`, `robots.txt` and `sitemap.xml` to the root of `static-export` when an export finishes. `_headers` (Cloudflare Pages security and cache headers) is the theme's `_headers` with the CSP placeholders filled in: a hash of each inline script found in the exported pages, and the chat Worker's origin. New inline scripts are hashed automatically; anything loaded from another origin must be added to the CSP by hand.
+- The live address is `AFFINITY_RECRUITMENT_LIVE_URL` in `functions.php` (canonical and Open Graph URLs, sitemap, robots.txt). Keep it in step with `ALLOWED_ORIGINS` in `chatbot-worker/wrangler.jsonc`.
 
 ## Forms
 - Apply and contact forms must not post to the server.
 - On submit, show an inline message saying this is a demo site and nothing was sent.
 
 ## Chatbot
-- Widget: `assets/js/chat-widget.js` and `assets/css/chat-widget.css`, loaded on every page. Copy comes from the "Chatbot" tab of the Home page fields; the Worker URL is `AFFINITY_RECRUITMENT_CHAT_ENDPOINT` in `inc/chatbot.php`.
+- Widget: the launcher button is rendered on every page by `inc/chatbot.php` (styled in `layout.css`). `assets/css/chat-widget.css` and `assets/js/chat-widget.js` load only when it is first clicked. Copy comes from the "Chatbot" tab of the Home page fields; the Worker URL is `AFFINITY_RECRUITMENT_CHAT_ENDPOINT` in `inc/chatbot.php`.
 - Worker: `/chatbot-worker` (Cloudflare Workers Free plan). Settings, allowed origins and limits live in `chatbot-worker/wrangler.jsonc`. Deploy with `npm run deploy` from that folder.
 - Job searches are answered in code from `jobs.json` (exact titles, salaries and links, no Neurons). Everything else goes to the Workers AI model, with `content/chatbot-knowledge.md` as its facts. Keep that file in step with the other content files, then redeploy the Worker.
 - `jobs.json` is rewritten whenever a job is saved. The Worker reads it from the calling site, so job edits reach the chatbot after a re-export without a redeploy.

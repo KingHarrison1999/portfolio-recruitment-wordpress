@@ -19,6 +19,11 @@ a { color: inherit; }
 img, svg { max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: var(--focus); outline-offset: 3px; }
+/* The pink-ink ring is under 3:1 against teal and pink (WCAG 2.2 focus contrast), so it turns
+   mint on teal surfaces and dark teal on pink ones. The white search card and cream CTA box sit on teal. */
+.site-header, .hero, .filters, .side-card, .stats, .cta, .process-band, .contact-details, .site-footer, .hk-footer, .chat-head { --focus: 3px solid var(--mint); }
+.search, .cta-box { --focus: 3px solid var(--pink-ink); }
+.path.cand, .panel-pink { --focus: 3px solid var(--teal-deep); }
 
 svg.i {
 	width: 1em;
@@ -30,6 +35,9 @@ svg.i {
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
+
+/* Icon sprite: out of the layout, but not display:none, so <use> references still render */
+.svg-sprite { position: absolute; }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 

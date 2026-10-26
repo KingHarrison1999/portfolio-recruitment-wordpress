@@ -17,12 +17,12 @@ Five minutes' walk from Old Street station.
 
 ## Phone
 
-+44 20 0000 0000
++44 20 7946 0321
 
 ## Email
 
-- General enquiries and candidates: hello@affinitytalent.example
-- Employers: hiring@affinitytalent.example
+- General enquiries and candidates: hello@affinitytalent.co.uk
+- Employers: hiring@affinitytalent.co.uk
 
 ## Opening hours
 

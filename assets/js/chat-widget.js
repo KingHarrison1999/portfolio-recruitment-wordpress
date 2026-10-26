@@ -1,6 +1,7 @@
 /**
  * Chat widget: floating button and panel that talk to the Cloudflare Worker.
- * Copy and the endpoint come from <script id="chat-config"> (inc/chatbot.php).
+ * Copy and the endpoint come from <script id="chat-config"> (inc/chatbot.php), which also
+ * renders the button and loads this script and its styles when the button is first clicked.
  *
  * The conversation is kept in sessionStorage for this tab only, so it survives clicking
  * through to a job page. Nothing is stored by the Worker.
@@ -59,10 +60,13 @@
 
 	/* Build the widget */
 
-	var launcher = el('button', { type: 'button', className: 'chat-launcher', 'aria-expanded': 'false', 'aria-controls': 'chat-panel' }, [
-		icon('chat'),
-		el('span', { text: config.buttonLabel })
-	]);
+	// The launcher is in the page already (inc/chatbot.php); this script loads on its first click.
+	var root = document.querySelector('.chat');
+	var launcher = root && root.querySelector('.chat-launcher');
+	if (!launcher) {
+		return;
+	}
+	launcher.setAttribute('aria-controls', 'chat-panel');
 	var closeButton = el('button', { type: 'button', className: 'chat-close', 'aria-label': config.close }, [icon('close')]);
 	var log = el('div', { className: 'chat-log', role: 'log', 'aria-live': 'polite', 'aria-relevant': 'additions' });
 	var starters = el('div', { className: 'chat-starters' });
@@ -80,7 +84,8 @@
 	logo.innerHTML = '<circle cx="13" cy="18" r="11" fill="#FF7AB6"/><circle cx="23" cy="18" r="11" fill="#BFF0DC"/>';
 
 	var panel = el('section', { id: 'chat-panel', className: 'chat-panel', role: 'dialog', 'aria-labelledby': 'chat-title', hidden: '' }, [
-		el('header', { className: 'chat-head' }, [
+		// A div, not a header: inside the dialog a header would count as a second banner landmark.
+		el('div', { className: 'chat-head' }, [
 			el('span', { className: 'chat-logo' }, [logo]),
 			el('h2', { id: 'chat-title', text: config.title }),
 			closeButton
@@ -92,8 +97,7 @@
 		el('p', { className: 'chat-note', text: config.note })
 	]);
 
-	var root = el('div', { className: 'chat' }, [panel, launcher]);
-	document.body.appendChild(root);
+	root.insertBefore(panel, launcher);
 
 	/* Messages */
 
@@ -340,4 +344,7 @@
 			}
 		}
 	});
+
+	// Loaded by that first click, so answer it.
+	open();
 })();

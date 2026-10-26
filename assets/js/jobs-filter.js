@@ -272,7 +272,7 @@
 	form.addEventListener('input', function (event) {
 		if (event.target === form.elements.q) {
 			window.clearTimeout(typing);
-			typing = window.setTimeout(update, 200);
+			typing = window.setTimeout(update, 250);
 			return;
 		}
 		update();

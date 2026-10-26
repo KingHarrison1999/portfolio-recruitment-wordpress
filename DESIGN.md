@@ -65,7 +65,7 @@ Style: modern and playful. Deep teal base, pink and mint accents, chunky rounded
   - Search bar: `8px 8px 0`
   - Paths panels: `10px 10px 0`
   - Buttons inside the header, search and filter panel are flat (no shadow).
-- **Focus:** 3px solid `--pink-ink`, 3px offset.
+- **Focus:** 3px solid `--pink-ink`, 3px offset. On teal surfaces the ring is `--mint` and on pink ones `--teal-deep`, so it keeps 3:1 against what is behind it.
 - **Breakpoints:** 700, 760, 768, 860, 900, 990px.
 
 ## Components

@@ -32,7 +32,9 @@
 	display: grid;
 	align-content: start;
 	gap: var(--s-10);
+	transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out);
 }
+.area-card:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-card-hover); }
 /* Phosphor duotone icon, no box: accent fill, dark teal outline */
 .area-icon { width: 40px; height: 40px; color: var(--teal-deep); }
 .area-icon .duo { fill: var(--accent); }
@@ -124,7 +126,9 @@
 	box-shadow: 0 4px 12px rgba(6, 43, 38, .08);
 	display: grid;
 	gap: var(--s-20);
+	transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out);
 }
+.testimonial:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(6, 43, 38, .14); }
 @media (min-width: 768px) { .testimonial { padding: var(--s-40) var(--s-48); } }
 .testimonial-mark { width: 40px; height: 34px; fill: var(--pink); }
 .testimonial blockquote { margin: 0; }
@@ -146,7 +150,9 @@
 	gap: var(--s-18);
 	position: relative;
 	overflow: hidden;
+	transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out);
 }
+.panel:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-panel-hover); }
 @media (min-width: 768px) { .panel { padding: var(--s-48) 44px; } }
 .panel-pink { background: var(--pink); }
 .panel-mint { background: var(--mint); }
