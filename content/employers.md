@@ -8,10 +8,10 @@
 
 ## Stats
 
-- **1,400+** Placements since 2016
+- **1,412** Placements since March 2016
 - **4 days** Average time from brief to shortlist
 - **92%** Permanent hires still in post after 12 months
-- **340** Client teams we've recruited for
+- **337** Client teams we've recruited for
 
 ## Who we recruit for
 
@@ -24,6 +24,8 @@ We recruit at every level, from executives to heads of department, across five a
 - **Content:** copywriting, editorial, content strategy, SEO content, social
 - **Digital:** UX and product design, product management, digital project management
 - **Data:** marketing analytics, analytics engineering, insight and measurement
+
+Each area card names the consultant who covers it and links to their live roles (consultants are listed in home.md).
 
 ## Our process
 
@@ -43,7 +45,7 @@ We manage the offer, handle any negotiation and keep in touch with your new hire
 
 > We'd spent three months trying to hire a CRM manager on our own. Affinity sent us four people in five days, and we offered the job to the second one we met. She's been with us for 18 months and now runs the team.
 
-**Priya Lambert**, Head of Marketing, a Manchester-based homeware retailer
+**Priya Lambert**, Head of Marketing, a Manchester-based homeware retailer. Placed by Daniel Osei.
 
 ## What makes us different
 

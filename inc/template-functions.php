@@ -109,6 +109,32 @@ function affinity_recruitment_area_icon( $sector, $class = '' ) {
 }
 
 /**
+ * Flat drawn portrait (no photography): background, shoulders, face and hair.
+ * Keys are the consultants' sector slugs, plus "client" for the testimonial.
+ *
+ * @param string $key   Sector slug or "client".
+ * @param string $class Extra classes.
+ */
+function affinity_recruitment_portrait( $key, $class = '' ) {
+	$portraits = array(
+		'marketing' => '<rect width="120" height="120" fill="#FF7AB6"/><path d="M14 130c4-30 24-44 46-44s42 14 46 44z" fill="#0E4D45"/><ellipse cx="60" cy="56" rx="23" ry="27" fill="#8D5524"/><path d="M34 54c-6-30 12-40 26-40s34 8 28 40c-4-12-12-20-28-20S38 42 34 54z" fill="#1E1410"/>',
+		'creative'  => '<rect width="120" height="120" fill="#BFF0DC"/><path d="M30 62c-2-30 12-42 30-42s32 12 30 42c0 22 6 36 10 72H20c4-36 10-50 10-72z" fill="#6B3E1F"/><path d="M14 130c4-30 24-44 46-44s42 14 46 44z" fill="#FFD3B8"/><ellipse cx="60" cy="56" rx="22" ry="26" fill="#F1C27D"/><path d="M38 50c4-18 16-24 30-22 10 2 16 10 16 20-14-2-30-6-46 2z" fill="#6B3E1F"/>',
+		'content'   => '<rect width="120" height="120" fill="#FFD3B8"/><circle cx="60" cy="48" r="36" fill="#2A1B12"/><path d="M14 130c4-30 24-44 46-44s42 14 46 44z" fill="#FF7AB6"/><ellipse cx="60" cy="58" rx="22" ry="26" fill="#5C3A21"/><rect x="40" y="49" width="16" height="11" rx="4" fill="none" stroke="#062B26" stroke-width="2.5"/><rect x="64" y="49" width="16" height="11" rx="4" fill="none" stroke="#062B26" stroke-width="2.5"/>',
+		'digital'   => '<rect width="120" height="120" fill="#0E4D45"/><path d="M14 130c4-30 24-44 46-44s42 14 46 44z" fill="#BFF0DC"/><ellipse cx="60" cy="56" rx="23" ry="27" fill="#E0AC69"/><path d="M40 66c4 18 12 24 20 24s16-6 20-24c-6 6-12 8-20 8s-14-2-20-8z" fill="#7A4A23"/><path d="M37 48c2-16 12-22 23-22s21 6 23 22c-8-6-14-8-23-8s-15 2-23 8z" fill="#7A4A23"/>',
+		'data'      => '<rect width="120" height="120" fill="#FFE1EE"/><circle cx="60" cy="18" r="12" fill="#C9A227"/><path d="M14 130c4-30 24-44 46-44s42 14 46 44z" fill="#13665B"/><ellipse cx="60" cy="56" rx="22" ry="26" fill="#C68642"/><path d="M38 50c0-16 10-24 22-24s22 8 22 24c-6-8-14-11-22-11s-16 3-22 11z" fill="#C9A227"/>',
+		'client'    => '<rect width="120" height="120" fill="#BFF0DC"/><path d="M28 62c-2-32 14-44 32-44s34 12 32 44c0 20 4 34 8 60H20c4-26 8-40 8-60z" fill="#3B2314"/><path d="M14 130c4-30 24-44 46-44s42 14 46 44z" fill="#0E4D45"/><ellipse cx="60" cy="56" rx="22" ry="26" fill="#B5764A"/><path d="M38 50c6-14 14-20 26-20 10 0 18 8 18 18-12-4-30-6-44 2z" fill="#3B2314"/>',
+	);
+	if ( ! isset( $portraits[ $key ] ) ) {
+		return;
+	}
+	printf(
+		'<svg class="%s" viewBox="0 0 120 120" aria-hidden="true" focusable="false">%s</svg>',
+		esc_attr( trim( 'portrait ' . $class ) ),
+		$portraits[ $key ] // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG defined above.
+	);
+}
+
+/**
  * The two-circle logo mark.
  */
 function affinity_recruitment_logo_mark() {

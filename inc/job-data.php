@@ -222,6 +222,72 @@ function affinity_recruitment_copy( $name ) {
 }
 
 /**
+ * The five consultants from the Home page fields, keyed by sector slug, each with the live
+ * number of published jobs in their sector and a link to those jobs.
+ *
+ * @return array<string, array{name: string, sector: string, slug: string, specialism: string, ext: string, count: int, jobs_url: string, anchor: string}>
+ */
+function affinity_recruitment_consultants() {
+	static $consultants = null;
+	if ( null !== $consultants ) {
+		return $consultants;
+	}
+
+	$counts = array();
+	foreach ( affinity_recruitment_filter_terms( 'sector' ) as $term ) {
+		$counts[ $term->slug ] = (int) $term->count;
+	}
+
+	$consultants = array();
+	for ( $i = 1; $i <= 5; $i++ ) {
+		$name   = affinity_recruitment_copy( "consultant_{$i}_name" );
+		$sector = affinity_recruitment_copy( "consultant_{$i}_sector" );
+		if ( ! $name || ! $sector ) {
+			continue;
+		}
+		$slug                 = sanitize_title( $sector );
+		$consultants[ $slug ] = array(
+			'name'       => $name,
+			'sector'     => $sector,
+			'slug'       => $slug,
+			'specialism' => affinity_recruitment_copy( "consultant_{$i}_specialism" ),
+			'ext'        => affinity_recruitment_copy( "consultant_{$i}_ext" ),
+			'count'      => $counts[ $slug ] ?? 0,
+			'jobs_url'   => add_query_arg( 'sector', $slug, get_post_type_archive_link( 'job' ) ),
+			'anchor'     => 'consultant-' . $slug,
+		);
+	}
+	return $consultants;
+}
+
+/**
+ * "6 live roles" for a count, from the Home page fields.
+ *
+ * @param int $count Number of jobs.
+ * @return string
+ */
+function affinity_recruitment_live_roles_text( $count ) {
+	$one      = affinity_recruitment_copy( 'team_live_label_one' );
+	$template = 1 === $count && $one ? $one : affinity_recruitment_copy( 'team_live_label' );
+	return str_replace( '{count}', number_format_i18n( $count ), $template );
+}
+
+/**
+ * Location, contract type and work style as one line, for example "London · Permanent · Hybrid".
+ * A remote job shows "Remote" once.
+ *
+ * @param array $job Job from affinity_recruitment_get_job().
+ * @return string
+ */
+function affinity_recruitment_job_meta( $job ) {
+	$parts = array( $job['location']['name'], $job['contract_type']['name'] );
+	if ( $job['work_style']['name'] !== $job['location']['name'] ) {
+		$parts[] = $job['work_style']['name'];
+	}
+	return implode( ' · ', array_filter( $parts ) );
+}
+
+/**
  * Up to $limit other jobs in the same sector, topped up with the newest other jobs.
  *
  * @param array $job   Job from affinity_recruitment_get_job().

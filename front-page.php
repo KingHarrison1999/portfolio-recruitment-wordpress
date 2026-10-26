@@ -1,7 +1,8 @@
 <?php
 /**
- * Homepage. Matches previews/preview-c.html.
- * All copy comes from the Home page fields defined in inc/page-fields.php.
+ * Homepage. Matches previews/preview-c.html, with the consultants, testimonial, process and
+ * visit sections described in DESIGN.md. Copy comes from the Home page fields in inc/page-fields.php;
+ * job counts, the board and the pinned job come from the live jobs.
  *
  * @package Affinity_Talent
  */
@@ -20,317 +21,316 @@ $f = function ( $name ) use ( $home_id ) {
 $jobs_url    = get_post_type_archive_link( 'job' );
 $contact_url = affinity_recruitment_page_url( 'contact' );
 $all_jobs    = affinity_recruitment_get_jobs();
-$latest      = array_slice( $all_jobs, 0, 6 );
 $total       = count( $all_jobs );
 
-// Salary slider bounds for yearly salaries.
-$salary_floor   = 20000;
-$salary_ceiling = 100000;
-
-// Facets for the live filter count in assets/js/home.js.
-$facets = array_map(
-	function ( $job ) {
-		return array(
-			'text'          => strtolower( $job['title'] . ' ' . $job['company_description'] . ' ' . $job['summary'] ),
-			'sector'        => $job['sector']['slug'],
-			'location'      => $job['location']['slug'],
-			'contract_type' => $job['contract_type']['slug'],
-			'work_style'    => $job['work_style']['slug'],
-			'min'           => $job['salary_min'],
-			'max'           => $job['salary_max'],
-			'period'        => $job['salary_period'],
-		);
-	},
-	$all_jobs
+// Pinned job: the reference named in the fields, or the newest job. The board shows the next six.
+$pinned = null;
+foreach ( $all_jobs as $job ) {
+	if ( $job['reference'] === $f( 'pinned_reference' ) ) {
+		$pinned = $job;
+	}
+}
+$pinned = $pinned ? $pinned : ( $all_jobs[0] ?? null );
+$board  = array_slice(
+	array_values(
+		array_filter(
+			$all_jobs,
+			function ( $job ) use ( $pinned ) {
+				return ! $pinned || $job['id'] !== $pinned['id'];
+			}
+		)
+	),
+	0,
+	6
 );
 
-$count_text = function ( $one, $many, $count ) use ( $f ) {
-	$template = 1 === $count && $f( $one ) ? $f( $one ) : $f( $many );
-	return str_replace( '{count}', number_format_i18n( $count ), $template );
+// The board job closing soonest gets the pink ticket and a hand-written closing date.
+$soonest = null;
+foreach ( $board as $job ) {
+	if ( $job['closing_date'] && ( ! $soonest || strtotime( $job['closing_date'] ) < strtotime( $soonest['closing_date'] ) ) ) {
+		$soonest = $job;
+	}
+}
+
+// "£95k to £110k" for yearly salaries, "£350 to £425 a day" for day rates.
+$short_salary = function ( $job ) use ( $f ) {
+	if ( 'day' === $job['salary_period'] ) {
+		return trim( affinity_recruitment_format_salary( $job['salary_min'], $job['salary_max'] ) . ' ' . $f( 'salary_day_label' ) );
+	}
+	$k = function ( $n ) {
+		return '£' . round( $n / 1000 ) . 'k';
+	};
+	return $job['salary_min'] && $job['salary_max'] && $job['salary_min'] !== $job['salary_max']
+		/* translators: 1: minimum salary, 2: maximum salary */
+		? sprintf( __( '%1$s to %2$s', 'affinity-recruitment' ), $k( $job['salary_min'] ), $k( $job['salary_max'] ) )
+		: $k( $job['salary_min'] ? $job['salary_min'] : $job['salary_max'] );
 };
 
 $headline  = $f( 'hero_headline' );
 $highlight = $f( 'hero_highlight' );
 $hl_pos    = ( $headline && $highlight ) ? strrpos( $headline, $highlight ) : false;
 
-$chip_groups = array(
-	'sector'        => 'filters_sector_label',
-	'contract_type' => 'filters_contract_label',
-	'work_style'    => 'filters_work_style_label',
-);
+$figures = array();
+for ( $i = 2; $i <= 4; $i++ ) {
+	if ( $f( "stat_{$i}_figure" ) || $f( "stat_{$i}_label" ) ) {
+		$figures[] = array( $f( "stat_{$i}_figure" ), $f( "stat_{$i}_label" ) );
+	}
+}
+
+$steps = array();
+for ( $i = 1; $i <= 4; $i++ ) {
+	if ( $f( "process_{$i}_title" ) || $f( "process_{$i}_text" ) ) {
+		$steps[] = array( $f( "process_{$i}_when" ), $f( "process_{$i}_title" ), $f( "process_{$i}_text" ) );
+	}
+}
+
+$contact_page = get_page_by_path( 'contact' );
+$contact      = function ( $name ) use ( $contact_page ) {
+	return $contact_page ? affinity_recruitment_text( $name, $contact_page->ID ) : '';
+};
 ?>
 
 <main id="main">
-	<section class="hero has-blobs">
-		<svg class="blob blob-pink" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path fill="#FF7AB6" d="M43.6,-58.9C55.5,-50.9,63.2,-36.4,68.3,-20.6C73.4,-4.8,75.8,12.3,70.1,26.3C64.4,40.3,50.7,51.2,35.6,59.7C20.5,68.2,4,74.4,-13.4,73.6C-30.8,72.7,-49.2,64.8,-60.4,51C-71.6,37.2,-75.6,17.5,-73.1,-0.9C-70.6,-19.3,-61.5,-36.5,-48.2,-44.6C-34.9,-52.7,-17.5,-51.8,-0.3,-51.4C16.8,-51,31.7,-66.9,43.6,-58.9Z" transform="translate(100 100)"/></svg>
-		<svg class="blob blob-mint" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46" fill="#BFF0DC"/></svg>
-		<svg class="blob blob-square" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="10" y="10" width="80" height="80" rx="26" fill="#13665B" transform="rotate(20 50 50)"/></svg>
+	<section class="hero hero-home">
 		<div class="wrap">
-			<?php if ( $f( 'hero_chip' ) ) : ?>
-				<span class="chip"><span class="em"><?php affinity_recruitment_icon( 'spark' ); ?></span><?php echo esc_html( $f( 'hero_chip' ) ); ?></span>
-			<?php endif; ?>
-
-			<?php if ( $headline ) : ?>
-				<h1>
-					<?php
-					if ( false === $hl_pos ) {
-						echo esc_html( $headline );
-					} else {
-						echo esc_html( substr( $headline, 0, $hl_pos ) );
-						echo '<span class="hl">' . esc_html( $highlight );
-						echo '<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 14 Q 50 2 100 12 T 198 8" fill="none" stroke="#BFF0DC" stroke-width="5" stroke-linecap="round"/></svg></span>';
-						echo esc_html( substr( $headline, $hl_pos + strlen( $highlight ) ) );
-					}
-					?>
-				</h1>
-			<?php endif; ?>
-
-			<?php if ( $f( 'hero_subline' ) ) : ?>
-				<p class="lede"><?php echo esc_html( $f( 'hero_subline' ) ); ?></p>
-			<?php endif; ?>
-
-			<form class="search" role="search" action="<?php echo esc_url( $jobs_url ); ?>" method="get">
-				<label class="field">
-					<?php affinity_recruitment_icon( 'search' ); ?>
-					<?php if ( $f( 'search_keyword_label' ) ) : ?><span class="sr-only"><?php echo esc_html( $f( 'search_keyword_label' ) ); ?></span><?php endif; ?>
-					<input type="search" name="q" placeholder="<?php echo esc_attr( $f( 'search_keyword_placeholder' ) ); ?>">
-				</label>
-				<label class="field">
-					<?php affinity_recruitment_icon( 'pin' ); ?>
-					<?php if ( $f( 'search_location_label' ) ) : ?><span class="sr-only"><?php echo esc_html( $f( 'search_location_label' ) ); ?></span><?php endif; ?>
-					<input type="text" name="where" placeholder="<?php echo esc_attr( $f( 'search_location_placeholder' ) ); ?>">
-				</label>
-				<button class="btn btn-pink" type="submit"><?php echo esc_html( $f( 'search_button' ) ); ?> <?php affinity_recruitment_icon( 'arrow' ); ?></button>
-			</form>
-
-			<div class="quick">
-				<?php foreach ( affinity_recruitment_filter_terms( 'sector' ) as $term ) : ?>
-					<a href="<?php echo esc_url( add_query_arg( 'sector', $term->slug, $jobs_url ) ); ?>"><?php echo esc_html( $term->name ); ?></a>
-				<?php endforeach; ?>
-				<?php if ( $f( 'quick_remote_label' ) ) : ?>
-					<a href="<?php echo esc_url( add_query_arg( 'work_style', 'remote', $jobs_url ) ); ?>"><?php echo esc_html( $f( 'quick_remote_label' ) ); ?></a>
-				<?php endif; ?>
-			</div>
-		</div>
-	</section>
-	<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60V20c120 20 240 30 360 20S600 0 720 0s240 30 360 30 240-20 360-20v50Z" fill="#F3F8F4"/></svg>
-
-	<section class="section home-jobs" id="jobs">
-		<div class="wrap">
-			<div class="section-head">
-				<div>
-					<?php if ( $f( 'jobs_tagline' ) ) : ?>
-						<span class="tagline"><?php echo esc_html( $f( 'jobs_tagline' ) ); ?></span>
-					<?php endif; ?>
-					<?php if ( $f( 'jobs_heading' ) ) : ?>
-						<h2><?php echo esc_html( $f( 'jobs_heading' ) ); ?></h2>
-					<?php endif; ?>
-				</div>
-				<?php if ( $f( 'jobs_link' ) ) : ?>
-					<a class="more" href="<?php echo esc_url( $jobs_url ); ?>"><?php echo esc_html( $f( 'jobs_link' ) ); ?> <?php affinity_recruitment_icon( 'arrow' ); ?></a>
-				<?php endif; ?>
-			</div>
-
-			<div class="jobs-layout">
-				<aside aria-label="<?php echo esc_attr( $f( 'filters_title' ) ); ?>">
-					<form id="home-filters" action="<?php echo esc_url( $jobs_url ); ?>" method="get" data-floor="<?php echo esc_attr( $salary_floor ); ?>" data-ceiling="<?php echo esc_attr( $salary_ceiling ); ?>">
-						<details class="filters" open>
-							<summary>
-								<span class="f"><?php affinity_recruitment_icon( 'sliders' ); ?><?php echo esc_html( $f( 'filters_title' ) ); ?></span>
-								<span class="count" data-one="<?php echo esc_attr( $f( 'filters_count_one' ) ); ?>" data-many="<?php echo esc_attr( $f( 'filters_count' ) ); ?>"><?php echo esc_html( $count_text( 'filters_count_one', 'filters_count', $total ) ); ?></span>
-							</summary>
-
-							<div class="fbox">
-								<?php if ( $f( 'filters_keyword_label' ) ) : ?>
-									<label class="flabel" for="home-kw"><?php echo esc_html( $f( 'filters_keyword_label' ) ); ?></label>
-								<?php endif; ?>
-								<input id="home-kw" class="kw" type="search" name="q" placeholder="<?php echo esc_attr( $f( 'filters_keyword_placeholder' ) ); ?>">
-							</div>
-
-							<?php
-							foreach ( array( 'sector', 'location', 'contract_type', 'work_style' ) as $taxonomy ) :
-								$terms = affinity_recruitment_filter_terms( $taxonomy );
-								if ( ! $terms ) {
-									continue;
-								}
-
-								if ( 'location' === $taxonomy ) :
-									?>
-									<div class="fbox">
-										<?php if ( $f( 'filters_location_label' ) ) : ?>
-											<label class="flabel" for="home-loc"><?php echo esc_html( $f( 'filters_location_label' ) ); ?></label>
-										<?php endif; ?>
-										<select id="home-loc" class="sel" name="location">
-											<option value=""><?php echo esc_html( $f( 'filters_location_any' ) ); ?></option>
-											<?php foreach ( $terms as $term ) : ?>
-												<option value="<?php echo esc_attr( $term->slug ); ?>"><?php echo esc_html( $term->name ); ?></option>
-											<?php endforeach; ?>
-										</select>
-									</div>
-									<?php
-									continue;
-								endif;
-								?>
-								<fieldset class="fbox">
-									<?php if ( $f( $chip_groups[ $taxonomy ] ) ) : ?>
-										<legend><?php echo esc_html( $f( $chip_groups[ $taxonomy ] ) ); ?></legend>
-									<?php endif; ?>
-									<div class="inner chips">
-										<?php foreach ( $terms as $term ) : ?>
-											<label><input type="checkbox" name="<?php echo esc_attr( $taxonomy ); ?>[]" value="<?php echo esc_attr( $term->slug ); ?>"><span><?php echo esc_html( $term->name ); ?></span></label>
-										<?php endforeach; ?>
-									</div>
-								</fieldset>
-							<?php endforeach; ?>
-
-							<div class="fbox">
-								<?php if ( $f( 'filters_salary_label' ) ) : ?>
-									<p class="flabel" id="home-sal"><?php echo esc_html( $f( 'filters_salary_label' ) ); ?></p>
-								<?php endif; ?>
-								<div class="range" role="group" aria-labelledby="home-sal">
-									<span class="track"></span><span class="fill"></span>
-									<input type="range" name="salary_min" min="<?php echo esc_attr( $salary_floor ); ?>" max="<?php echo esc_attr( $salary_ceiling ); ?>" step="1000" value="<?php echo esc_attr( $salary_floor ); ?>" aria-label="<?php echo esc_attr( $f( 'filters_salary_min_label' ) ); ?>">
-									<input type="range" name="salary_max" min="<?php echo esc_attr( $salary_floor ); ?>" max="<?php echo esc_attr( $salary_ceiling ); ?>" step="1000" value="<?php echo esc_attr( $salary_ceiling ); ?>" aria-label="<?php echo esc_attr( $f( 'filters_salary_max_label' ) ); ?>">
-								</div>
-								<div class="range-vals"><span data-range-min>£<?php echo esc_html( $salary_floor / 1000 ); ?>k</span><span data-range-max>£<?php echo esc_html( $salary_ceiling / 1000 ); ?>k</span></div>
-							</div>
-
-							<button class="btn btn-pink" type="submit" data-one="<?php echo esc_attr( $f( 'filters_button_one' ) ); ?>" data-many="<?php echo esc_attr( $f( 'filters_button' ) ); ?>"><?php echo esc_html( $count_text( 'filters_button_one', 'filters_button', $total ) ); ?></button>
-							<?php if ( $f( 'filters_clear' ) ) : ?>
-								<button class="clear" type="reset"><?php echo esc_html( $f( 'filters_clear' ) ); ?></button>
-							<?php endif; ?>
-						</details>
-					</form>
-					<script type="application/json" id="home-jobs-data"><?php echo wp_json_encode( $facets, JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
-				</aside>
-
-				<div>
-					<div class="results-bar">
-						<?php if ( $f( 'results_text' ) ) : ?>
-							<p><?php echo esc_html( str_replace( array( '{shown}', '{total}' ), array( number_format_i18n( count( $latest ) ), number_format_i18n( $total ) ), $f( 'results_text' ) ) ); ?></p>
+			<div>
+				<?php if ( $headline ) : ?>
+					<h1>
+						<?php if ( $f( 'hero_kicker' ) ) : ?>
+							<span class="small"><?php echo esc_html( $f( 'hero_kicker' ) ); ?></span>
 						<?php endif; ?>
-						<label>
-							<?php if ( $f( 'sort_label' ) ) : ?><span class="sr-only"><?php echo esc_html( $f( 'sort_label' ) ); ?></span><?php endif; ?>
-							<select class="sel" id="home-sort">
-								<option value="newest"><?php echo esc_html( $f( 'sort_newest' ) ); ?></option>
-								<option value="salary"><?php echo esc_html( $f( 'sort_salary' ) ); ?></option>
-							</select>
-						</label>
-					</div>
-					<div class="job-grid">
 						<?php
-						foreach ( $latest as $index => $job ) {
-							get_template_part(
-								'template-parts/job-card',
-								null,
-								array(
-									'job'         => $job,
-									'index'       => $index,
-									'period_year' => $f( 'salary_year_label' ),
-									'period_day'  => $f( 'salary_day_label' ),
-								)
-							);
+						if ( false === $hl_pos ) {
+							echo esc_html( $headline );
+						} else {
+							echo esc_html( substr( $headline, 0, $hl_pos ) );
+							echo '<span class="pink">' . esc_html( $highlight ) . '</span>';
+							echo esc_html( substr( $headline, $hl_pos + strlen( $highlight ) ) );
 						}
 						?>
-					</div>
-				</div>
+					</h1>
+				<?php endif; ?>
+
+				<?php if ( $f( 'hero_subline' ) ) : ?>
+					<p class="lede"><?php echo esc_html( $f( 'hero_subline' ) ); ?></p>
+				<?php endif; ?>
+
+				<form class="search" role="search" action="<?php echo esc_url( $jobs_url ); ?>" method="get">
+					<label class="field">
+						<?php affinity_recruitment_icon( 'search' ); ?>
+						<?php if ( $f( 'search_keyword_label' ) ) : ?><span class="sr-only"><?php echo esc_html( $f( 'search_keyword_label' ) ); ?></span><?php endif; ?>
+						<input type="search" name="q" placeholder="<?php echo esc_attr( $f( 'search_keyword_placeholder' ) ); ?>">
+					</label>
+					<label class="field">
+						<?php affinity_recruitment_icon( 'pin' ); ?>
+						<?php if ( $f( 'search_location_label' ) ) : ?><span class="sr-only"><?php echo esc_html( $f( 'search_location_label' ) ); ?></span><?php endif; ?>
+						<input type="text" name="where" placeholder="<?php echo esc_attr( $f( 'search_location_placeholder' ) ); ?>">
+					</label>
+					<button class="btn btn-pink" type="submit"><?php echo esc_html( $f( 'search_button' ) ); ?></button>
+				</form>
+
+				<p class="quick">
+					<?php foreach ( affinity_recruitment_filter_terms( 'sector' ) as $term ) : ?>
+						<a href="<?php echo esc_url( add_query_arg( 'sector', $term->slug, $jobs_url ) ); ?>"><?php echo esc_html( $term->name ); ?></a>
+					<?php endforeach; ?>
+					<?php if ( $f( 'quick_remote_label' ) ) : ?>
+						<a href="<?php echo esc_url( add_query_arg( 'work_style', 'remote', $jobs_url ) ); ?>"><?php echo esc_html( $f( 'quick_remote_label' ) ); ?></a>
+					<?php endif; ?>
+				</p>
 			</div>
+
+			<?php if ( $pinned ) : ?>
+				<aside class="pinned"<?php echo $f( 'pinned_heading' ) ? ' aria-labelledby="pinned-heading"' : ''; ?>>
+					<?php if ( $f( 'pinned_annotation' ) ) : ?>
+						<span class="anno" aria-hidden="true"><?php echo esc_html( $f( 'pinned_annotation' ) ); ?><svg viewBox="0 0 70 40" fill="none" focusable="false"><path d="M4 6c18 2 40 10 58 28m0 0-12-2m12 2-2-12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+					<?php endif; ?>
+					<?php if ( $f( 'pinned_heading' ) ) : ?>
+						<h2 id="pinned-heading"><?php echo esc_html( $f( 'pinned_heading' ) ); ?></h2>
+					<?php endif; ?>
+					<p class="big"><?php echo esc_html( $pinned['title'] . ', ' . $short_salary( $pinned ) ); ?></p>
+					<p>
+						<?php
+						$place = trim( $pinned['location']['name'] . ( $pinned['work_style']['name'] && $pinned['work_style']['name'] !== $pinned['location']['name'] ? ', ' . strtolower( $pinned['work_style']['name'] ) : '' ) );
+						echo esc_html( implode( '. ', array_filter( array( $pinned['company_description'], $place ) ) ) . '.' );
+						if ( $pinned['reference'] && affinity_recruitment_copy( 'job_reference_label' ) ) {
+							echo ' <span class="nowrap">' . esc_html( str_replace( '{ref}', $pinned['reference'], affinity_recruitment_copy( 'job_reference_label' ) ) ) . '.</span>';
+						}
+						?>
+					</p>
+					<?php if ( $f( 'pinned_link' ) ) : ?>
+						<p class="read"><a href="<?php echo esc_url( $pinned['url'] ); ?>"><?php echo esc_html( $f( 'pinned_link' ) ); ?><span class="sr-only">: <?php echo esc_html( $pinned['title'] ); ?></span></a></p>
+					<?php endif; ?>
+				</aside>
+			<?php endif; ?>
 		</div>
 	</section>
 
-	<section class="section home-paths" id="paths">
+	<section class="board" aria-labelledby="board-heading">
 		<div class="wrap">
-			<div class="paths">
+			<div class="board-head">
+				<h2 id="board-heading"><?php echo esc_html( $f( 'jobs_heading' ) ); ?><svg viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><path d="M20 4v8M20 28v8M4 20h8M28 20h8M9 9l5 5M26 26l5 5M31 9l-5 5M14 26l-5 5" stroke="#FF7AB6" stroke-width="3.5" stroke-linecap="round"/></svg></h2>
+				<?php if ( $f( 'jobs_link' ) ) : ?>
+					<a href="<?php echo esc_url( $jobs_url ); ?>"><?php echo esc_html( str_replace( '{count}', number_format_i18n( $total ), $f( 'jobs_link' ) ) ); ?></a>
+				<?php endif; ?>
+			</div>
+			<div class="tickets">
 				<?php
-				$panels = array(
-					array(
-						'prefix' => 'candidate',
-						'class'  => 'cand',
-						'icon'   => 'rocket',
-						'button' => 'btn-white',
-						'deco'   => '<circle cx="50" cy="50" r="40" fill="none" stroke="#062B26" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round"/>',
-					),
-					array(
-						'prefix' => 'employer',
-						'class'  => 'emp',
-						'icon'   => 'team',
-						'button' => 'btn-teal',
-						'deco'   => '<rect x="15" y="15" width="70" height="70" rx="22" fill="none" stroke="#062B26" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round"/>',
-					),
-				);
-				foreach ( $panels as $panel ) :
-					$p      = $panel['prefix'];
-					$points = array_filter( array( $f( $p . '_point_1' ), $f( $p . '_point_2' ) ) );
-					if ( ! $f( $p . '_heading' ) && ! $f( $p . '_text' ) && ! $points && ! $f( $p . '_button' ) ) {
-						continue;
-					}
-					?>
-					<div class="path <?php echo esc_attr( $panel['class'] ); ?>">
-						<span class="ico" aria-hidden="true"><?php affinity_recruitment_icon( $panel['icon'] ); ?></span>
-						<?php if ( $f( $p . '_heading' ) ) : ?>
-							<h3><?php echo esc_html( $f( $p . '_heading' ) ); ?></h3>
-						<?php endif; ?>
-						<?php if ( $f( $p . '_text' ) ) : ?>
-							<p><?php echo esc_html( $f( $p . '_text' ) ); ?></p>
-						<?php endif; ?>
-						<?php if ( $points ) : ?>
-							<ul>
-								<?php foreach ( $points as $point ) : ?>
-									<li><span class="tick"><?php affinity_recruitment_icon( 'check' ); ?></span><?php echo esc_html( $point ); ?></li>
-								<?php endforeach; ?>
-							</ul>
-						<?php endif; ?>
-						<?php if ( $f( $p . '_button' ) ) : ?>
-							<a class="btn <?php echo esc_attr( $panel['button'] ); ?>" href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $f( $p . '_button' ) ); ?> <?php affinity_recruitment_icon( 'arrow' ); ?></a>
-						<?php endif; ?>
-						<svg class="deco" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><?php echo $panel['deco']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG defined above. ?></svg>
-					</div>
-				<?php endforeach; ?>
+				foreach ( $board as $index => $job ) {
+					$note = $soonest && $job['id'] === $soonest['id'] && $f( 'board_closing_label' )
+						? str_replace( '{date}', date_i18n( 'j F', strtotime( $job['closing_date'] ) ), $f( 'board_closing_label' ) )
+						: '';
+					get_template_part(
+						'template-parts/job-card',
+						null,
+						array(
+							'job'         => $job,
+							'class'       => 't' . ( $index + 1 ),
+							'note'        => $note,
+							'period_year' => $f( 'salary_year_label' ),
+							'period_day'  => $f( 'salary_day_label' ),
+						)
+					);
+				}
+				?>
 			</div>
 		</div>
 	</section>
 
-	<?php
-	$stats = array();
-	for ( $i = 1; $i <= 4; $i++ ) {
-		if ( $f( "stat_{$i}_figure" ) || $f( "stat_{$i}_label" ) ) {
-			$stats[] = array( $f( "stat_{$i}_figure" ), $f( "stat_{$i}_label" ) );
-		}
-	}
-	if ( $stats ) :
-		?>
-		<section class="stats">
-			<div class="wrap stats-grid">
-				<?php foreach ( $stats as $stat ) : ?>
-					<div class="stat">
-						<?php if ( $stat[0] ) : ?><strong><?php echo esc_html( $stat[0] ); ?></strong><?php endif; ?>
-						<?php if ( $stat[1] ) : ?><span><?php echo esc_html( $stat[1] ); ?></span><?php endif; ?>
-					</div>
-				<?php endforeach; ?>
+	<?php if ( $f( 'stat_1_figure' ) || $figures ) : ?>
+		<section class="proof" aria-label="<?php echo esc_attr( $f( 'proof_label' ) ); ?>">
+			<div class="wrap">
+				<div>
+					<?php if ( $f( 'stat_1_figure' ) ) : ?>
+						<p class="huge count"><?php echo esc_html( $f( 'stat_1_figure' ) ); ?></p>
+					<?php endif; ?>
+					<?php if ( $f( 'stat_1_label' ) ) : ?>
+						<p><?php echo esc_html( $f( 'stat_1_label' ) ); ?></p>
+					<?php endif; ?>
+				</div>
+				<div>
+					<?php if ( $figures ) : ?>
+						<ul>
+							<?php foreach ( $figures as $figure ) : ?>
+								<li><b class="count"><?php echo esc_html( $figure[0] ); ?></b><span><?php echo esc_html( $figure[1] ); ?></span></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+					<?php if ( $f( 'proof_quote' ) ) : ?>
+						<blockquote><p>"<?php echo esc_html( $f( 'proof_quote' ) ); ?>"</p><?php if ( $f( 'proof_cite' ) ) : ?><cite><?php echo esc_html( $f( 'proof_cite' ) ); ?></cite><?php endif; ?></blockquote>
+					<?php endif; ?>
+				</div>
 			</div>
 		</section>
 	<?php endif; ?>
 
-	<section class="cta">
-		<div class="wrap">
-			<div class="cta-box">
-				<svg class="dots" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="#13665B"><circle cx="20" cy="20" r="5"/><circle cx="45" cy="20" r="5"/><circle cx="70" cy="20" r="5"/><circle cx="20" cy="45" r="5"/><circle cx="45" cy="45" r="5"/><circle cx="70" cy="45" r="5"/><circle cx="20" cy="70" r="5"/><circle cx="45" cy="70" r="5"/><circle cx="70" cy="70" r="5"/></g></svg>
-				<span class="sq" aria-hidden="true"></span>
-				<?php if ( $f( 'closing_heading' ) ) : ?>
-					<h2><?php echo esc_html( $f( 'closing_heading' ) ); ?></h2>
-				<?php endif; ?>
-				<?php if ( $f( 'closing_text' ) ) : ?>
-					<p><?php echo esc_html( $f( 'closing_text' ) ); ?></p>
-				<?php endif; ?>
-				<?php if ( $f( 'closing_primary_button' ) || $f( 'closing_secondary_button' ) ) : ?>
-					<div class="actions">
-						<?php if ( $f( 'closing_primary_button' ) ) : ?>
-							<a class="btn btn-pink" href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $f( 'closing_primary_button' ) ); ?></a>
+	<?php $consultants = affinity_recruitment_consultants(); ?>
+	<?php if ( $consultants ) : ?>
+		<section class="team" id="team" aria-labelledby="team-heading">
+			<div class="wrap">
+				<div class="team-head">
+					<div>
+						<?php if ( $f( 'team_eyebrow' ) ) : ?>
+							<p class="eyebrow"><?php echo esc_html( $f( 'team_eyebrow' ) ); ?></p>
 						<?php endif; ?>
-						<?php if ( $f( 'closing_secondary_button' ) ) : ?>
-							<a class="btn btn-white" href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $f( 'closing_secondary_button' ) ); ?></a>
+						<h2 id="team-heading"><?php echo esc_html( $f( 'team_heading' ) ); ?></h2>
+					</div>
+					<div>
+						<?php if ( $f( 'team_intro' ) ) : ?>
+							<p><?php echo esc_html( $f( 'team_intro' ) ); ?></p>
+						<?php endif; ?>
+						<?php if ( $f( 'founder_name' ) ) : ?>
+							<p class="sig">
+								<svg viewBox="0 0 120 40" fill="none" aria-hidden="true" focusable="false"><path d="M4 28c8-14 14-22 18-18s-8 18-2 18 10-16 16-14-2 12 4 12 8-10 14-10 2 8 8 8 10-6 16-8 14 2 34-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+								<span><b><?php echo esc_html( $f( 'founder_name' ) ); ?></b><?php if ( $f( 'founder_role' ) ) : ?><br><?php echo esc_html( $f( 'founder_role' ) ); ?><?php endif; ?></span>
+							</p>
 						<?php endif; ?>
 					</div>
+				</div>
+				<ul class="people">
+					<?php foreach ( $consultants as $person ) : ?>
+						<li id="<?php echo esc_attr( $person['anchor'] ); ?>">
+							<?php affinity_recruitment_portrait( $person['slug'] ); ?>
+							<span class="area"><?php echo esc_html( $person['sector'] ); ?></span>
+							<h3><?php echo esc_html( $person['name'] ); ?></h3>
+							<p><?php echo esc_html( $person['specialism'] ); ?><?php if ( $person['ext'] && $f( 'team_ext_label' ) ) : ?> <span class="nowrap"><?php echo esc_html( str_replace( '{ext}', $person['ext'], $f( 'team_ext_label' ) ) ); ?></span><?php endif; ?></p>
+							<a class="live" href="<?php echo esc_url( $person['jobs_url'] ); ?>"><?php echo esc_html( affinity_recruitment_live_roles_text( $person['count'] ) ); ?><span class="sr-only"> (<?php echo esc_html( $person['sector'] ); ?>)</span></a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<?php get_template_part( 'template-parts/testimonial', null, array( 'heading_id' => 'quote-heading' ) ); ?>
+
+	<?php if ( $steps ) : ?>
+		<section class="week" aria-labelledby="week-heading">
+			<div class="wrap">
+				<?php if ( $f( 'process_eyebrow' ) ) : ?>
+					<p class="eyebrow"><?php echo esc_html( $f( 'process_eyebrow' ) ); ?></p>
+				<?php endif; ?>
+				<h2 id="week-heading"><?php echo esc_html( $f( 'process_heading' ) ); ?></h2>
+				<?php if ( $f( 'process_intro' ) ) : ?>
+					<p class="week-intro"><?php echo esc_html( $f( 'process_intro' ) ); ?></p>
+				<?php endif; ?>
+				<?php // role="list" keeps list semantics in Safari, which drops them with list-style: none. ?>
+				<ol class="days" role="list">
+					<?php foreach ( $steps as $step ) : ?>
+						<li>
+							<?php if ( $step[0] ) : ?><span class="when"><?php echo esc_html( $step[0] ); ?></span><?php endif; ?>
+							<h3><?php echo esc_html( $step[1] ); ?></h3>
+							<p><?php echo esc_html( $step[2] ); ?></p>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( $f( 'visit_heading' ) ) : ?>
+		<section class="visit" aria-labelledby="visit-heading">
+			<div class="wrap">
+				<div>
+					<?php if ( $f( 'visit_eyebrow' ) ) : ?>
+						<p class="eyebrow"><?php echo esc_html( $f( 'visit_eyebrow' ) ); ?></p>
+					<?php endif; ?>
+					<h2 id="visit-heading"><?php echo esc_html( $f( 'visit_heading' ) ); ?></h2>
+					<?php $address = affinity_recruitment_lines( $contact( 'office_address' ) ); ?>
+					<?php if ( $address ) : ?>
+						<address><?php echo implode( '<br>', array_map( 'esc_html', $address ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each line escaped. ?></address>
+					<?php endif; ?>
+					<?php if ( $contact( 'office_directions' ) ) : ?>
+						<p><?php echo esc_html( $contact( 'office_directions' ) ); ?></p>
+					<?php endif; ?>
+					<?php $hours = affinity_recruitment_lines( $contact( 'hours' ) ); ?>
+					<?php if ( $hours ) : ?>
+						<ul class="hours">
+							<?php foreach ( $hours as $line ) : ?>
+								<li><?php echo esc_html( $line ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</div>
+				<?php get_template_part( 'template-parts/office-map' ); ?>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<section class="two">
+		<div class="wrap">
+			<div>
+				<h2><?php echo esc_html( $f( 'candidate_heading' ) ); ?></h2>
+				<p><?php echo esc_html( $f( 'candidate_text' ) ); ?></p>
+				<?php if ( $f( 'candidate_button' ) ) : ?>
+					<a class="btn btn-pink" href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $f( 'candidate_button' ) ); ?></a>
+				<?php endif; ?>
+			</div>
+			<div class="rule" aria-hidden="true"></div>
+			<div>
+				<h2><?php echo esc_html( $f( 'employer_heading' ) ); ?></h2>
+				<p><?php echo esc_html( $f( 'employer_text' ) ); ?></p>
+				<?php if ( $f( 'employer_button' ) ) : ?>
+					<a class="btn btn-teal" href="<?php echo esc_url( $contact_url ); ?>"><?php echo esc_html( $f( 'employer_button' ) ); ?></a>
 				<?php endif; ?>
 			</div>
 		</div>

@@ -65,45 +65,48 @@ while ( have_posts() ) :
 	?>
 
 	<main id="main" class="job-page">
-		<section class="hero hero-small hero-job has-blobs">
-			<svg class="blob blob-pink" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path fill="#FF7AB6" d="M43.6,-58.9C55.5,-50.9,63.2,-36.4,68.3,-20.6C73.4,-4.8,75.8,12.3,70.1,26.3C64.4,40.3,50.7,51.2,35.6,59.7C20.5,68.2,4,74.4,-13.4,73.6C-30.8,72.7,-49.2,64.8,-60.4,51C-71.6,37.2,-75.6,17.5,-73.1,-0.9C-70.6,-19.3,-61.5,-36.5,-48.2,-44.6C-34.9,-52.7,-17.5,-51.8,-0.3,-51.4C16.8,-51,31.7,-66.9,43.6,-58.9Z" transform="translate(100 100)"/></svg>
-			<svg class="blob blob-square" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="10" y="10" width="80" height="80" rx="26" fill="#13665B" transform="rotate(20 50 50)"/></svg>
+		<section class="hero hero-small hero-job">
 			<div class="wrap">
 				<?php if ( $c( 'job_back_link' ) ) : ?>
 					<a class="back-link" href="<?php echo esc_url( $jobs_url ); ?>"><?php affinity_recruitment_icon( 'arrow', 'flip' ); ?><?php echo esc_html( $c( 'job_back_link' ) ); ?></a>
 				<?php endif; ?>
-				<h1><?php echo esc_html( $job['title'] ); ?></h1>
+				<h1>
+					<?php $ref_line = implode( ' · ', array_filter( array( $job['reference'], $job['sector']['name'] ) ) ); ?>
+					<?php if ( $ref_line ) : ?>
+						<span class="small"><?php echo esc_html( $ref_line ); ?></span>
+					<?php endif; ?>
+					<?php echo esc_html( $job['title'] ); ?>
+				</h1>
 				<?php if ( $job['company_description'] ) : ?>
 					<p class="lede"><?php echo esc_html( $job['company_description'] ); ?></p>
 				<?php endif; ?>
 				<?php if ( $salary ) : ?>
-					<p class="salary salary-lg"><?php echo esc_html( $salary ); ?><?php if ( $period ) : ?> <small><?php echo esc_html( $period ); ?></small><?php endif; ?></p>
+					<p class="pay pay-lg"><?php echo esc_html( $salary ); ?><?php if ( $period ) : ?> <small><?php echo esc_html( $period ); ?></small><?php endif; ?></p>
 				<?php endif; ?>
 			</div>
 		</section>
-		<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60V20c120 20 240 30 360 20S600 0 720 0s240 30 360 30 240-20 360-20v50Z" fill="#F3F8F4"/></svg>
 
 		<div class="section job-body">
 			<div class="wrap job-layout">
 				<article class="job-main">
-					<ul class="pills facts">
+					<ul class="facts">
 						<?php if ( $job['sector']['name'] ) : ?>
-							<li class="pill sec"><?php affinity_recruitment_icon( affinity_recruitment_sector_icon( $job['sector']['slug'] ) ); ?><?php echo esc_html( $job['sector']['name'] ); ?></li>
+							<li><?php affinity_recruitment_icon( affinity_recruitment_sector_icon( $job['sector']['slug'] ) ); ?><?php echo esc_html( $job['sector']['name'] ); ?></li>
 						<?php endif; ?>
 						<?php if ( $job['location']['name'] ) : ?>
-							<li class="pill loc"><?php affinity_recruitment_icon( 'pin' ); ?><?php echo esc_html( $job['location']['name'] ); ?></li>
+							<li><?php affinity_recruitment_icon( 'pin' ); ?><?php echo esc_html( $job['location']['name'] ); ?></li>
 						<?php endif; ?>
 						<?php if ( $job['contract_type']['name'] ) : ?>
-							<li class="pill ct"><?php echo esc_html( $job['contract_type']['name'] ); ?></li>
+							<li><?php echo esc_html( $job['contract_type']['name'] ); ?></li>
 						<?php endif; ?>
-						<?php if ( $job['work_style']['name'] ) : ?>
-							<li class="pill ws"><?php echo esc_html( $job['work_style']['name'] ); ?></li>
+						<?php if ( $job['work_style']['name'] && $job['work_style']['name'] !== $job['location']['name'] ) : ?>
+							<li><?php echo esc_html( $job['work_style']['name'] ); ?></li>
 						<?php endif; ?>
 						<?php if ( $closing && $c( 'job_closing_label' ) ) : ?>
-							<li class="pill date"><?php affinity_recruitment_icon( 'calendar' ); ?><?php echo esc_html( str_replace( '{date}', $closing, $c( 'job_closing_label' ) ) ); ?></li>
+							<li><?php affinity_recruitment_icon( 'calendar' ); ?><?php echo esc_html( str_replace( '{date}', $closing, $c( 'job_closing_label' ) ) ); ?></li>
 						<?php endif; ?>
 						<?php if ( $job['reference'] && $c( 'job_reference_label' ) ) : ?>
-							<li class="pill ref"><?php echo esc_html( str_replace( '{ref}', $job['reference'], $c( 'job_reference_label' ) ) ); ?></li>
+							<li><?php echo esc_html( str_replace( '{ref}', $job['reference'], $c( 'job_reference_label' ) ) ); ?></li>
 						<?php endif; ?>
 					</ul>
 
@@ -133,6 +136,24 @@ while ( have_posts() ) :
 							</ul>
 						</section>
 					<?php endforeach; ?>
+
+					<?php $consultant = affinity_recruitment_consultants()[ $job['sector']['slug'] ] ?? null; ?>
+					<?php if ( $consultant ) : ?>
+						<section class="consultant" aria-labelledby="consultant-heading">
+							<?php affinity_recruitment_portrait( $consultant['slug'] ); ?>
+							<div>
+								<h2 id="consultant-heading"><?php echo esc_html( $c( 'consultant_job_heading' ) ); ?></h2>
+								<p class="consultant-name"><a href="<?php echo esc_url( home_url( '/#' . $consultant['anchor'] ) ); ?>"><?php echo esc_html( $consultant['name'] ); ?></a></p>
+								<p>
+									<?php echo esc_html( $consultant['sector'] ); ?>
+									<?php if ( $consultant['ext'] && $c( 'team_ext_label' ) ) : ?>
+										· <?php echo esc_html( str_replace( '{ext}', $consultant['ext'], $c( 'team_ext_label' ) ) ); ?>
+									<?php endif; ?>
+								</p>
+								<a class="live" href="<?php echo esc_url( $consultant['jobs_url'] ); ?>"><?php echo esc_html( affinity_recruitment_live_roles_text( $consultant['count'] ) ); ?><span class="sr-only"> (<?php echo esc_html( $consultant['sector'] ); ?>)</span></a>
+							</div>
+						</section>
+					<?php endif; ?>
 
 					<section class="apply-card form-card" id="apply" aria-labelledby="apply-heading">
 						<h2 id="apply-heading"><?php echo esc_html( $c( 'job_apply_heading' ) ); ?></h2>
@@ -191,10 +212,10 @@ while ( have_posts() ) :
 				</article>
 
 				<aside class="job-side">
-					<div class="side-card">
+					<div class="side-card note-card">
 						<p class="side-title"><?php echo esc_html( $job['title'] ); ?></p>
 						<?php if ( $salary ) : ?>
-							<p class="salary"><?php echo esc_html( $salary ); ?><?php if ( $period ) : ?> <small><?php echo esc_html( $period ); ?></small><?php endif; ?></p>
+							<p class="pay"><?php echo esc_html( $salary ); ?><?php if ( $period ) : ?> <small><?php echo esc_html( $period ); ?></small><?php endif; ?></p>
 						<?php endif; ?>
 						<?php if ( $closing && $c( 'job_closing_label' ) ) : ?>
 							<p class="side-closing"><?php affinity_recruitment_icon( 'calendar' ); ?><?php echo esc_html( str_replace( '{date}', $closing, $c( 'job_closing_label' ) ) ); ?></p>
@@ -232,7 +253,6 @@ while ( have_posts() ) :
 								null,
 								array(
 									'job'           => $related_job,
-									'index'         => $index,
 									'period_year'   => $c( 'salary_year_label' ),
 									'period_day'    => $c( 'salary_day_label' ),
 									'closing_label' => $c( 'jobs_closing_label' ),

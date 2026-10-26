@@ -57,20 +57,27 @@
 	// Scroll reveal. Items already on screen when the page loads are left alone, so nothing flickers.
 	var targets = document.querySelectorAll([
 		'main .section-head',
-		'.job',
-		'.path',
-		'.stat',
+		'.board-head',
+		// Not the jobs grid: 24 tickets that the filters reshuffle, and the cost showed in mobile TBT.
+		'.board .ticket',
+		'.related-grid .ticket',
+		'.proof .wrap > div',
+		'.team-head',
+		'.people li',
+		'.quote figure',
+		'.days li',
+		'.visit .wrap > *',
+		'.two .wrap > div',
 		'.cta-box',
 		'.fact',
 		'.who-head',
 		'.area-card',
 		'.timeline-step',
-		'.testimonial',
 		'.panel',
 		'.form-card',
+		'.consultant',
 		'.contact-details .detail',
 		'.job-section',
-		'.side-card',
 		'.notfound-links'
 	].join(','));
 
@@ -115,7 +122,7 @@
 		start.observe(el);
 	});
 
-	// Stat count-up: "1,400+", "19 days", "92%" keep their text around the number.
+	// Figure count-up: "1,412", "19 days", "92%" keep their text around the number.
 	var duration = 1800;
 
 	function format(value, decimals, grouped) {
@@ -185,7 +192,7 @@
 		});
 	}, { threshold: 0.6 });
 
-	document.querySelectorAll('.stat strong, .fact strong').forEach(function (el) {
+	document.querySelectorAll('.count, .fact strong').forEach(function (el) {
 		var start = countUp(el);
 		if (start) {
 			el.countStart = start;

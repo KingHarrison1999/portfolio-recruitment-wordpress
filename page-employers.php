@@ -42,10 +42,7 @@ while ( have_posts() ) :
 	?>
 
 	<main id="main" class="employers-page">
-		<section class="hero hero-small has-blobs">
-			<svg class="blob blob-pink" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path fill="#FF7AB6" d="M43.6,-58.9C55.5,-50.9,63.2,-36.4,68.3,-20.6C73.4,-4.8,75.8,12.3,70.1,26.3C64.4,40.3,50.7,51.2,35.6,59.7C20.5,68.2,4,74.4,-13.4,73.6C-30.8,72.7,-49.2,64.8,-60.4,51C-71.6,37.2,-75.6,17.5,-73.1,-0.9C-70.6,-19.3,-61.5,-36.5,-48.2,-44.6C-34.9,-52.7,-17.5,-51.8,-0.3,-51.4C16.8,-51,31.7,-66.9,43.6,-58.9Z" transform="translate(100 100)"/></svg>
-			<svg class="blob blob-mint" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="46" fill="#BFF0DC"/></svg>
-			<svg class="blob blob-square" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="10" y="10" width="80" height="80" rx="26" fill="#13665B" transform="rotate(20 50 50)"/></svg>
+		<section class="hero hero-small">
 			<div class="wrap">
 				<?php if ( $f( 'hero_headline' ) ) : ?>
 					<h1><?php echo esc_html( $f( 'hero_headline' ) ); ?></h1>
@@ -58,7 +55,6 @@ while ( have_posts() ) :
 				<?php endif; ?>
 			</div>
 		</section>
-		<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60V20c120 20 240 30 360 20S600 0 720 0s240 30 360 30 240-20 360-20v50Z" fill="#F3F8F4"/></svg>
 
 		<?php if ( $stats ) : ?>
 			<section class="fact-strip" aria-label="<?php esc_attr_e( 'Affinity Talent in numbers', 'affinity-recruitment' ); ?>">
@@ -104,6 +100,14 @@ while ( have_posts() ) :
 									<?php if ( $area['roles'] ) : ?>
 										<p><?php echo esc_html( $area['roles'] ); ?></p>
 									<?php endif; ?>
+									<?php $consultant = affinity_recruitment_consultants()[ sanitize_title( $area['name'] ) ] ?? null; ?>
+									<?php if ( $consultant ) : ?>
+										<p class="area-person">
+											<?php affinity_recruitment_portrait( $consultant['slug'] ); ?>
+											<span><a href="<?php echo esc_url( home_url( '/#' . $consultant['anchor'] ) ); ?>"><?php echo esc_html( $consultant['name'] ); ?></a><?php if ( $consultant['ext'] && affinity_recruitment_copy( 'team_ext_label' ) ) : ?><br><?php echo esc_html( str_replace( '{ext}', $consultant['ext'], affinity_recruitment_copy( 'team_ext_label' ) ) ); ?><?php endif; ?></span>
+										</p>
+										<a class="live" href="<?php echo esc_url( $consultant['jobs_url'] ); ?>"><?php echo esc_html( affinity_recruitment_live_roles_text( $consultant['count'] ) ); ?><span class="sr-only"> (<?php echo esc_html( $consultant['sector'] ); ?>)</span></a>
+									<?php endif; ?>
 								</li>
 							<?php endforeach; ?>
 						</ul>
@@ -138,34 +142,9 @@ while ( have_posts() ) :
 					<?php endif; ?>
 				</div>
 			</section>
-			<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60V20c120 20 240 30 360 20S600 0 720 0s240 30 360 30 240-20 360-20v50Z" fill="#F3F8F4"/></svg>
 		<?php endif; ?>
 
-		<?php if ( $f( 'testimonial_quote' ) ) : ?>
-			<section class="section testimonial-section"<?php echo $f( 'testimonial_heading' ) ? ' aria-labelledby="testimonial-heading"' : ''; ?>>
-				<div class="wrap">
-					<?php if ( $f( 'testimonial_heading' ) ) : ?>
-						<h2 id="testimonial-heading" class="sr-only"><?php echo esc_html( $f( 'testimonial_heading' ) ); ?></h2>
-					<?php endif; ?>
-					<figure class="testimonial">
-						<svg class="testimonial-mark" viewBox="0 0 48 40" aria-hidden="true" focusable="false"><path d="M0 40V24C0 10 7 2 20 0l2 6c-7 2-11 7-11 14h9v20Zm26 0V24C26 10 33 2 46 0l2 6c-7 2-11 7-11 14h9v20Z"/></svg>
-						<blockquote>
-							<p><?php echo esc_html( $f( 'testimonial_quote' ) ); ?></p>
-						</blockquote>
-						<?php if ( $f( 'testimonial_name' ) || $f( 'testimonial_role' ) ) : ?>
-							<figcaption>
-								<?php if ( $f( 'testimonial_name' ) ) : ?>
-									<strong><?php echo esc_html( $f( 'testimonial_name' ) ); ?></strong>
-								<?php endif; ?>
-								<?php if ( $f( 'testimonial_role' ) ) : ?>
-									<span><?php echo esc_html( $f( 'testimonial_role' ) ); ?></span>
-								<?php endif; ?>
-							</figcaption>
-						<?php endif; ?>
-					</figure>
-				</div>
-			</section>
-		<?php endif; ?>
+		<?php get_template_part( 'template-parts/testimonial', null, array( 'heading_id' => 'testimonial-heading' ) ); ?>
 
 		<?php if ( $different || $fees || $f( 'different_heading' ) || $f( 'fees_heading' ) ) : ?>
 			<section class="section panels-section">
@@ -191,7 +170,6 @@ while ( have_posts() ) :
 									<?php endforeach; ?>
 								</ul>
 							<?php endif; ?>
-							<svg class="deco" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="#062B26" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round"/></svg>
 						</div>
 					<?php endif; ?>
 
@@ -221,7 +199,6 @@ while ( have_posts() ) :
 							<?php if ( $f( 'fees_note' ) ) : ?>
 								<p class="fees-note"><?php affinity_recruitment_icon( 'check' ); ?><?php echo esc_html( $f( 'fees_note' ) ); ?></p>
 							<?php endif; ?>
-							<svg class="deco" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="15" y="15" width="70" height="70" rx="22" fill="none" stroke="#062B26" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round"/></svg>
 						</div>
 					<?php endif; ?>
 				</div>
@@ -232,8 +209,6 @@ while ( have_posts() ) :
 			<section class="cta">
 				<div class="wrap">
 					<div class="cta-box">
-						<svg class="dots" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="#13665B"><circle cx="20" cy="20" r="5"/><circle cx="45" cy="20" r="5"/><circle cx="70" cy="20" r="5"/><circle cx="20" cy="45" r="5"/><circle cx="45" cy="45" r="5"/><circle cx="70" cy="45" r="5"/><circle cx="20" cy="70" r="5"/><circle cx="45" cy="70" r="5"/><circle cx="70" cy="70" r="5"/></g></svg>
-						<span class="sq" aria-hidden="true"></span>
 						<?php if ( $f( 'cta_heading' ) ) : ?>
 							<h2><?php echo esc_html( $f( 'cta_heading' ) ); ?></h2>
 						<?php endif; ?>

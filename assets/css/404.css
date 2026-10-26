@@ -1,6 +1,4 @@
 /* 404 page only. */
 
-.notfound-page { padding-bottom: var(--s-48); }
-.notfound-page .search { margin-top: var(--s-32); max-width: 720px; }
+.notfound-page .hero { padding-bottom: var(--s-88); }
 .notfound-links { display: flex; flex-wrap: wrap; gap: var(--s-14); margin-top: var(--s-28); }
-.notfound-page .blob-mint { left: auto; right: 16%; bottom: 70px; }

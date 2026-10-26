@@ -5,17 +5,27 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
 ## About Affinity Talent
 
 - A London recruitment agency for marketing, creative, content, digital and data roles across the UK.
-- Founded in 2016.
+- Founded in March 2016 by Ruth Adeyemi, an ex-agency marketing lead.
 - Recruits for permanent, contract and freelance roles, from executive level to heads of department.
 - Sectors: Marketing, Creative, Content, Digital, Data.
 - Job locations include London, Manchester, Birmingham, Leeds, Bristol, Edinburgh and fully remote roles.
 - Work styles: remote, hybrid and office.
-- Key figures: 1,400+ placements since 2016, 19 days average from brief to accepted offer, 92% of permanent hires still in post after 12 months, 340 employers recruited for.
+- Key figures: 1,412 placements since March 2016, 19 days average from brief to accepted offer, 92% of permanent hires still in post after 12 months, 337 employers recruited for, from 10-person studios to national retailers.
 - This is a demo portfolio site. The business is fictional and the forms do not send anything.
+
+## Consultants
+
+Each consultant covers one sector, and the consultant who takes a brief is the one who fills it. Every job is handled by the consultant for its sector. Call +44 20 7946 0321 and ask for the extension.
+
+- Daniel Osei, Marketing (ext. 201): performance, brand, CRM and lifecycle, product marketing, partnerships.
+- Hannah Reid, Creative (ext. 202): design, art direction, motion and creative leadership.
+- Grace Mensah, Content (ext. 203): copywriting, editorial, content strategy, SEO content and social.
+- Tom Pryce, Digital (ext. 204): UX and product design, product management and digital project management.
+- Aisha Malik, Data (ext. 205): marketing analytics, analytics engineering, insight and measurement.
 
 ## Contact details
 
-- Address: Studio 4, 18 Fennimore Yard, Shoreditch, London EC2A 4TQ (five minutes' walk from Old Street station)
+- Address: Studio 4, 18 Fennimore Yard, Shoreditch, London EC2A 4TQ (up the stairs, five minutes' walk from Old Street station)
 - Phone: +44 20 7946 0321
 - General and candidate email: hello@affinitytalent.co.uk
 - Employer email: hiring@affinitytalent.co.uk
@@ -55,7 +65,7 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
 ### Who we work with
 - In-house marketing teams, creative and digital agencies, and start-ups and scale-ups. Clients range from 10-person studios to national retailers and financial services groups.
 - Most employer placements are in London, Manchester and Bristol, plus remote roles across the UK.
-- Employers get a shortlist 4 days after the brief on average. We've recruited for 340 client teams since 2016.
+- Employers get a shortlist 4 days after the brief on average. We've recruited for 337 client teams since March 2016.
 
 ### Process
 1. **Brief:** a specialist consultant calls within one working day and sends a written brief with salary or day rate advice.
@@ -118,4 +128,10 @@ Facts for the Affinity Talent chatbot. Everything here matches home.md, jobs.md,
     Monday to Thursday 8:30am to 6pm, and Friday 8:30am to 5pm. We're closed at weekends and on bank holidays.
 
 15. **Where is your office?**
-    Studio 4, 18 Fennimore Yard, Shoreditch, London EC2A 4TQ, five minutes' walk from Old Street station.
+    Studio 4, 18 Fennimore Yard, Shoreditch, London EC2A 4TQ, up the stairs and five minutes' walk from Old Street station.
+
+16. **Who will I speak to?**
+    The consultant for your sector: Daniel Osei (Marketing, ext. 201), Hannah Reid (Creative, ext. 202), Grace Mensah (Content, ext. 203), Tom Pryce (Digital, ext. 204) or Aisha Malik (Data, ext. 205).
+
+17. **Who founded Affinity Talent?**
+    Ruth Adeyemi, an ex-agency marketing lead, in March 2016.

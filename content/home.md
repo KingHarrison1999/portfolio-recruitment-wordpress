@@ -1,16 +1,14 @@
 # Home
 
+Sections in page order: hero with a pinned job, new this week, numbers, consultants, testimonial (from the For Employers page), process, visit us, closing cards. Job counts, the board and the pinned job come from the live jobs.
+
 ## Hero
 
-**Chip:** Marketing, creative and digital recruitment
-
-**Headline:** Marketing, creative and digital people, placed properly.
-**Highlighted word:** properly
+**Small line:** Marketing, creative and digital people,
+**Headline:** placed properly.
+**Pink words:** properly.
 
 **Subline:** We're a London recruitment agency that fills marketing, creative, content, digital and data roles across the UK. We take fewer briefs and see them through.
-
-**Primary button:** Browse jobs
-**Secondary button:** Hire with us
 
 **Search keyword label:** Keyword
 **Search keyword placeholder:** Job title, skill or keyword
@@ -19,42 +17,90 @@
 **Search button:** Find jobs
 **Remote quick link:** Remote only
 
-## Intro
+## Pinned job
 
-Affinity Talent started in 2016 with a simple idea: recruiters who understand the work make better matches. Our consultants have run campaigns, built brands, written copy and shipped products, so they know what a good portfolio looks like and what a role needs. We work with in-house teams, agencies and start-ups from Edinburgh to Bristol, and with the people who make their work happen.
+**Job reference:** AT-1056 (Marketing Director)
+**Heading:** Hiring this week
+**Hand-written note:** pinned up this morning
+**Link:** Read the brief
 
-## Stats
-
-| Figure | Label |
-| --- | --- |
-| 1,400+ | Placements made since 2016 |
-| 19 days | Average time from brief to accepted offer |
-| 92% | Permanent hires still in post after 12 months |
-| 340 | Employers we've recruited for across the UK |
-
-## Why work with us
-
-### We know the work
-Every consultant specialises in one area, such as performance marketing, design or data. They can talk through your portfolio or your brief in detail on the first call.
-
-### Shortlists you'll actually read
-Employers get three to five candidates within five working days, each with a written note on why they fit. No CV dumps.
-
-### Straight answers, both ways
-Candidates hear back after every stage, including when it's a no. Employers get honest advice on salary, timing and what the market will bear.
-
-## Latest jobs
+## New this week
 
 **Heading:** New this week
-**Subline:** A selection of roles we're recruiting for right now.
-**Tagline:** Latest jobs
-**Link:** See all jobs
+**Link:** All {count} live roles
+**Note on the job closing soonest:** closes {date}
 **Results text:** Showing {shown} of {total} live roles
 **Sort label:** Sort by
 **Sort options:** Newest first, Highest salary
 **Salary periods:** a year, a day
 
-## Job filters
+## Numbers
+
+| Figure | Label |
+| --- | --- |
+| 19 days | Average time from brief to accepted offer. |
+| 1,412 | placements since we opened in March 2016 |
+| 92% | of permanent hires still in post after 12 months |
+| 337 | employers we've recruited for, from 10-person studios to national retailers |
+
+**Short quote:** "Affinity sent us four people in five days, and we offered the job to the second one we met."
+**Credit:** Priya Lambert, Head of Marketing, a Manchester-based homeware retailer
+
+## Consultants
+
+**Eyebrow:** Who you'll talk to
+**Heading:** One specialist for each kind of work
+**Intro:** The consultant who takes your brief is the one who fills it. Each one covers a single area and knows the work, the tools and the going rates.
+**Founder:** Ruth Adeyemi, Founder, ex-agency marketing lead
+
+| Name | Sector | Specialism | Extension |
+| --- | --- | --- | --- |
+| Daniel Osei | Marketing | Performance, brand, CRM and lifecycle, product marketing, partnerships. | 201 |
+| Hannah Reid | Creative | Design, art direction, motion and creative leadership. | 202 |
+| Grace Mensah | Content | Copywriting, editorial, content strategy, SEO content and social. | 203 |
+| Tom Pryce | Digital | UX and product design, product management and digital project management. | 204 |
+| Aisha Malik | Data | Marketing analytics, analytics engineering, insight and measurement. | 205 |
+
+**Extension:** Ext. {ext}
+**Live roles link:** {count} live roles (one: {count} live role), counted from the published jobs in each sector
+**Single job page heading:** Your consultant for this role
+
+## Process
+
+**Eyebrow:** Our process
+**Heading:** What happens after you send a brief
+**Intro:** No packages, no tiers. This is the same week every client gets.
+
+### Day 1: Brief
+A consultant calls you within one working day. We spend 30 minutes on the role, the team and what good looks like, then send back a written brief and honest advice on salary or day rate.
+
+### Days 2 to 5: Search
+We go to our own network first, then search and approach people who aren't actively looking. You get three to five candidates, each with a short note on why they fit.
+
+### Week 2: Interview
+We arrange interviews and collect feedback from both sides within 24 hours. If the shortlist isn't right, we adjust the brief and go again at no extra cost.
+
+### Offer, then 3 months: Offer and onboarding
+We manage the offer and keep in touch with your new hire before they start. After they join, we check in at one week, one month and three months.
+
+## Visit us
+
+**Eyebrow:** Come and see us
+**Heading:** Studio 4, up the stairs
+**Address, directions and hours:** from contact.md
+**Map labels:** Old Street, Fennimore Yard, 5 min walk
+
+## Closing cards
+
+### Looking for your next role?
+Apply for a live job or register with us so we can bring you roles before they're advertised. It never costs you anything, and you'll hear back after every stage, even a no.
+**Button:** Register with us
+
+### Got a role to fill?
+Tell us what you need and a specialist consultant will call you within one working day. Three to five candidates in five working days. You only pay if you hire.
+**Button:** Start a brief
+
+## Job filters (Jobs page)
 
 **Panel title:** Filters
 **Count:** {count} jobs (one: {count} job)
@@ -69,29 +115,6 @@ Candidates hear back after every stage, including when it's a no. Employers get 
 **Salary slider labels:** Minimum salary, Maximum salary
 **Button:** Show {count} jobs (one: Show {count} job)
 **Clear link:** Clear all
-
-## Employer call to action
-
-**Heading:** Got a role to fill?
-**Text:** Tell us what you need and a specialist consultant will call you within one working day. You only pay if you hire.
-**Point 1:** Three to five candidates in five working days
-**Point 2:** Honest advice on salary and timing
-**Button:** Start a brief
-
-## Candidate call to action
-
-**Heading:** Looking for your next role?
-**Text:** Apply for a live job or register with us so we can bring you roles before they're advertised. It never costs you anything.
-**Point 1:** Consultants who know the work
-**Point 2:** Feedback after every stage, even a no
-**Button:** Register with us
-
-## Closing call to action
-
-**Heading:** Hiring or looking? Let's talk.
-**Text:** Call +44 20 7946 0321 or send us a message. A specialist consultant will get back to you within one working day.
-**Primary button:** Register with us
-**Secondary button:** Get in touch
 
 ## Jobs page (/jobs/)
 

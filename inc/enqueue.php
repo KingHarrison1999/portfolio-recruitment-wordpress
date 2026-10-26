@@ -64,7 +64,7 @@ function affinity_recruitment_enqueue_assets() {
 
 	// Page-specific assets: [ stylesheet, scripts ] keyed by handle suffix, loaded only where needed.
 	$pages = array(
-		'home'       => array( is_front_page(), 'home.css', array( 'dropdown.js', 'home.js' ) ),
+		'home'       => array( is_front_page(), 'home.css', array() ),
 		'jobs'       => array( is_post_type_archive( 'job' ), 'jobs.css', array( 'dropdown.js', 'jobs-filter.js' ) ),
 		'single-job' => array( is_singular( 'job' ), 'single-job.css', array( 'demo-form.js', 'single-job.js' ) ),
 		'employers'  => array( is_page( 'for-employers' ), 'employers.css', array() ),

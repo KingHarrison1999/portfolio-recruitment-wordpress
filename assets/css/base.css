@@ -19,11 +19,10 @@ a { color: inherit; }
 img, svg { max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: var(--focus); outline-offset: 3px; }
-/* The pink-ink ring is under 3:1 against teal and pink (WCAG 2.2 focus contrast), so it turns
-   mint on teal surfaces and dark teal on pink ones. The white search card and cream CTA box sit on teal. */
-.site-header, .hero, .filters, .side-card, .stats, .cta, .process-band, .contact-details, .site-footer, .hk-footer, .chat-head { --focus: 3px solid var(--mint); }
-.search, .cta-box { --focus: 3px solid var(--pink-ink); }
-.path.cand, .panel-pink { --focus: 3px solid var(--teal-deep); }
+/* The pink-ink ring is under 3:1 against teal (WCAG 2.2 focus contrast), so it turns mint on
+   teal surfaces. The white search bar and the cream pinned note sit on teal and keep pink-ink. */
+.site-header, .hero, .filters, .filters-toggle, .week, .cta, .process-band, .contact-details, .site-footer, .hk-footer, .chat-head { --focus: 3px solid var(--mint); }
+.search, .pinned { --focus: 3px solid var(--pink-ink); }
 
 svg.i {
 	width: 1em;
@@ -43,8 +42,10 @@ svg.i {
 
 .section { padding: var(--s-72) 0; }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-16); margin-bottom: var(--s-32); }
-.section-head h2 { font-size: var(--fs-h2); font-weight: 700; }
-.tagline { display: inline-block; font-weight: 800; color: var(--pink-ink); font-size: var(--fs-15); margin-bottom: var(--s-10); }
+.section-head h2 { font-size: var(--fs-h2); font-weight: 700; line-height: 1; }
+/* Small capitals label above a heading, as on the pinned note */
+.eyebrow { font: 600 var(--fs-15) var(--font-body); text-transform: uppercase; letter-spacing: .06em; color: var(--pink-ink); margin-bottom: var(--s-8); }
+.nowrap { white-space: nowrap; }
 
 [hidden] { display: none !important; }
 
@@ -68,7 +69,7 @@ svg.i {
 	text-decoration: none;
 	padding: var(--s-12) var(--s-20);
 	border: var(--border);
-	border-radius: var(--r-pill);
+	border-radius: var(--r-xs);
 }
 .skip-link:focus { top: var(--s-16); }
 

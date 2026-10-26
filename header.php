@@ -32,14 +32,11 @@
 				</ul>
 			</nav>
 
-			<div class="bar-actions">
-				<a class="btn btn-pink btn-flat" href="<?php echo esc_url( affinity_recruitment_page_url( 'contact' ) ); ?>"><?php esc_html_e( 'Sign up', 'affinity-recruitment' ); ?></a>
-				<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-					<span class="sr-only"><?php esc_html_e( 'Menu', 'affinity-recruitment' ); ?></span>
-					<?php affinity_recruitment_icon( 'menu', 'i-open' ); ?>
-					<?php affinity_recruitment_icon( 'close', 'i-close' ); ?>
-				</button>
-			</div>
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+				<span class="sr-only"><?php esc_html_e( 'Menu', 'affinity-recruitment' ); ?></span>
+				<?php affinity_recruitment_icon( 'menu', 'i-open' ); ?>
+				<?php affinity_recruitment_icon( 'close', 'i-close' ); ?>
+			</button>
 		</div>
 	</div>
 </header>

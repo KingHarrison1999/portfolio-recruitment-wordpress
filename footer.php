@@ -16,6 +16,15 @@
 					Affinity Talent
 				</a>
 				<p><?php esc_html_e( 'Marketing, creative and digital recruitment from London, for teams across the UK.', 'affinity-recruitment' ); ?></p>
+				<?php
+				$contact_page = get_page_by_path( 'contact' );
+				$address      = $contact_page ? affinity_recruitment_lines( affinity_recruitment_text( 'office_address', $contact_page->ID ) ) : array();
+				// The first address line is the company name, already shown by the logo.
+				$address = array_slice( $address, 1 );
+				?>
+				<?php if ( $address ) : ?>
+					<address><?php echo implode( '<br>', array_map( 'esc_html', $address ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each line escaped. ?></address>
+				<?php endif; ?>
 			</div>
 			<div>
 				<h2><?php esc_html_e( 'Candidates', 'affinity-recruitment' ); ?></h2>

@@ -8,21 +8,12 @@
 	top: 0;
 	z-index: 50;
 	background: var(--teal);
-	padding: var(--s-14) 0;
+	padding: var(--s-18) 0;
 	transition: padding .3s var(--ease-out), margin .3s var(--ease-out), box-shadow .3s var(--ease-out);
 }
-.site-header.is-scrolled { padding: var(--s-6) 0; margin-bottom: var(--s-16); box-shadow: var(--shadow-header); }
+.site-header.is-scrolled { padding: var(--s-10) 0; margin-bottom: var(--s-16); box-shadow: var(--shadow-header); }
 html { scroll-padding-top: 96px; }
-.bar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--s-12);
-	background: var(--teal-2);
-	border-radius: var(--r-md);
-	padding: var(--s-8) var(--s-8) var(--s-8) var(--s-18);
-}
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-12) var(--s-28); }
 .logo {
 	display: inline-flex;
 	align-items: center;
@@ -31,31 +22,31 @@ html { scroll-padding-top: 96px; }
 	text-decoration: none;
 	font: 700 var(--fs-22)/1 var(--font-display);
 }
-.logo svg { width: 36px; height: 36px; }
-.bar-actions { display: flex; align-items: center; gap: var(--s-8); }
-.bar .btn { padding: var(--s-12) var(--s-20); font-size: var(--fs-16); }
+.logo svg { width: 34px; height: 34px; }
 
-/* Without JS the nav is a scrolling row under the logo, as in the preview */
+/* Without JS the nav is a scrolling row under the logo */
 .nav { order: 3; width: 100%; }
-.nav ul { list-style: none; margin: 0; padding: 2px 2px var(--s-4); display: flex; gap: var(--s-4); overflow-x: auto; }
+.nav ul { list-style: none; margin: 0; padding: 2px 2px var(--s-4); display: flex; gap: var(--s-6) 26px; overflow-x: auto; }
 .nav a {
 	display: block;
 	color: var(--white);
 	text-decoration: none;
 	font-weight: 700;
-	padding: 9px var(--s-16);
-	border-radius: var(--r-pill);
+	padding: var(--s-6) 0;
 	white-space: nowrap;
+	transition: color .2s;
 }
-.nav a:hover, .nav a[aria-current="page"] { background: var(--teal); }
+.nav a:hover { color: var(--pink); }
+.nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--pink); text-underline-offset: 7px; }
 
 .nav-toggle {
 	display: none;
+	margin-left: auto;
 	width: 44px;
 	height: 44px;
-	border-radius: 50%;
+	border-radius: var(--r);
 	border: 0;
-	background: var(--teal);
+	background: var(--teal-2);
 	color: var(--white);
 	font-size: 22px;
 	cursor: pointer;
@@ -71,24 +62,13 @@ html { scroll-padding-top: 96px; }
 	.js .nav-toggle { display: grid; }
 	.js .nav { display: none; }
 	.js .nav.is-open { display: block; }
-	.js .nav ul { flex-direction: column; overflow: visible; padding: var(--s-4) 0 var(--s-8); }
-	.js .nav a { padding: var(--s-12) var(--s-16); }
-}
-
-/* Keep logo, Sign up and the menu button on one row on small phones */
-@media (max-width: 419px) {
-	.bar { gap: var(--s-8); padding-left: var(--s-14); }
-	.logo { font-size: 20px; gap: var(--s-8); }
-	.logo svg { width: 32px; height: 32px; }
-	.bar-actions { gap: var(--s-6); }
-	.bar .btn { padding: var(--s-10) var(--s-14); }
-	.nav-toggle { width: 40px; height: 40px; font-size: 20px; }
+	.js .nav ul { flex-direction: column; overflow: visible; padding: var(--s-4) 0 var(--s-8); gap: 0; }
+	.js .nav a { padding: var(--s-12) 0; border-top: 1px dashed var(--teal-2); }
 }
 
 @media (min-width: 860px) {
-	.bar { border-radius: var(--r-pill); }
-	.nav { order: 0; width: auto; }
-	.nav ul { padding: 0; }
+	.nav { order: 0; width: auto; margin-left: auto; }
+	.nav ul { padding: 0; gap: 26px; }
 }
 
 /* Footer */
@@ -97,6 +77,7 @@ html { scroll-padding-top: 96px; }
 .footer-grid { display: grid; gap: var(--s-32); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .footer-grid .brand { grid-column: 1 / -1; }
 .footer-grid .brand p { margin-top: var(--s-14); max-width: 34ch; }
+.footer-grid .brand address { font-style: normal; margin-top: var(--s-10); }
 /* Four columns only once the contact column has room for the full email address */
 @media (min-width: 990px) {
 	.footer-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(max-content, 1.25fr); }
@@ -126,15 +107,15 @@ html { scroll-padding-top: 96px; }
 	color: var(--teal-deep);
 	background: var(--pink);
 	border: var(--border);
-	border-radius: var(--r-pill);
-	box-shadow: var(--shadow-btn);
+	border-radius: var(--r);
+	box-shadow: var(--shadow-float);
 	padding: var(--s-14) var(--s-20) var(--s-14) var(--s-16);
 	cursor: pointer;
-	transition: transform .12s, box-shadow .12s;
+	transition: transform .2s var(--ease-out), background-color .2s;
 }
 .chat-launcher svg { font-size: 22px; }
-.chat-launcher:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-btn-hover); }
-.chat-launcher:active { transform: translate(2px, 2px); box-shadow: var(--shadow-btn-active); }
+.chat-launcher:hover { transform: translateY(-2px); background: var(--pink-hover); }
+.chat-launcher:active { transform: translateY(1px); }
 .chat-launcher[aria-expanded="true"] { background: var(--mint); }
 /* Keep clear of the mobile "Apply now" bar on single job pages */
 @media (max-width: 989px) {

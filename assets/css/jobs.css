@@ -1,7 +1,7 @@
 /* Jobs listing (/jobs/) only. Shared pieces live in components.css. */
 
 
-.jobs-listing { padding-top: var(--s-40); }
+.jobs-listing { padding-top: var(--s-48); }
 
 /* Without JavaScript every job shows and the filter panel and sort are hidden */
 .jobs-aside, .js-only { display: none; }
@@ -9,11 +9,11 @@
 .js .js-only { display: inline-block; }
 html:not(.js) .jobs-page .jobs-layout { grid-template-columns: 1fr; }
 
-/* Filter panel header, matching the homepage summary row */
+/* Filter panel header */
 .filters-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-10); }
 .filters-head .f, .filters-toggle .f { font-size: var(--fs-24); display: inline-flex; align-items: center; gap: var(--s-10); }
 .filters-head .f svg, .filters-toggle .f svg { color: var(--pink); }
-.jobs-filters .count, .filters-toggle .count { background: var(--pink); color: var(--teal-deep); font-weight: 800; font-size: var(--fs-14); padding: var(--s-4) var(--s-12); border-radius: var(--r-pill); white-space: nowrap; }
+.jobs-filters .count, .filters-toggle .count { background: var(--pink); color: var(--teal-deep); font-weight: 800; font-size: var(--fs-14); padding: var(--s-4) var(--s-10); border-radius: var(--r-sm); white-space: nowrap; }
 
 /* Mobile: the panel collapses behind a Filters button */
 .filters-toggle {
@@ -50,14 +50,13 @@ html:not(.js) .jobs-page .jobs-layout { grid-template-columns: 1fr; }
 	background: var(--white);
 	border: var(--border);
 	border-radius: var(--r);
-	box-shadow: var(--shadow);
 	padding: var(--s-40) var(--s-24);
 	text-align: center;
 	display: grid;
 	justify-items: center;
 	gap: var(--s-14);
 }
-.jobs-empty .ico { width: 64px; height: 64px; border-radius: var(--r-sm); display: grid; place-items: center; font-size: 30px; background: var(--mint); border: var(--border); transform: rotate(-6deg); }
-.jobs-empty h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 700; }
+.jobs-empty .ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: var(--mint); }
+.jobs-empty h2 { font-size: var(--fs-h2-sm); font-weight: 700; }
 .jobs-empty p { max-width: 46ch; color: var(--muted); font-weight: 600; }
 .jobs-empty .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-12); margin-top: var(--s-8); }

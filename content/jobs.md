@@ -2,6 +2,8 @@
 
 Twenty-four live roles. Each job uses the same fields as the `job` post type and its ACF fields, so this file can be imported and later exported to JSON for the chatbot.
 
+Each job is handled by the consultant for its sector (the Consultants tab of the Home page fields): Daniel Osei for Marketing, Hannah Reid for Creative, Grace Mensah for Content, Tom Pryce for Digital and Aisha Malik for Data. The site links each job to its consultant from the sector, so the Consultant line here is for reference only.
+
 Salary values are in GBP. Permanent roles use `per year`. Contract and freelance roles use `per day`. Closing dates use YYYY-MM-DD.
 
 ---
@@ -10,6 +12,7 @@ Salary values are in GBP. Permanent roles use `per year`. Contract and freelance
 
 - Reference: AT-1042
 - Sector: Marketing
+- Consultant: Daniel Osei
 - Location: London
 - Contract type: Permanent
 - Work style: Hybrid
@@ -48,6 +51,7 @@ A fast-growing London fintech is looking for someone to own paid acquisition acr
 
 - Reference: AT-1043
 - Sector: Marketing
+- Consultant: Daniel Osei
 - Location: Manchester
 - Contract type: Permanent
 - Work style: Hybrid
@@ -86,6 +90,7 @@ An online fashion retailer with a loyal customer base wants a lifecycle lead to 
 
 - Reference: AT-1044
 - Sector: Data
+- Consultant: Aisha Malik
 - Location: Remote
 - Contract type: Contract
 - Work style: Remote
@@ -124,6 +129,7 @@ A direct-to-consumer homeware brand needs an analytics engineer for a six-month 
 
 - Reference: AT-1045
 - Sector: Creative
+- Consultant: Hannah Reid
 - Location: Bristol
 - Contract type: Permanent
 - Work style: Office
@@ -162,6 +168,7 @@ An independent branding studio of 14 people wants a senior designer to lead iden
 
 - Reference: AT-1046
 - Sector: Creative
+- Consultant: Hannah Reid
 - Location: London
 - Contract type: Freelance
 - Work style: Office
@@ -200,6 +207,7 @@ A production company making content for broadcasters and streaming platforms nee
 
 - Reference: AT-1047
 - Sector: Marketing
+- Consultant: Daniel Osei
 - Location: Leeds
 - Contract type: Permanent
 - Work style: Hybrid
@@ -238,6 +246,7 @@ A UK challenger bank wants a head of brand to shape how it looks, sounds and sho
 
 - Reference: AT-1048
 - Sector: Content
+- Consultant: Grace Mensah
 - Location: Edinburgh
 - Contract type: Permanent
 - Work style: Hybrid
@@ -276,6 +285,7 @@ A renewable energy company growing across Scotland and the North of England need
 
 - Reference: AT-1049
 - Sector: Content
+- Consultant: Grace Mensah
 - Location: Remote
 - Contract type: Freelance
 - Work style: Remote
@@ -314,6 +324,7 @@ A cybersecurity software firm is after a freelance copywriter for around three d
 
 - Reference: AT-1050
 - Sector: Content
+- Consultant: Grace Mensah
 - Location: Leeds
 - Contract type: Contract
 - Work style: Office
@@ -352,6 +363,7 @@ A national travel booking platform wants an SEO content strategist on a four-mon
 
 - Reference: AT-1051
 - Sector: Digital
+- Consultant: Tom Pryce
 - Location: Manchester
 - Contract type: Contract
 - Work style: Hybrid
@@ -390,6 +402,7 @@ A digital health provider is redesigning its patient booking app and needs a sen
 
 - Reference: AT-1052
 - Sector: Digital
+- Consultant: Tom Pryce
 - Location: Edinburgh
 - Contract type: Permanent
 - Work style: Office
@@ -428,6 +441,7 @@ An established insurance group is building a new self-service portal and wants a
 
 - Reference: AT-1053
 - Sector: Data
+- Consultant: Aisha Malik
 - Location: Remote
 - Contract type: Permanent
 - Work style: Remote
@@ -466,6 +480,7 @@ A subscription meal-kit company wants a marketing data analyst to help it unders
 
 - Reference: AT-1054
 - Sector: Marketing
+- Consultant: Daniel Osei
 - Location: Birmingham
 - Contract type: Permanent
 - Work style: Office
@@ -504,6 +519,7 @@ A national home furnishings retailer is hiring a marketing executive to help run
 
 - Reference: AT-1055
 - Sector: Creative
+- Consultant: Hannah Reid
 - Location: Leeds
 - Contract type: Permanent
 - Work style: Office
@@ -542,6 +558,7 @@ An independent brand and packaging studio in Leeds wants a junior designer to jo
 
 - Reference: AT-1056
 - Sector: Marketing
+- Consultant: Daniel Osei
 - Location: London
 - Contract type: Permanent
 - Work style: Hybrid
@@ -580,6 +597,7 @@ A B2B software company backed by private equity is looking for a marketing direc
 
 - Reference: AT-1057
 - Sector: Marketing
+- Consultant: Daniel Osei
 - Location: Remote
 - Contract type: Contract
 - Work style: Remote
@@ -618,6 +636,7 @@ A direct-to-consumer skincare brand needs a paid social specialist for a four-mo
 
 - Reference: AT-1058
 - Sector: Content
+- Consultant: Grace Mensah
 - Location: Birmingham
 - Contract type: Contract
 - Work style: Hybrid
@@ -656,6 +675,7 @@ A large housing association is rebuilding its tenant website and wants a content
 
 - Reference: AT-1059
 - Sector: Creative
+- Consultant: Hannah Reid
 - Location: Manchester
 - Contract type: Permanent
 - Work style: Hybrid
@@ -694,6 +714,7 @@ An independent creative agency of around 60 people is hiring a creative director
 
 - Reference: AT-1060
 - Sector: Data
+- Consultant: Aisha Malik
 - Location: Bristol
 - Contract type: Permanent
 - Work style: Hybrid
@@ -732,6 +753,7 @@ A renewable energy supplier is looking for a junior data analyst to join its mar
 
 - Reference: AT-1061
 - Sector: Data
+- Consultant: Aisha Malik
 - Location: Edinburgh
 - Contract type: Permanent
 - Work style: Hybrid
@@ -770,6 +792,7 @@ An online investment platform wants a head of data and insight to lead a team of
 
 - Reference: AT-1062
 - Sector: Digital
+- Consultant: Tom Pryce
 - Location: Bristol
 - Contract type: Contract
 - Work style: Hybrid
@@ -808,6 +831,7 @@ A digital agency working with travel brands needs a front-end developer for thre
 
 - Reference: AT-1063
 - Sector: Content
+- Consultant: Grace Mensah
 - Location: London
 - Contract type: Permanent
 - Work style: Hybrid
@@ -846,6 +870,7 @@ A growing independent coffee chain is hiring a social media executive to look af
 
 - Reference: AT-1064
 - Sector: Digital
+- Consultant: Tom Pryce
 - Location: Remote
 - Contract type: Permanent
 - Work style: Remote
@@ -884,6 +909,7 @@ A national health charity is looking for a head of digital to lead its website, 
 
 - Reference: AT-1065
 - Sector: Creative
+- Consultant: Hannah Reid
 - Location: Birmingham
 - Contract type: Freelance
 - Work style: Office
