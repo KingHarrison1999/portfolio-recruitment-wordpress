@@ -61,7 +61,7 @@ Style: playful but handled. A London agency's noticeboard: jobs pinned up as tic
 
 ## Components
 
-- **Header:** teal, logo (pink and mint circles plus wordmark) left, Jobs, For Employers, Contact right. Current page has a 3px pink underline. Sticky; once scrolled it shrinks and gains a soft shadow. Below 860px the nav folds behind a menu button. No Sign up button.
+- **Header:** teal, logo (pink triangle "A" with a mint italic "T" leaning on it, plus wordmark) left, Jobs, For Employers, Contact right. Current page has a 3px pink underline. Sticky; once scrolled it shrinks and gains a soft shadow. Below 860px the nav folds behind a menu button. No Sign up button.
 - **Page hero:** teal band. Optional small mint line inside the h1, then the h1, then a lede. No decoration.
 - **Search bar:** white tray, two mint-soft fields with icons, pink "Find jobs" button. Wraps on small screens, button full width below 560px.
 - **Quick links:** mint underlined text links under the search bar.

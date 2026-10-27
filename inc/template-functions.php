@@ -135,10 +135,10 @@ function affinity_recruitment_portrait( $key, $class = '' ) {
 }
 
 /**
- * The two-circle logo mark.
+ * The logo mark: a pink "A" with a mint italic "T" leaning on it. The T's dark outline keeps it visible on light backgrounds.
  */
 function affinity_recruitment_logo_mark() {
-	echo '<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="13" cy="18" r="11" fill="#FF7AB6"/><circle cx="23" cy="18" r="11" fill="#BFF0DC"/></svg>';
+	echo '<svg viewBox="0 0 38.5 36" aria-hidden="true" focusable="false"><path d="M1 33 12.5 3 24 33h-6.5L13 25.5 8.5 33z" fill="#FF7AB6"/><path d="M20.5 4h17l-1.6 6.5h-5L26.1 33h-6.8l4.8-22.5h-5z" fill="#BFF0DC" stroke="#062B26" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"/></svg>';
 }
 
 /**

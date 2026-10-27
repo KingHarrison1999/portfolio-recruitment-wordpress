@@ -159,11 +159,13 @@ function affinity_recruitment_print_meta_description() {
 add_action( 'wp_head', 'affinity_recruitment_print_meta_description', 1 );
 
 /**
- * Favicon: the two-circle logo mark as an inline SVG, so the static site needs no icon file
+ * Favicon: the logo mark as an inline SVG, so the static site needs no icon file
  * and browsers don't request a missing /favicon.ico.
  */
 function affinity_recruitment_print_favicon() {
-	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle cx="13" cy="18" r="11" fill="#FF7AB6"/><circle cx="23" cy="18" r="11" fill="#BFF0DC"/></svg>';
+	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38.5 36"><path d="M1 33 12.5 3 24 33h-6.5L13 25.5 8.5 33z" fill="#FF7AB6"/><path d="M20.5 4h17l-1.6 6.5h-5L26.1 33h-6.8l4.8-22.5h-5z" fill="#BFF0DC" stroke="#062B26" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"/></svg>';
 	printf( '<link rel="icon" type="image/svg+xml" href="%s">' . "\n", esc_attr( 'data:image/svg+xml,' . rawurlencode( $svg ) ) );
+	// iOS ignores SVG icons, so the home screen needs a PNG.
+	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( AFFINITY_RECRUITMENT_URI . '/assets/images/apple-touch-icon.png' ) );
 }
 add_action( 'wp_head', 'affinity_recruitment_print_favicon', 1 );

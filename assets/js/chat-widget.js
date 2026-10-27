@@ -79,9 +79,9 @@
 		sendButton
 	]);
 	var logo = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-	logo.setAttribute('viewBox', '0 0 36 36');
+	logo.setAttribute('viewBox', '0 0 38.5 36');
 	logo.setAttribute('aria-hidden', 'true');
-	logo.innerHTML = '<circle cx="13" cy="18" r="11" fill="#FF7AB6"/><circle cx="23" cy="18" r="11" fill="#BFF0DC"/>';
+	logo.innerHTML = '<path d="M1 33 12.5 3 24 33h-6.5L13 25.5 8.5 33z" fill="#FF7AB6"/><path d="M20.5 4h17l-1.6 6.5h-5L26.1 33h-6.8l4.8-22.5h-5z" fill="#BFF0DC" stroke="#062B26" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"/>';
 
 	var panel = el('section', { id: 'chat-panel', className: 'chat-panel', role: 'dialog', 'aria-labelledby': 'chat-title', hidden: '' }, [
 		// A div, not a header: inside the dialog a header would count as a second banner landmark.
