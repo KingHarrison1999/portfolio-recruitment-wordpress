@@ -18,10 +18,10 @@
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Limiter"] }],
 
 	"vars": {
-		// Sites allowed to call /chat: the live site, plus the local WordPress site and the local
-		// static preview (npx serve static-export -l 3000). Comma-separated; "*." matches any subdomain.
+		// Sites allowed to call /chat: the live site only. Comma-separated; "*." matches any subdomain.
+		// Add http://localhost:3000 here (and redeploy) to test the chatbot on the local static preview.
 		// Keep the live address in step with AFFINITY_RECRUITMENT_LIVE_URL in the theme's functions.php.
-		"ALLOWED_ORIGINS": "https://affinity-talent.pages.dev,http://affinity-talent.local,http://localhost:3000,http://127.0.0.1:3000",
+		"ALLOWED_ORIGINS": "https://affinity-talent.pages.dev",
 
 		// Path of the static jobs file on the calling site, written by WordPress (inc/chatbot.php).
 		"JOBS_PATH": "/wp-content/uploads/affinity-talent/jobs.json",
