@@ -29,6 +29,8 @@ const LOCATIONS = ['london', 'manchester', 'leeds', 'bristol', 'edinburgh'];
 const SEARCH_WORDS = /\b(find|show|search|looking for|look for|recommend|suggest|any|anything|something|available|have you got|do you have|got any|list|what (jobs|roles)|which (jobs|roles)|interested in)\b/;
 const JOB_WORDS = /\b(job|jobs|role|roles|position|positions|vacanc(y|ies)|opening|openings|work|gig|gigs|career|opportunit(y|ies)|anything|something)\b/;
 const EMPLOYER_WORDS = /\b(i'?m hiring|we'?re hiring|i am hiring|we are hiring|need to hire|looking to hire|recruit for|our team needs|fee|fees|charge|cost)\b/;
+// Questions about the team ("who handles data roles?") go to the model, which knows the consultants.
+const PEOPLE_WORDS = /\b(who|whom|consultants?|recruiters?|founder|founded|speak to|talk to)\b/;
 
 const STOP = new Set(
 	'a an and are any as at be can do for from have i im in is it looking me my of on or role roles job jobs the to want what with work would you your there something like'.split(' ')
@@ -66,11 +68,13 @@ export function shortlist(history, jobs) {
 	// "tell me more about the first one" go to the model. Filters then use both messages, so
 	// refinements such as "what about London?" keep the earlier criteria.
 	const employerOnly = EMPLOYER_WORDS.test(latest) && !SEARCH_WORDS.test(latest.replace(/hiring|hire/g, ''));
+	const aboutPeople = PEOPLE_WORDS.test(latest) && !SEARCH_WORDS.test(latest);
 	const latestSignals =
 		picks(latest, WORK_STYLES).length || picks(latest, CONTRACTS).length || LOCATIONS.some((place) => latest.includes(place)) || minSalary(latest);
 	const asking = SEARCH_WORDS.test(latest);
 	const search =
 		!employerOnly &&
+		!aboutPeople &&
 		(latestSignals ||
 			named ||
 			(asking && (JOB_WORDS.test(latest) || picks(latest, SECTORS).length || mentionsTitle)) ||
