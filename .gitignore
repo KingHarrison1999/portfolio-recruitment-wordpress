@@ -27,3 +27,6 @@ static-export/
 
 # Graphify knowledge graph output (local tooling, not part of the site)
 graphify-out/
+
+# Local database backups (WP-CLI db export), never committed
+backups/

@@ -1,6 +1,6 @@
 # Affinity Talent design brief
 
-The source of truth is `previews/preview-c.html` ("the noticeboard"). Every build step follows this file and matches that preview. If they disagree, the preview wins on look; this file wins on scope. The homepage adds four sections that are not in the preview (consultants, testimonial, process, visit us); they are described below and follow the preview's language.
+The source of truth is `previews/preview-c.html` ("the noticeboard"). Every build step follows this file and matches that preview. If they disagree, the preview wins on look; this file wins on scope. The homepage adds one section that is not in the preview (consultants); it is described below and follows the preview's language. No section or testimonial appears on more than one page: the testimonial and process live on For Employers, the office details and map on Contact.
 
 Style: playful but handled. A London agency's noticeboard: jobs pinned up as tickets of different sizes, a taped note slightly off straight, hand-written pink notes, reference numbers and closing dates you would only see on a real board. Deep teal, pink and mint. Thin dark outlines, small radii, flat buttons. No photography, no blobs, no wavy dividers, no hard offset shadows, no stat tiles.
 
@@ -78,16 +78,11 @@ Style: playful but handled. A London agency's noticeboard: jobs pinned up as tic
 
 1. Header
 2. **Hero** (C): small line and h1 with pink words, lede, search, quick links; the pinned job on the right (reference from the fields, newest job if missing)
-3. **New this week** (C): six newest jobs after the pinned one, as tickets spanning 5, 4, 3 / 3, 4, 5 of 12 columns from 900px. The one closing soonest is pink with "closes {date}". Link "All {count} live roles" uses the live count.
-4. **Numbers** (C): white band, big "19 days", three ruled figures in pink-ink, a short quote. Figures count up.
+3. **New this week** (C): six newest jobs after the pinned one, as tickets spanning 5, 4, 3 / 3, 4, 5 of 12 columns from 1100px (an even 2 or 3 columns below that). The one closing soonest is pink with "closes {date}". Link "All {count} live roles" uses the live count.
+4. **Numbers** (C): white band, big "19 days", three ruled figures in pink-ink. Figures count up.
 5. **Who you'll talk to** (from preview B): five consultants with portrait, sector, name, specialism, extension and a "{count} live roles" link to the jobs page filtered by their sector. Counts are the published jobs in each sector. The founder's signature sits under the intro. Each consultant has an anchor, `#consultant-{sector}`, that job pages link to.
-6. **Testimonial** (B): the For Employers testimonial with the client's portrait, "Placed by Daniel Osei."
-7. **Our process** (B): teal band, four steps with "when" labels (Day 1, Days 2 to 5, Week 2, Offer then 3 months), split by dashed rules.
-8. **Come and see us** (B): address, directions and hours from the Contact page fields beside the map.
-9. **Closing cards** (C): "Looking for your next role?" and "Got a role to fill?" split by a dashed pink rule.
-10. Footer
-
-The short Priya Lambert quote in the numbers band (C) and the full testimonial (B) are the same client; both are kept.
+6. **Closing cards** (C): "Looking for your next role?" and "Got a role to fill?" split by a dashed pink rule.
+7. Footer
 
 ## Jobs page
 

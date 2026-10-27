@@ -87,4 +87,5 @@ svg.flip { transform: scaleX(-1); }
 
 /* Related jobs */
 .related-jobs { padding-top: var(--s-24); }
-@media (min-width: 990px) { .related-grid { grid-template-columns: repeat(3, 1fr); } }
+/* Three similar roles: one row from 700px, so none sits alone */
+@media (min-width: 700px) { .related-grid { grid-template-columns: repeat(3, 1fr); } }

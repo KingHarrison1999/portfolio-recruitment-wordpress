@@ -1,8 +1,8 @@
-/* Homepage only. Shared pieces (hero, search, tickets, quote, map) live in components.css. */
+/* Homepage only. Shared pieces (hero, search, tickets) live in components.css. */
 
 /* Hero: headline and search beside a pinned note */
 .hero-home .wrap { display: grid; gap: var(--s-40); }
-@media (min-width: 960px) { .hero-home .wrap { grid-template-columns: 7fr 4fr; align-items: end; } }
+@media (min-width: 1100px) { .hero-home .wrap { grid-template-columns: 7fr 4fr; align-items: end; } }
 .hero-home h1 { font-size: var(--fs-hero); line-height: .92; max-width: none; }
 
 /* A pinned note with a strip of tape, slightly off straight */
@@ -16,6 +16,16 @@
 .pinned .anno svg { width: 70px; margin: var(--s-4) 0 0 46px; }
 @media (max-width: 1180px) { .pinned .anno { display: none; } }
 @media (max-width: 700px) { .pinned { justify-self: start; transform: rotate(1deg); } }
+/* Tablets: the note spans the width under the search, its details beside the title */
+@media (min-width: 701px) and (max-width: 1099px) {
+	.hero-home { padding-bottom: var(--s-48); }
+	.hero-home .wrap { gap: var(--s-36); }
+	.pinned { justify-self: stretch; max-width: none; transform: rotate(1deg); display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-32); align-items: start; }
+	.pinned h2 { grid-area: 1 / 1; }
+	.pinned .big { grid-area: 2 / 1 / span 2; }
+	.pinned > p:not([class]) { grid-area: 1 / 2 / span 2; }
+	.pinned .read { grid-area: 3 / 2; }
+}
 
 /* New this week: tickets of different sizes */
 .board { padding: var(--s-72) 0; }
@@ -25,14 +35,14 @@
 .board-head a { font-weight: 800; text-underline-offset: 5px; }
 .board-head a:hover { color: var(--pink-ink); }
 .tickets { display: grid; gap: var(--s-18); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
 	.tickets { grid-template-columns: repeat(12, 1fr); }
 	.t1, .t6 { grid-column: span 5; }
 	.t2, .t5 { grid-column: span 4; }
 	.t3, .t4 { grid-column: span 3; }
 }
 
-/* In numbers: one big figure, three ruled ones and a short quote */
+/* In numbers: one big figure and three ruled ones */
 .proof { background: var(--white); border-block: var(--border); }
 .proof .wrap { display: grid; gap: var(--s-32); padding-block: var(--s-56); }
 @media (min-width: 900px) { .proof .wrap { grid-template-columns: 5fr 7fr; align-items: center; } }
@@ -41,9 +51,6 @@
 .proof ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-14); }
 .proof li { display: flex; gap: var(--s-14); align-items: baseline; border-bottom: var(--border-dashed); padding-bottom: var(--s-12); }
 .proof li b { font: 600 26px var(--font-display); min-width: 3.4ch; color: var(--pink-ink); }
-.proof blockquote { margin: var(--s-22) 0 0; font-size: var(--fs-17); }
-.proof blockquote p { font-style: italic; }
-.proof cite { display: block; font-style: normal; font-weight: 700; font-size: var(--fs-15); margin-top: var(--s-6); }
 
 /* Who you'll talk to: the five consultants */
 .team { padding: var(--s-72) 0 var(--s-24); }
@@ -52,42 +59,26 @@
 .team-head > div:last-child { max-width: 46ch; color: var(--muted); }
 .sig { display: flex; align-items: center; gap: var(--s-14); margin-top: var(--s-14); font-size: var(--fs-15); color: var(--teal-deep); }
 .sig svg { width: 100px; flex: none; color: var(--teal); }
-.people { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-28) var(--s-20); grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-.people li { scroll-margin-top: 110px; }
+/* Five cards: 5 in a row from 1100px, 3 + 2 and 2 + 2 + 1 centred below that. Cards in a row
+   share a height, so the live roles links line up along the bottom. */
+.people { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-28) var(--s-20); }
+.people li { scroll-margin-top: 110px; display: flex; flex-direction: column; align-items: flex-start; flex: 0 0 calc((100% - 2 * var(--s-20)) / 3); }
+@media (min-width: 1100px) { .people li { flex-basis: calc((100% - 4 * var(--s-20)) / 5); } }
+@media (max-width: 759px) { .people li { flex-basis: calc((100% - var(--s-20)) / 2); } }
 .people .portrait { width: 88px; margin-bottom: var(--s-12); }
 .people h3 { font: 600 var(--fs-20) var(--font-display); }
 .people .area { font-weight: 800; color: var(--pink-ink); font-size: var(--fs-14); }
 .people p { font-size: var(--fs-15); color: var(--muted); margin-top: var(--s-6); }
-.people .live { display: inline-block; margin-top: var(--s-10); font-size: var(--fs-15); }
+.people .live { display: inline-block; margin-top: auto; padding-top: var(--s-10); font-size: var(--fs-15); }
 /* Phones: portrait beside the details, so five people stay a short list */
 @media (max-width: 599px) {
 	.people { gap: var(--s-24); }
-	.people li { display: grid; grid-template-columns: 72px 1fr; column-gap: var(--s-16); align-items: start; }
+	.people li { flex-basis: 100%; display: grid; grid-template-columns: 72px 1fr; column-gap: var(--s-16); align-items: start; }
 	.people .portrait { width: 72px; margin: 0; grid-row: 1 / span 4; }
 	.people .live { justify-self: start; }
 }
 /* Arriving from a job page's consultant link */
 .people li:target h3 { color: var(--pink-ink); }
-
-/* Our process: the same week every client gets */
-.week { background: var(--teal); color: var(--on-teal); padding: var(--s-72) 0; }
-.week .eyebrow { color: var(--mint); }
-.week h2 { font: 700 var(--fs-h2)/1 var(--font-display); }
-.week-intro { color: var(--on-teal-lede); max-width: 52ch; margin-top: var(--s-12); }
-.days { list-style: none; padding: 0; margin: var(--s-40) 0 0; display: grid; gap: var(--s-28); }
-.days li { border-left: 2px dashed var(--teal-2); padding-left: var(--s-20); }
-@media (min-width: 900px) { .days { grid-template-columns: 1.1fr 1fr 1fr 1.2fr; gap: 0; } .days li { padding-right: var(--s-28); } }
-.days .when { font: 600 var(--fs-15) var(--font-display); color: var(--mint); }
-.days h3 { font: 600 var(--fs-24) var(--font-display); margin: 2px 0 var(--s-8); color: var(--pink); }
-.days p { font-size: var(--fs-15); color: #E3F2ED; }
-
-/* Come and see us */
-.visit { padding: var(--s-72) 0 var(--s-24); }
-.visit .wrap { display: grid; gap: var(--s-36); align-items: center; }
-@media (min-width: 900px) { .visit .wrap { grid-template-columns: 5fr 6fr; gap: var(--s-64); } }
-.visit h2 { font: 700 var(--fs-h2)/1 var(--font-display); }
-.visit address { font-style: normal; font-size: 19px; margin: var(--s-16) 0; }
-.hours { list-style: none; padding: 0; margin: var(--s-14) 0 0; font-size: var(--fs-15); color: var(--muted); }
 
 /* Two closing cards split by a dashed pink rule */
 .two { padding: var(--s-72) 0; }

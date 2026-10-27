@@ -23,14 +23,20 @@
 @media (min-width: 990px) {
 	.who-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: end; gap: var(--s-48); }
 }
-.area-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-20); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+/* Five cards: 5 in a row from 1100px, 3 + 2 and 2 + 2 + 1 centred below that, 1 on phones */
+.area-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-20); }
+.area-grid > li { flex: 0 0 calc((100% - 2 * var(--s-20)) / 3); }
+@media (min-width: 1100px) { .area-grid > li { flex-basis: calc((100% - 4 * var(--s-20)) / 5); } }
+@media (max-width: 759px) { .area-grid > li { flex-basis: calc((100% - var(--s-20)) / 2); } }
+@media (max-width: 599px) { .area-grid > li { flex-basis: 100%; } }
 .area-card {
 	background: var(--white);
 	border: var(--border);
 	border-radius: var(--r);
 	padding: var(--s-20);
-	display: grid;
-	align-content: start;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
 	gap: var(--s-10);
 	transition: background-color .2s, transform .25s var(--ease-out);
 }
@@ -44,7 +50,7 @@
 .area-card h3 { font-size: var(--fs-22); margin-top: var(--s-4); }
 .area-card p { color: var(--muted); font-size: var(--fs-15); }
 /* The consultant who covers the area */
-.area-card .area-person { display: flex; align-items: center; gap: var(--s-10); margin-top: auto; padding-top: var(--s-10); border-top: var(--border-dashed); color: var(--teal-deep); font-size: var(--fs-14); }
+.area-card .area-person { align-self: stretch; display: flex; align-items: center; gap: var(--s-10); margin-top: auto; padding-top: var(--s-10); border-top: var(--border-dashed); color: var(--teal-deep); font-size: var(--fs-14); }
 .area-person .portrait { width: 40px; }
 .area-person a { font-weight: 800; text-underline-offset: 3px; }
 .area-card .live { font-size: var(--fs-14); }

@@ -1,8 +1,9 @@
 <?php
 /**
- * Homepage. Matches previews/preview-c.html, with the consultants, testimonial, process and
- * visit sections described in DESIGN.md. Copy comes from the Home page fields in inc/page-fields.php;
- * job counts, the board and the pinned job come from the live jobs.
+ * Homepage. Matches previews/preview-c.html, with the consultants section described in DESIGN.md.
+ * The testimonial, process and office details live only on For Employers and Contact. Copy comes
+ * from the Home page fields in inc/page-fields.php; job counts, the board and the pinned job come
+ * from the live jobs.
  *
  * @package Affinity_Talent
  */
@@ -77,17 +78,6 @@ for ( $i = 2; $i <= 4; $i++ ) {
 	}
 }
 
-$steps = array();
-for ( $i = 1; $i <= 4; $i++ ) {
-	if ( $f( "process_{$i}_title" ) || $f( "process_{$i}_text" ) ) {
-		$steps[] = array( $f( "process_{$i}_when" ), $f( "process_{$i}_title" ), $f( "process_{$i}_text" ) );
-	}
-}
-
-$contact_page = get_page_by_path( 'contact' );
-$contact      = function ( $name ) use ( $contact_page ) {
-	return $contact_page ? affinity_recruitment_text( $name, $contact_page->ID ) : '';
-};
 ?>
 
 <main id="main">
@@ -215,9 +205,6 @@ $contact      = function ( $name ) use ( $contact_page ) {
 							<?php endforeach; ?>
 						</ul>
 					<?php endif; ?>
-					<?php if ( $f( 'proof_quote' ) ) : ?>
-						<blockquote><p>"<?php echo esc_html( $f( 'proof_quote' ) ); ?>"</p><?php if ( $f( 'proof_cite' ) ) : ?><cite><?php echo esc_html( $f( 'proof_cite' ) ); ?></cite><?php endif; ?></blockquote>
-					<?php endif; ?>
 				</div>
 			</div>
 		</section>
@@ -257,61 +244,6 @@ $contact      = function ( $name ) use ( $contact_page ) {
 						</li>
 					<?php endforeach; ?>
 				</ul>
-			</div>
-		</section>
-	<?php endif; ?>
-
-	<?php get_template_part( 'template-parts/testimonial', null, array( 'heading_id' => 'quote-heading' ) ); ?>
-
-	<?php if ( $steps ) : ?>
-		<section class="week" aria-labelledby="week-heading">
-			<div class="wrap">
-				<?php if ( $f( 'process_eyebrow' ) ) : ?>
-					<p class="eyebrow"><?php echo esc_html( $f( 'process_eyebrow' ) ); ?></p>
-				<?php endif; ?>
-				<h2 id="week-heading"><?php echo esc_html( $f( 'process_heading' ) ); ?></h2>
-				<?php if ( $f( 'process_intro' ) ) : ?>
-					<p class="week-intro"><?php echo esc_html( $f( 'process_intro' ) ); ?></p>
-				<?php endif; ?>
-				<?php // role="list" keeps list semantics in Safari, which drops them with list-style: none. ?>
-				<ol class="days" role="list">
-					<?php foreach ( $steps as $step ) : ?>
-						<li>
-							<?php if ( $step[0] ) : ?><span class="when"><?php echo esc_html( $step[0] ); ?></span><?php endif; ?>
-							<h3><?php echo esc_html( $step[1] ); ?></h3>
-							<p><?php echo esc_html( $step[2] ); ?></p>
-						</li>
-					<?php endforeach; ?>
-				</ol>
-			</div>
-		</section>
-	<?php endif; ?>
-
-	<?php if ( $f( 'visit_heading' ) ) : ?>
-		<section class="visit" aria-labelledby="visit-heading">
-			<div class="wrap">
-				<div>
-					<?php if ( $f( 'visit_eyebrow' ) ) : ?>
-						<p class="eyebrow"><?php echo esc_html( $f( 'visit_eyebrow' ) ); ?></p>
-					<?php endif; ?>
-					<h2 id="visit-heading"><?php echo esc_html( $f( 'visit_heading' ) ); ?></h2>
-					<?php $address = affinity_recruitment_lines( $contact( 'office_address' ) ); ?>
-					<?php if ( $address ) : ?>
-						<address><?php echo implode( '<br>', array_map( 'esc_html', $address ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each line escaped. ?></address>
-					<?php endif; ?>
-					<?php if ( $contact( 'office_directions' ) ) : ?>
-						<p><?php echo esc_html( $contact( 'office_directions' ) ); ?></p>
-					<?php endif; ?>
-					<?php $hours = affinity_recruitment_lines( $contact( 'hours' ) ); ?>
-					<?php if ( $hours ) : ?>
-						<ul class="hours">
-							<?php foreach ( $hours as $line ) : ?>
-								<li><?php echo esc_html( $line ); ?></li>
-							<?php endforeach; ?>
-						</ul>
-					<?php endif; ?>
-				</div>
-				<?php get_template_part( 'template-parts/office-map' ); ?>
 			</div>
 		</section>
 	<?php endif; ?>

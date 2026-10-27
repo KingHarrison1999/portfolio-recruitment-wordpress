@@ -1,7 +1,7 @@
 <?php
 /**
- * Client testimonial with a drawn portrait. Copy comes from the Testimonial tab of the
- * For Employers page fields, so the homepage and For Employers page always match.
+ * Client testimonial with a drawn portrait, shown on the For Employers page only. Copy comes
+ * from the Testimonial tab of the For Employers page fields.
  *
  * Args:
  * - heading_id: optional id for a screen-reader heading, so the section can be labelled

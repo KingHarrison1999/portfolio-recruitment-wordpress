@@ -65,8 +65,6 @@
 		'.team-head',
 		'.people li',
 		'.quote figure',
-		'.days li',
-		'.visit .wrap > *',
 		'.two .wrap > div',
 		'.cta-box',
 		'.fact',

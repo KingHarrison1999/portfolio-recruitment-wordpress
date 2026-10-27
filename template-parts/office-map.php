@@ -1,7 +1,7 @@
 <?php
 /**
  * Hand-drawn sketch of the streets around the office. Not a real map, and decorative:
- * the address is always written out next to it. Labels come from the "Visit us" tab of the Home page fields.
+ * the address is always written out next to it. Labels come from the "Office map" tab of the Home page fields.
  *
  * @package Affinity_Talent
  */

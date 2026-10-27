@@ -1,6 +1,6 @@
 # Home
 
-Sections in page order: hero with a pinned job, new this week, numbers, consultants, testimonial (from the For Employers page), process, visit us, closing cards. Job counts, the board and the pinned job come from the live jobs.
+Sections in page order: hero with a pinned job, new this week, numbers, consultants, closing cards. The testimonial and process are on the For Employers page only, and the office details on the Contact page only. Job counts, the board and the pinned job come from the live jobs.
 
 ## Hero
 
@@ -43,9 +43,6 @@ Sections in page order: hero with a pinned job, new this week, numbers, consulta
 | 92% | of permanent hires still in post after 12 months |
 | 337 | employers we've recruited for, from 10-person studios to national retailers |
 
-**Short quote:** "Affinity sent us four people in five days, and we offered the job to the second one we met."
-**Credit:** Priya Lambert, Head of Marketing, a Manchester-based homeware retailer
-
 ## Consultants
 
 **Eyebrow:** Who you'll talk to
@@ -65,29 +62,8 @@ Sections in page order: hero with a pinned job, new this week, numbers, consulta
 **Live roles link:** {count} live roles (one: {count} live role), counted from the published jobs in each sector
 **Single job page heading:** Your consultant for this role
 
-## Process
+## Office map (shown on the Contact page)
 
-**Eyebrow:** Our process
-**Heading:** What happens after you send a brief
-**Intro:** No packages, no tiers. This is the same week every client gets.
-
-### Day 1: Brief
-A consultant calls you within one working day. We spend 30 minutes on the role, the team and what good looks like, then send back a written brief and honest advice on salary or day rate.
-
-### Days 2 to 5: Search
-We go to our own network first, then search and approach people who aren't actively looking. You get three to five candidates, each with a short note on why they fit.
-
-### Week 2: Interview
-We arrange interviews and collect feedback from both sides within 24 hours. If the shortlist isn't right, we adjust the brief and go again at no extra cost.
-
-### Offer, then 3 months: Offer and onboarding
-We manage the offer and keep in touch with your new hire before they start. After they join, we check in at one week, one month and three months.
-
-## Visit us
-
-**Eyebrow:** Come and see us
-**Heading:** Studio 4, up the stairs
-**Address, directions and hours:** from contact.md
 **Map labels:** Old Street, Fennimore Yard, 5 min walk
 
 ## Closing cards

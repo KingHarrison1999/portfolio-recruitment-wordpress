@@ -21,7 +21,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: var(--focus); outline-offset: 3px; }
 /* The pink-ink ring is under 3:1 against teal (WCAG 2.2 focus contrast), so it turns mint on
    teal surfaces. The white search bar and the cream pinned note sit on teal and keep pink-ink. */
-.site-header, .hero, .filters, .filters-toggle, .week, .cta, .process-band, .contact-details, .site-footer, .hk-footer, .chat-head { --focus: 3px solid var(--mint); }
+.site-header, .hero, .filters, .filters-toggle, .cta, .process-band, .contact-details, .site-footer, .hk-footer, .chat-head { --focus: 3px solid var(--mint); }
 .search, .pinned { --focus: 3px solid var(--pink-ink); }
 
 svg.i {
