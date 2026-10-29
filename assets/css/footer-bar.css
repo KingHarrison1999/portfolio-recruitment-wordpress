@@ -1,31 +1,43 @@
-/* Bottom copyright bar, shared across portfolio sites.
-   Copied from Web-Portfolio/shared-footer/footer-bar.css. The theme sets its
-   own body font and box-sizing, so (as that README advises) the two global
-   rules are dropped and the bar's inherited base is set on .hk-footer.
-   Its Google Fonts @import is dropped too: Source Sans 3 is self-hosted in
-   fonts.css, and the bar never uses Merriweather. */
+/* Bottom copyright bar, matching Web Portfolio/footer-spec.md (light-mode values; the
+   theme has no dark mode). Source Sans 3 is self-hosted in fonts.css. The launcher lift in
+   motion.js measures the bar live, so its height can change freely. */
 
 .hk-footer {
-  background-color: #000;
-  color: #fff;
-  border-top: 1px solid #2a2a2a;
+  background: #000;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
   margin: 0;
   font-family: "Source Sans 3", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 16px;
   line-height: normal;
 }
 
 .hk-footer .copyright {
-  max-width: 1200px;
+  max-width: max(1200px, 92vw);
   margin: 0 auto;
-  padding: 0.5rem 1rem;
+  padding: 1.1rem 1rem;
   box-sizing: border-box;
 }
 
 .hk-footer .copyright p {
-  color: #ffffff;
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
   font-weight: 400;
   letter-spacing: 0.01em;
-  text-align: center;
-  margin: 0;
+  color: #9ca3af;
+}
+
+/* Sized and placed like the Font Awesome glyph it replaces */
+.hk-footer .hk-copy {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+.hk-footer a {
+  text-decoration: none;
+}
+
+.hk-footer a:hover {
+  text-decoration: underline;
 }

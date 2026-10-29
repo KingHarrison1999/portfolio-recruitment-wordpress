@@ -55,7 +55,8 @@
 </div>
 <div class="hk-footer">
 	<div class="copyright">
-		<p><span class="hk-footer-year"><?php echo esc_html( wp_date( 'Y' ) ); ?></span> &copy; Copyright Affinity Talent - All Rights Reserved. Built by Harrison King.</p>
+		<?php // The © is Font Awesome 6 Free's solid "copyright" icon (CC BY 4.0), inlined because the CSP blocks the FA kit. ?>
+		<p><span class="hk-footer-year"><?php echo esc_html( wp_date( 'Y' ) ); ?></span> <svg class="hk-copy" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM199.4 312.6c31.2 31.2 81.9 31.2 113.1 0c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9c-50 50-131 50-181 0s-50-131 0-181s131-50 181 0c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0c-31.2-31.2-81.9-31.2-113.1 0s-31.2 81.9 0 113.1z"/></svg> Copyright Affinity Talent - All Rights Reserved. Built by <a href="https://progress-dev.com" target="_blank" rel="noopener">Harrison King<span class="sr-only"> (opens in a new tab)</span></a>.</p>
 	</div>
 </div>
 </footer>
