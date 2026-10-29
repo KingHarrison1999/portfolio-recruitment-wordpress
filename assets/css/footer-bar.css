@@ -34,10 +34,18 @@
   fill: currentColor;
 }
 
-.hk-footer a {
+/* The whole bar is one link; only the name underlines while the bar is hovered */
+.hk-footer-link {
+  display: block;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.hk-footer a:hover {
+.hk-footer-link:hover .hk-name {
   text-decoration: underline;
+}
+
+/* Inset, so the bar's edges (and the page bottom) don't clip the ring */
+.hk-footer-link:focus-visible {
+  outline-offset: -6px;
 }
