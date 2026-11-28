@@ -29,7 +29,7 @@
 		// Instruct model for conversation. Job searches are answered in code and use no Neurons.
 		// Llama 3.1 8B (fp8) follows the rules far better than the 3B model for a little more cost.
 		// Check the Workers AI model list before changing: models get retired.
-		"MODEL": "@cf/meta/llama-3.1-8b-instruct-fp8",
+		"MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
 		"MAX_OUTPUT_TOKENS": "300",
 
 		// Longest visitor message accepted (the widget's box stops at 500), and the longest model

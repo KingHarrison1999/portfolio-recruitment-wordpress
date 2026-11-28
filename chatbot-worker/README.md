@@ -6,7 +6,7 @@ Cloudflare Worker behind the chat widget on the Affinity Talent demo site. Runs 
 
 - `POST /chat` with `{ "messages": [{ "role": "user", "content": "..." }] }` returns `{ "reply": "..." }`.
 - **Job searches** ("find me a remote role", "any data jobs in London?") are matched in code (`src/match.js`) and answered from `jobs.json`, so titles, salaries and links are always exact and use no Neurons.
-- **Everything else** (employer questions, how applying works, follow-ups) goes to Workers AI (`@cf/meta/llama-3.1-8b-instruct-fp8`) with `content/chatbot-knowledge.md` as its facts. Replies are cleaned so they only link to real pages on the site.
+- **Everything else** (employer questions, how applying works, follow-ups) goes to Workers AI (`@cf/meta/llama-4-scout-17b-16e-instruct`) with `content/chatbot-knowledge.md` as its facts. Replies are cleaned so they only link to real pages on the site.
 - **Jobs data** is fetched from the calling site at `/wp-content/uploads/affinity-talent/jobs.json` and cached for five minutes. WordPress rewrites that file whenever a job is saved. If the site cannot be reached (for example the local `.local` site), the copy bundled at deploy time is used.
 - **Limits** live in one SQLite Durable Object (`src/limiter.js`): 12 messages per 10 minutes and 40 a day per visitor (held in memory only, keyed by a hashed IP), and 180 model replies a day across everyone, which keeps well inside the free 10,000 Neurons. Job searches do not count towards the daily model cap.
 - **Length caps:** a new visitor message over 500 characters is refused with a polite reply, and model replies are cut to 900 characters at the last full sentence (`MAX_MESSAGE_CHARS`, `MAX_REPLY_CHARS`).
